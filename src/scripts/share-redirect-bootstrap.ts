@@ -2,14 +2,18 @@
 export function redirectSharedArticle(
   versions: Partial<Record<'en' | 'zh-CN', string>>,
   defaultLocale: 'en' | 'zh-CN',
+  allowSwitch = true,
 ) {
   const languageWindow = window as Window & { __harkerxUiLanguage?: 'en' | 'zh-CN' };
-  let locale = languageWindow.__harkerxUiLanguage ?? defaultLocale;
-  try {
-    const saved = localStorage.getItem('harkerx-ui-language');
-    if (saved === 'en' || saved === 'zh-CN') locale = saved;
-  } catch {
-    // The current tab or configured default still works when storage is blocked.
+  let locale = defaultLocale;
+  if (allowSwitch) {
+    locale = languageWindow.__harkerxUiLanguage ?? defaultLocale;
+    try {
+      const saved = localStorage.getItem('harkerx-ui-language');
+      if (saved === 'en' || saved === 'zh-CN') locale = saved;
+    } catch {
+      // The current tab or configured default still works when storage is blocked.
+    }
   }
   const path = versions[locale] ?? versions['zh-CN'] ?? versions.en;
   if (!path) return;

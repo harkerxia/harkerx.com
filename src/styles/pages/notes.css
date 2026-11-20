@@ -16,6 +16,11 @@ body[data-type='notes'] #page {
   background: linear-gradient(125deg, #315e86, #4f7fa6);
 }
 
+/* Keep the banner inset continuous across the shared card breakpoint. */
+.notes-header .card-content {
+  padding-inline: clamp(1rem, 5vw, 2rem);
+}
+
 .notes-header-cover {
   inset: 0;
   width: 100%;
@@ -33,6 +38,12 @@ body[data-type='notes'] #page {
   pointer-events: none;
 }
 
+.notes-header .author-content-item-tips {
+  position: relative;
+  top: 6px;
+  left: 2px;
+}
+
 .notes-header .author-content-item-title {
   color: inherit;
   line-height: 1.4;
@@ -40,7 +51,7 @@ body[data-type='notes'] #page {
 }
 
 .notes-header .card-content .banner-button-group {
-  left: 1.8rem;
+  left: clamp(1rem, 5vw, 1.8rem);
   right: auto;
   bottom: 1.2rem;
 }
@@ -226,7 +237,6 @@ body[data-type='notes'] #page {
   #notes .waterfall { --notes-columns: 1; }
   #notes .item { padding: 16px var(--notes-padding); }
   #notes .notes-content-link { min-height: 44px; }
-  .notes-header .card-content .banner-button-group { left: 1rem; right: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

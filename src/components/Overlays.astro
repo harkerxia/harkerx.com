@@ -14,7 +14,9 @@ const tags = taxonomy(posts, "tags");
 const categories = taxonomy(posts, "categories");
 const updated = new Date();
 const rssLink = cfg.nav.right.custom.find((item) => item.id === "rss-feed");
-const themeSwitch = cfg.nav.right.custom.find((item) => item.id === "theme-toggle");
+const themeSwitch = cfg.display_mode.switch
+  ? cfg.nav.right.custom.find((item) => item.id === "theme-toggle")
+  : undefined;
 const actionLabels: Record<string, string> = {
   toggleKeyboard: "keyboardDisable",
   showConsole: "keyboardConsole",
@@ -167,15 +169,17 @@ const contextItems = [
         )}
       </div>
       <div class="button-group tw:[#console_&]:flex tw:[#console_&]:justify-center">
-        <div class="console-btn-item tw:[#console_.button-group_&]:cursor-pointer">
-          <button
-            class="darkmode_switchbutton tw:[#sidebar_#sidebar-menus_.sidebar-menu-item_&]:cursor-pointer"
-            data-solitude-action="toggleTheme"
-            aria-label={t("toggleTheme")} data-i18n-aria-label={"toggleTheme"}
-          >
-            <i class="solitude fas fa-circle-half-stroke" />
-          </button>
-        </div>
+        {cfg.display_mode.switch && (
+          <div class="console-btn-item tw:[#console_.button-group_&]:cursor-pointer">
+            <button
+              class="darkmode_switchbutton tw:[#sidebar_#sidebar-menus_.sidebar-menu-item_&]:cursor-pointer"
+              data-solitude-action="toggleTheme"
+              aria-label={t("toggleTheme")} data-i18n-aria-label={"toggleTheme"}
+            >
+              <i class="solitude fas fa-circle-half-stroke" />
+            </button>
+          </div>
+        )}
         <div
           class="console-btn-item tw:[#console_.button-group_&]:cursor-pointer"
           id="consoleHideAside"
@@ -251,31 +255,34 @@ const contextItems = [
       class="keyboardList tw:[#keyboard-tips_&]:flex tw:[#keyboard-tips_&]:flex-col"
       role="list"
     >
-      {cfg.keyboard.list.map((item, index: number) => (
-        <div
-          class="keyboardItem tw:[#keyboard-tips_&]:grid tw:[#keyboard-tips_&]:items-center"
-          role="listitem"
-          data-shortcut-index={index}
-          data-shortcut-action={item.action}
-          data-shortcut-custom-label={String(Boolean(item.name))}
-          data-theme-light-label={t("keyboardThemeLight")} data-i18n-data-theme-light-label={"keyboardThemeLight"}
-          data-theme-dark-label={t("keyboardThemeDark")} data-i18n-data-theme-dark-label={"keyboardThemeDark"}
-        >
-          <div class="keyGroup tw:[#keyboard-tips_&]:flex tw:[#keyboard-tips_&]:items-center">
-            <kbd class="key">
-              {item.modifier === "mod" ? "⌘/Ctrl" : "Shift"}
-            </kbd>
-            <kbd class="key">{item.key}</kbd>
+      {cfg.keyboard.list.map((item, index) => {
+        if (!cfg.display_mode.switch && item.action?.trim() === "toggleTheme") return null;
+        return (
+          <div
+            class="keyboardItem tw:[#keyboard-tips_&]:grid tw:[#keyboard-tips_&]:items-center"
+            role="listitem"
+            data-shortcut-index={index}
+            data-shortcut-action={item.action}
+            data-shortcut-custom-label={String(Boolean(item.name))}
+            data-theme-light-label={t("keyboardThemeLight")} data-i18n-data-theme-light-label={"keyboardThemeLight"}
+            data-theme-dark-label={t("keyboardThemeDark")} data-i18n-data-theme-dark-label={"keyboardThemeDark"}
+          >
+            <div class="keyGroup tw:[#keyboard-tips_&]:flex tw:[#keyboard-tips_&]:items-center">
+              <kbd class="key">
+                {item.modifier === "mod" ? "⌘/Ctrl" : "Shift"}
+              </kbd>
+              <kbd class="key">{item.key}</kbd>
+            </div>
+            <div class="keyContent">
+              <span class="content">
+                {item.name
+                  ? <I18n text={item.name} />
+                  : <I18n k={actionLabels[item.action ?? ""] ?? item.action ?? ""} />}
+              </span>
+            </div>
           </div>
-          <div class="keyContent">
-            <span class="content">
-              {item.name
-                ? <I18n text={item.name} />
-                : <I18n k={actionLabels[item.action ?? ""] ?? item.action ?? ""} />}
-            </span>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </aside>
 )}
@@ -324,33 +331,37 @@ const contextItems = [
           </div>
         )}
     </div>
-    <div class="mobile-menu-features">
-      <span class="sidebar-menu-item-title"><I18n k="sidebarFeatures" /></span>
-      <div class="sidebar-menu-item tw:[#sidebar_#sidebar-menus_&]:flex tw:[#sidebar_#sidebar-menus_&]:flex-col">
-        {cfg.nav.right.random && (
-          <button id="mobile-random-post" type="button" class="menu-child" data-solitude-action="randomPost">
-            <i class="solitude fas fa-shuffle" aria-hidden="true" />
-            <span><I18n k="randomPost" /></span>
-          </button>
-        )}
-        {rssLink && (
-          <a id="mobile-rss-feed" class="menu-child" href={url(rssLink.url ?? "/rss.xml")} data-astro-reload data-feed-link data-feed-en={url("/en/rss.xml")} data-feed-zh={url("/rss.xml")}>
-            <i class={rssLink.icon || "fas fa-rss"} aria-hidden="true" />
-            <span><I18n text={rssLink.name} /></span>
-          </a>
-        )}
-        {themeSwitch && (
-          <button id="mobile-theme-toggle" type="button" class="darkmode_switchbutton menu-child" data-solitude-action={themeSwitch.action ?? "toggleTheme"}>
-            <i class={themeSwitch.icon || "fas fa-circle-half-stroke"} aria-hidden="true" />
-            <span><I18n k="displayMode" /></span>
-          </button>
-        )}
-        <button id="mobile-language-switch" type="button" class="menu-child" data-ui-language-switch aria-label="Switch to Chinese">
-          <i class="solitude fas fa-language" aria-hidden="true" />
-          <span data-ui-language-label>中文</span>
-        </button>
+    {(cfg.nav.right.random || rssLink || themeSwitch || cfg.language.switch) && (
+      <div class="mobile-menu-features">
+        <span class="sidebar-menu-item-title"><I18n k="sidebarFeatures" /></span>
+        <div class="sidebar-menu-item tw:[#sidebar_#sidebar-menus_&]:flex tw:[#sidebar_#sidebar-menus_&]:flex-col">
+          {cfg.nav.right.random && (
+            <button id="mobile-random-post" type="button" class="menu-child" data-solitude-action="randomPost">
+              <i class="solitude fas fa-shuffle" aria-hidden="true" />
+              <span><I18n k="randomPost" /></span>
+            </button>
+          )}
+          {rssLink && (
+            <a id="mobile-rss-feed" class="menu-child" href={url(rssLink.url ?? "/rss.xml")} data-astro-reload data-feed-link data-feed-en={url("/en/rss.xml")} data-feed-zh={url("/rss.xml")}>
+              <i class={rssLink.icon || "fas fa-rss"} aria-hidden="true" />
+              <span><I18n text={rssLink.name} /></span>
+            </a>
+          )}
+          {themeSwitch && (
+            <button id="mobile-theme-toggle" type="button" class="darkmode_switchbutton menu-child" data-solitude-action={themeSwitch.action ?? "toggleTheme"}>
+              <i class={themeSwitch.icon || "fas fa-circle-half-stroke"} aria-hidden="true" />
+              <span><I18n k="displayMode" /></span>
+            </button>
+          )}
+          {cfg.language.switch && (
+            <button id="mobile-language-switch" type="button" class="menu-child" data-ui-language-switch aria-label="Switch to Chinese">
+              <i class="solitude fas fa-language" aria-hidden="true" />
+              <span data-ui-language-label>中文</span>
+            </button>
+          )}
+        </div>
       </div>
-    </div>
+    )}
     <span class="sidebar-menu-item-title"><I18n k="sidebarNavigation" /></span>
     <Menu mobile />
     <span class="sidebar-menu-item-title"><I18n k="tags" /></span>
@@ -422,7 +433,7 @@ const contextItems = [
           繁
         </button>
       )}
-      {cfg.rightside.hide.mode && (
+      {cfg.display_mode.switch && cfg.rightside.hide.mode && (
         <button
           class="mode darkmode_switchbutton tw:[#sidebar_#sidebar-menus_.sidebar-menu-item_&]:cursor-pointer"
           type="button"
@@ -555,15 +566,17 @@ const contextItems = [
               </span>
             </button>
           )}
-        <button
-          class="rightMenu-item"
-          id="menu-darkmode"
-          type="button"
-          data-solitude-action="switchDarkMode"
-        >
-          <i class="solitude fas fa-circle-half-stroke" />
-          <span class="menu-darkmode-text"><I18n k="rightMenuDark" /></span>
-        </button>
+        {cfg.display_mode.switch && (
+          <button
+            class="rightMenu-item"
+            id="menu-darkmode"
+            type="button"
+            data-solitude-action="switchDarkMode"
+          >
+            <i class="solitude fas fa-circle-half-stroke" />
+            <span class="menu-darkmode-text"><I18n k="rightMenuDark" /></span>
+          </button>
+        )}
         {cfg.right_menu.translate && (
           <button class="rightMenu-item" id="menu-translate" type="button">
             <i class="solitude fas fa-language" />
@@ -571,19 +584,21 @@ const contextItems = [
           </button>
         )}
       </div>
-      <div class="rightMenu-group rightMenu-line rightMenu-language">
-        <button
-          class="rightMenu-item"
-          id="menu-language"
-          type="button"
-          data-ui-language-switch
-          aria-label="Switch to Chinese"
-          title="Switch to Chinese"
-        >
-          <i class="solitude fas fa-language" aria-hidden="true" />
-          <span data-ui-language-label>中文</span>
-        </button>
-      </div>
+      {cfg.language.switch && (
+        <div class="rightMenu-group rightMenu-line rightMenu-language">
+          <button
+            class="rightMenu-item"
+            id="menu-language"
+            type="button"
+            data-ui-language-switch
+            aria-label="Switch to Chinese"
+            title="Switch to Chinese"
+          >
+            <i class="solitude fas fa-language" aria-hidden="true" />
+            <span data-ui-language-label>中文</span>
+          </button>
+        </div>
+      )}
     </nav>
     <div id="rightmenu-mask" />
   </>

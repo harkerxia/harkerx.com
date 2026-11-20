@@ -1,6 +1,7 @@
 ---
 import I18n from "./I18n.astro";
 import { cfg, config, t, url } from '../lib/site';
+import { pageTypeEnabled } from '../lib/page-availability';
 const f = cfg.footer;
 const year = new Date().getFullYear();
 const start = new Date(cfg.aside.siteinfo.runtime).getFullYear();
@@ -61,7 +62,7 @@ const start = new Date(cfg.aside.siteinfo.runtime).getFullYear();
           </div>
         </div>
       ))}
-    {f.randomlink && (
+    {f.randomlink && pageTypeEnabled("links") && (
       <div class="footer-group">
         <div class="footer-title-group tw:[#footer_#st-footer_&]:flex tw:[#footer_#st-footer_&]:items-center">
           <h3 class="footer-title"><I18n k="randomFriends" /></h3>
@@ -93,7 +94,7 @@ const start = new Date(cfg.aside.siteinfo.runtime).getFullYear();
             <img
               class="author-avatar tw:[#sidebar_#sidebar-menus_>_&]:text-center"
               src={url(cfg.site.icon)}
-              alt=""
+              alt={config.title}
             />
             {config.author.name}
           </a>

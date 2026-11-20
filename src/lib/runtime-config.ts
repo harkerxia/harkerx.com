@@ -27,6 +27,18 @@ export function runtimeConfig(
   const globalTotal = links.links.reduce((n, g) => n + g.link_list.length, 0);
   const asyncLinks =
     page.type === "links" && total > cfg.page.links.async_threshold;
+  const randomLinks = cfg.page.links.enable && cfg.footer.randomlink;
+  const valineEnabled = cfg.comment.use.split(",").includes("valine");
+  const valineArticleLinks: Record<string, Partial<Record<UiLocale, string>>> = {};
+  if (valineEnabled) {
+    const sources = new Map(posts.map((post) => [postIdentity(post), post]));
+    for (const version of versions) {
+      const source = sources.get(postIdentity(version));
+      if (!source) continue;
+      const path = url(legacyPostPath(source));
+      (valineArticleLinks[path] ??= {})[postLocale(version)] = url(contentPath(version));
+    }
+  }
   const right =
     cfg.right_menu.enable &&
     page.right_menu !== false &&
@@ -72,7 +84,7 @@ export function runtimeConfig(
     random_posts: localizedPosts
       .filter((p) => p.data.random)
       .map((p) => url(contentPath(p))),
-    randomlink: cfg.footer.randomlink,
+    randomlink: randomLinks,
     lazyload: { ...cfg.lazyload, error: url(cfg.lazyload.errorimg) },
     friend_links: {
       data: inlineLinks,
@@ -98,7 +110,7 @@ export function runtimeConfig(
       search: (cfg.search.enable
         ? cfg.search.type
         : false) as import("../scripts/types").SearchProvider,
-      friend_links: asyncLinks || (cfg.footer.randomlink && globalTotal > 0),
+      friend_links: asyncLinks || (randomLinks && globalTotal > 0),
       keyboard: cfg.keyboard.enable,
       music: cfg.capsule.enable || cfg.music.enable,
       right_menu: right,
@@ -202,12 +214,8 @@ export function runtimeConfig(
     },
     covercolor: cfg.post.covercolor,
     comment_runtime: {
-      article_links: Object.fromEntries(posts.map((post) => [
-        url(legacyPostPath(post)),
-        Object.fromEntries(versions.filter((version) => postIdentity(version) === postIdentity(post))
-          .map((version) => [postLocale(version), url(contentPath(version))])),
-      ])),
-      routes: Object.fromEntries(
+      article_links: valineArticleLinks,
+      routes: valineEnabled ? Object.fromEntries(
         [...posts, ...pages]
           .filter((p) =>
             pageCommentsEnabled(
@@ -216,7 +224,7 @@ export function runtimeConfig(
             ),
           )
           .map((p) => [url(p.collection === "posts" ? legacyPostPath(p) : contentPath(p)), p.data.title]),
-      ),
+      ) : {},
       default_avatar: url("/img/icons/favicon.png"),
       barrage_script: url("/js/third_party/barrage.min.js"),
     },

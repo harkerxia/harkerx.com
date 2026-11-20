@@ -91,6 +91,12 @@ declare global {
     Valine?: new (options: Record<string, unknown>) => ValineInstance;
     twikoo?: {
       init(options: Record<string, unknown>): Promise<Destroyable | undefined>;
+      getCommentsCount(options: {
+        envId: string;
+        region?: string;
+        urls: string[];
+        includeReply: boolean;
+      }): Promise<Array<{ url: string; count: number }>>;
     };
     Waline?: { init(options: Record<string, unknown>): Destroyable };
     Artalk?: { init(options: Record<string, unknown>): Destroyable };

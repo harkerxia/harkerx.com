@@ -16,6 +16,7 @@ import {
 } from "./content";
 import { config, cfg, t, url } from "./site";
 import { pageData } from "./data";
+import { pageTypeEnabled } from "./page-availability";
 export interface ArticleLanguage {
   id: string;
   locale: "zh-CN" | "en";
@@ -49,12 +50,23 @@ export async function getRoutes(): Promise<Route[]> {
     total: chunks.length,
   }));
   const articleVersions = await getArticleVersions();
+  const versionPaths = new Map<string, ArticleLanguage["versions"]>();
+  const publishedVersionPaths = new Map<string, ArticleLanguage["versions"]>();
+  for (const version of articleVersions) {
+    const id = postIdentity(version);
+    const paths = versionPaths.get(id) ?? {};
+    const path = url(contentPath(version));
+    paths[postLocale(version)] = path;
+    versionPaths.set(id, paths);
+    if (!version.data.draft) {
+      const publishedPaths = publishedVersionPaths.get(id) ?? {};
+      publishedPaths[postLocale(version)] = path;
+      publishedVersionPaths.set(id, publishedPaths);
+    }
+  }
   for (const entry of articleVersions) {
     const id = postIdentity(entry);
-    const versions = Object.fromEntries(
-      articleVersions.filter((version) => postIdentity(version) === id)
-        .map((version) => [postLocale(version), url(contentPath(version))]),
-    );
+    const versions = versionPaths.get(id)!;
     routes.push({
       path: contentPath(entry),
       kind: "post",
@@ -82,8 +94,8 @@ export async function getRoutes(): Promise<Route[]> {
         taxonomy: kind,
       });
   }
-  // Optional pages are published only after the site has real content for them.
-  // An explicit Markdown page can always opt in through its front matter.
+  // Publish implicit pages when their content or integration is ready.
+  // Markdown pages supply their own content, subject to the page type switch.
   const defaults: [string, string, string, boolean][] = [
     ["/archives/", "archives", t("allPosts"), true],
     [
@@ -98,7 +110,7 @@ export async function getRoutes(): Promise<Route[]> {
       cfg.notes.page,
       "notes",
       t("notes"),
-      cfg.notes.enable && pageData(undefined, "notes").items.length > 0,
+      pageData(undefined, "notes").items.length > 0,
     ],
     [
       cfg.recent_comments.page,
@@ -111,7 +123,7 @@ export async function getRoutes(): Promise<Route[]> {
     pages.map((p) => normalizedRoutePath(contentPath(p))),
   );
   for (const [path, type, title, enabled] of defaults)
-    if (enabled && !explicitPaths.has(normalizedRoutePath(path)))
+    if (enabled && pageTypeEnabled(type) && !explicitPaths.has(normalizedRoutePath(path)))
       routes.push({ path, kind: "page", type, title });
   for (const entry of pages)
     routes.push({
@@ -126,10 +138,7 @@ export async function getRoutes(): Promise<Route[]> {
     if (entry.data.draft) continue;
     const target = contentPath(entry);
     const path = target.replace(/^\/zh\/p\//, "/p/");
-    const shareVersions = Object.fromEntries(
-      articleVersions.filter((version) => !version.data.draft && postIdentity(version) === entry.id)
-        .map((version) => [postLocale(version), url(contentPath(version))]),
-    );
+    const shareVersions = publishedVersionPaths.get(entry.id) ?? {};
     redirects.set(normalizedRoutePath(path), { path, title: entry.data.title, target, shareVersions });
   }
   for (const entry of [...posts, ...pages]) {

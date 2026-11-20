@@ -8,7 +8,6 @@
 .recent-post-item > .recent-post-info .recent-post-info-top .recent-post-info-top-tips {
   flex-wrap: wrap;
   gap: var(--efu-space-1) var(--efu-space-2);
-  margin-bottom: var(--efu-space-2);
   line-height: 1.4;
 }
 .recent-post-item > .recent-post-info .recent-post-info-top .recent-post-info-top-tips > * {
@@ -20,7 +19,7 @@
 .recent-post-item .article-meta-wrap { flex-wrap: wrap; align-items: flex-end; gap: var(--efu-space-2); white-space: normal; }
 .recent-post-item .article-meta-wrap > .article-meta.tags { flex: 1 1 120px; flex-wrap: wrap; min-width: 0; gap: 4px 8px; overflow: visible; white-space: normal; margin: 0; }
 .recent-post-item .article-meta-wrap > .article-meta > .article-meta__tags { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
-.recent-post-item .article-meta-wrap > .post-card-meta-details { flex: 0 0 auto; margin-inline-start: auto; }
+.recent-post-item .article-meta-wrap > .post-card-stats { flex: 0 0 auto; margin-inline-start: auto; }
 .recent-post-item .article-meta-wrap:has(.post-card-stats) > .article-meta.tags { flex-basis: 100px; }
 /* Keep loaded participants on one footer row; these unlayered tag rules
    must respect the hidden state applied by the shared comments renderer. */
@@ -110,7 +109,7 @@ button:disabled:not(.post-like-button) { cursor: default; opacity: .45; }
 /* Collapse the comment shortcut and any empty shell while comments are visible. */
 #rightside .rs_show > button[hidden],
 #rightside .rs_show:not(:has(> button:not([hidden]))) { display: none; }
-@media (min-width: 1201px) {
+@media (width > 1200px) {
   #rightside .rs_show:not(:has(> button:not(.mobile):not([hidden]))) { display: none; }
 }
 #local-search #search-tips.search-status-only { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

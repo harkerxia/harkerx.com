@@ -426,6 +426,22 @@
   font-size: 18px !important;
 }
 
+/* Keep translated controls within the comment card at narrow widths. */
+#twikoo .tk-comments-title {
+  flex-wrap: wrap;
+}
+
+#twikoo .tk-comments-actions {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#twikoo .tk-comments-sort {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
 /* Separate comment editor from comment list */
 #twikoo .tk-comments-container {
   margin-top: 24px;

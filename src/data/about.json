@@ -117,8 +117,8 @@
         {
           "name": "AI Lifelogger",
           "status": "In progress",
-          "description": "A Telegram journaling assistant that turns conversations into diary entries, with long-term memory and layered summaries.",
-          "tags": ["Python", "SQLite", "Telegram"],
+          "description": "A Telegram-based personal memory system that turns everyday conversations into structured journals, combining persistent memory with hierarchical summarization for long-term recall.",
+          "tags": ["Python", "SQLite", "LLM APIs", "Telegram"],
           "icon": "fas fa-book-open",
           "color": "#397d70",
           "url": "https://github.com/harkerxia/diary-frieren"
@@ -126,37 +126,37 @@
         {
           "name": "PromptXBench",
           "status": "In progress",
-          "description": "A database-backed workspace for organizing and comparing LLM prompts across models, versions, and test cases.",
-          "tags": ["LLM evaluation", "Databases"],
+          "description": "Designing a relational workbench for versioning LLM prompts, organizing reusable test cases, and comparing model responses through evaluation scores, latency, and token usage.",
+          "tags": ["Oracle SQL", "Database Design", "LLM Evaluation"],
           "icon": "fas fa-flask",
           "color": "#7561aa"
         },
         {
           "name": "File Tamper Detector",
-          "description": "A Java desktop tool that uses SHA-256 to detect file changes, built with MVC and tested with JUnit.",
-          "tags": ["Java", "SHA-256", "JUnit"],
+          "description": "A Java desktop application that monitors file integrity through SHA-256 snapshots and differential scanning, with MVC architecture, JSON persistence, and JUnit testing.",
+          "tags": ["Java", "SHA-256", "MVC", "JUnit"],
           "icon": "fas fa-shield-halved",
           "color": "#42669c",
           "url": "https://github.com/harkerxia/file-tamper-detector"
         },
         {
           "name": "ParkShare",
-          "description": "A peer-to-peer parking marketplace. I worked on availability, reservations, and booking-conflict logic.",
-          "tags": ["FastAPI", "Supabase", "Python"],
+          "description": "A peer-to-peer parking marketplace built at UBC BizTech KickStart. Developed slot-based availability and reservation logic to prevent booking conflicts, integrating FastAPI with Supabase.",
+          "tags": ["Python", "FastAPI", "Supabase"],
           "icon": "fas fa-square-parking",
           "color": "#a57435"
         },
         {
           "name": "XiaoWen",
-          "description": "A C++ Windows utility for system controls and automation, built with Win32 APIs and multithreading.",
-          "tags": ["C++", "Win32 API", "Automation"],
+          "description": "A multithreaded C++ Windows utility integrating keyboard-driven controls, display customization, scheduled reminders, and system automation through low-level Win32 APIs.",
+          "tags": ["C++", "Win32 API", "Multithreading"],
           "icon": "fas fa-gears",
           "color": "#527c9d"
         },
         {
           "name": "AlphaGen",
-          "description": "A supervised-learning experiment exploring next-move prediction using Generals.io replay data.",
-          "tags": ["Python", "Machine learning"],
+          "description": "A supervised-learning exploration of next-move prediction in Generals.io, extending earlier research through replay-derived features, model experimentation, and prediction evaluation.",
+          "tags": ["Python", "Machine Learning", "Game AI"],
           "icon": "fas fa-chess-board",
           "color": "#9d6268"
         }

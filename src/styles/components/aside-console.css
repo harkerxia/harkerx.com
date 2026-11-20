@@ -1,17 +1,12 @@
 /* Aside cards, table of contents, and console surfaces. */
-@media screen and (min-width: 1200px) {
+@media screen and (width > 1200px) {
   #aside-content {
     width: 300px;
-  }
-}
-
-@media screen and (min-width: 1200px) {
-  #aside-content {
     padding-left: 15px;
   }
 }
 
-@media screen and (max-width: 1199px) {
+@media screen and (max-width: 1200px) {
   #aside-content .card-widget:not(#card-toc) {
     display: none;
   }
@@ -1005,7 +1000,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1200px) {
   #console #consoleHideAside {
     display: none;
   }

@@ -206,7 +206,7 @@ export const rm = {
     const rightConfig = Solitude.config.right_menu;
     if (!button || !rightConfig) return;
     const available =
-      hasPageAside() && window.matchMedia("(min-width: 1200px)").matches;
+      hasPageAside() && window.matchMedia("(width > 1200px)").matches;
     button.hidden = !available;
     button.style.display = available ? "flex" : "none";
     if (!available) return;

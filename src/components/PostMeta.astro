@@ -1,5 +1,6 @@
 ---
 import I18n from "./I18n.astro";
+import { postTwikooCountEnabled } from '../lib/comment-policy';
 import { cfg, t, url, dateLabel, isoDate, termPath } from '../lib/site';
 import { legacyPostPath, postIdentity, readingStats, type Post } from '../lib/content';
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 const { post } = Astro.props;
 const p = post.data;
+const showTwikooCount = cfg.post.meta.comment && postTwikooCountEnabled(p.comment);
 const { count, minutes } = readingStats(post.body ?? '');
 ---
 
@@ -79,16 +81,22 @@ const { count, minutes } = readingStats(post.body ?? '');
           </span>
         </span>
       )}
+      {showTwikooCount && (
+        <span class="post-meta-comments" title={t("comments")} data-i18n-title="comments">
+          <i class="post-meta-icon solitude fas fa-comment" aria-hidden="true" />
+          <span data-twikoo-count={url(legacyPostPath(post))}>—</span>
+        </span>
+      )}
       {cfg.interactions.enable && (
         <span class="post-meta-views" title={t("pageViews")} data-i18n-title="pageViews">
           <i class="post-meta-icon solitude fas fa-eye" aria-hidden="true" />
-          <span data-post-views>0</span>
+          <span data-post-views>—</span>
         </span>
       )}
       {cfg.interactions.enable && (
         <span class="post-meta-likes" title={t("postLikes")} data-i18n-title="postLikes">
           <i class="post-meta-icon solitude fas fa-heart" aria-hidden="true" />
-          <span data-post-likes>0</span>
+          <span data-post-likes>—</span>
         </span>
       )}
       {cfg.post.meta.locate && (
@@ -110,9 +118,10 @@ const { count, minutes } = readingStats(post.body ?? '');
           </span>
         )}
       {cfg.post.meta.comment &&
+        !showTwikooCount &&
         p.comment &&
         cfg.comment.count &&
-        cfg.comment.use && (
+        cfg.comment.use.split(",").includes("valine") && (
           <a href="#post-comment">
             <i class="solitude fas fa-comment" />
             <span

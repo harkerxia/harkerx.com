@@ -51,8 +51,10 @@ const initializeComments = async () => {
     }
   }
   if (enabled.some((provider) => provider !== 'valine')) {
-    const { initializeOtherProviders } = await import('./comments/providers');
-    if (!signal.aborted) void initializeOtherProviders(enabled);
+    const adapter = await import('./comments/providers');
+    if (signal.aborted) return;
+    if (enabled.includes('twikoo')) void adapter.renderTwikooCounts();
+    void adapter.initializeOtherProviders(enabled);
   }
 };
 

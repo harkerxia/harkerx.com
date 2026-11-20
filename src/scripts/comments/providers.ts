@@ -18,6 +18,32 @@ document.addEventListener("astro:after-swap", () => {
   }
 });
 
+export async function renderTwikooCounts() {
+  const countsToRender = Array.from(document.querySelectorAll<HTMLElement>("[data-twikoo-count]"));
+  if (!countsToRender.length) return;
+  const signal = lifecycle.signal;
+  const { envId, region, option } = Solitude.config.twikoo;
+  const entries = countsToRender.map((node) => ({
+    node,
+    path: new URL(node.dataset.twikooCount!, location.origin).pathname,
+  }));
+  const urls = [...new Set(entries.map(({ path }) => path))];
+  try {
+    await Solitude.loadScript(Solitude.config.cdn.twikoo);
+    if (signal.aborted) return;
+    const counts = await window.twikoo!.getCommentsCount({ envId, region, ...option, urls, includeReply: true });
+    if (signal.aborted || !Array.isArray(counts)) return;
+    const byPath = new Map(counts.map(({ url, count }) => [url, count]));
+    for (const { node, path } of entries) {
+      const count = byPath.get(path);
+      if (node.isConnected && count !== undefined && Number.isSafeInteger(count) && count >= 0)
+        node.textContent = String(count);
+    }
+  } catch (error) {
+    if (!signal.aborted) console.warn("Unable to load Twikoo comment counts:", error);
+  }
+}
+
 export const initializeOtherProviders = async (enabled: CommentProvider[]) => {
   const cdn = Solitude.config.cdn || {};
   const signal = lifecycle.signal;

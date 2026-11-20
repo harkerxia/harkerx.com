@@ -1,5 +1,6 @@
 ---
 import I18n from "./I18n.astro";
+import { postTwikooCountEnabled } from '../lib/comment-policy';
 import { cfg, t, url, termPath, dateLabel, isoDate } from '../lib/site';
 import { contentPath, legacyPostPath, postIdentity, type Post } from '../lib/content';
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 const { post, index = 0 } = Astro.props;
 const p = post.data;
+const showCommentCount = cfg.comment.card_count && postTwikooCountEnabled(p.comment);
 const right =
   cfg.index_post_list.direction !== 'column' &&
   (cfg.index_post_list.cover === 'right' ||
@@ -35,24 +37,29 @@ const right =
   </div>
   <div class="recent-post-info tw:[.recent-post-item_>_&]:cursor-pointer tw:[.recent-post-item_>_&]:relative tw:[.recent-post-item_>_&]:flex tw:[.recent-post-item_>_&]:overflow-hidden tw:[.recent-post-item_>_&]:flex-col tw:[.recent-post-item_>_&]:justify-between">
     <div class="recent-post-info-top tw:[.recent-post-item_>_.recent-post-info_&]:relative">
-      <div class="recent-post-info-top-tips tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_&]:flex">
-        {p.sticky && (
-          <span class="article-meta sticky-warp tw:[.article-meta-wrap_>_&]:whitespace-nowrap tw:[.article-meta-wrap_>_&]:overflow-hidden tw:[.article-meta-wrap_>_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:relative tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:justify-center tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:items-center">
-            <i class="solitude fas fa-thumbtack sticky orange" />
-            <span class="sticky orange"><I18n k="homeSticky" /></span>
-          </span>
-        )}
-        {p.categories.map((c) => (
-          <span class="original tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:relative">
-            {c}
-          </span>
-        ))}
-        <a
-          class="unvisited-post tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:relative"
-          href={url(contentPath(post))} data-article-bind="href:path"
-        >
-          <I18n k="homeRead" />
-        </a>
+      <div class="post-card-top-meta">
+        <div class="recent-post-info-top-tips tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_&]:flex">
+          {p.sticky && (
+            <span class="article-meta sticky-warp tw:[.article-meta-wrap_>_&]:whitespace-nowrap tw:[.article-meta-wrap_>_&]:overflow-hidden tw:[.article-meta-wrap_>_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:relative tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:justify-center tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_>_&]:items-center">
+              <i class="solitude fas fa-thumbtack sticky orange" />
+              <span class="sticky orange"><I18n k="homeSticky" /></span>
+            </span>
+          )}
+          {p.categories.map((c) => (
+            <span class="original tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:relative">
+              {c}
+            </span>
+          ))}
+          <a
+            class="unvisited-post tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:flex tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_.recent-post-info-top-tips_&]:relative"
+            href={url(contentPath(post))} data-article-bind="href:path"
+          >
+            <I18n k="homeRead" />
+          </a>
+        </div>
+        <span class="post-meta-date">
+          <time datetime={isoDate(p.date)}>{dateLabel(p.date)}</time>
+        </span>
       </div>
       <a
         class="article-title tw:[.recent-post-item_>_.recent-post-info_.recent-post-info-top_&]:overflow-hidden"
@@ -89,23 +96,28 @@ const right =
           ))}
         </span>
       )}
-      <span class="post-card-meta-details">
-        {cfg.interactions.enable && (
-          <span class="post-card-stats" data-post-stats={postIdentity(post)}>
-            <span class="post-card-stat" title={t("pageViews")} data-i18n-title="pageViews">
-              <i class="solitude fas fa-eye" aria-hidden="true" />
-              <span data-post-views>0</span>
+      {(showCommentCount || cfg.interactions.enable) && (
+        <span class="post-card-stats" data-post-stats={cfg.interactions.enable ? postIdentity(post) : undefined}>
+          {showCommentCount && (
+            <span class="post-card-stat" title={t("comments")} data-i18n-title="comments">
+              <i class="solitude fas fa-comment" aria-hidden="true" />
+              <span data-twikoo-count={url(legacyPostPath(post))}>—</span>
             </span>
-            <span class="post-card-stat" title={t("postLikes")} data-i18n-title="postLikes">
-              <i class="solitude fas fa-heart" aria-hidden="true" />
-              <span data-post-likes>0</span>
-            </span>
-          </span>
-        )}
-        <span class="post-meta-date">
-          <time datetime={isoDate(p.date)}>{dateLabel(p.date)}</time>
+          )}
+          {cfg.interactions.enable && (
+            <>
+              <span class="post-card-stat" title={t("pageViews")} data-i18n-title="pageViews">
+                <i class="solitude fas fa-eye" aria-hidden="true" />
+                <span data-post-views>—</span>
+              </span>
+              <span class="post-card-stat" title={t("postLikes")} data-i18n-title="postLikes">
+                <i class="solitude fas fa-heart" aria-hidden="true" />
+                <span data-post-likes>—</span>
+              </span>
+            </>
+          )}
         </span>
-      </span>
+      )}
     </div>
   </div>
 </article>

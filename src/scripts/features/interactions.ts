@@ -13,6 +13,7 @@ const updateKey = 'harkerx-interactions-updated';
 
 export function initPostInteractions() {
   if (!Solitude.config.interactions.enable) return;
+  const readOnly = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   const groups = new Map<string, HTMLElement[]>();
   document.querySelectorAll<HTMLElement>('[data-post-stats]').forEach(node => {
     const id = node.dataset.postStats;
@@ -33,7 +34,7 @@ export function initPostInteractions() {
   const signal = lifecycle.signal;
   const states = new Map<string, Stats>();
   const generations = new Map<string, number>();
-  let busy = Boolean(button);
+  let busy = Boolean(button) && !readOnly;
   let unavailable = false;
   let refreshQueued = false;
   const live = () => !signal.aborted;
@@ -46,10 +47,11 @@ export function initPostInteractions() {
     const action = liked ? 'postUnlike' : 'postLike';
     button.disabled = busy;
     button.setAttribute('aria-busy', String(busy));
-    button.setAttribute('aria-pressed', String(liked));
-    button.setAttribute('aria-label', text(action));
-    button.dataset.i18nAriaLabel = action;
-    button.dataset.i18nTitle = unavailable ? 'postStatsUnavailable' : action;
+    if (readOnly) button.removeAttribute('aria-pressed');
+    else button.setAttribute('aria-pressed', String(liked));
+    button.dataset.i18nAriaLabel = readOnly ? 'postStatsReadOnly' : action;
+    button.setAttribute('aria-label', text(button.dataset.i18nAriaLabel));
+    button.dataset.i18nTitle = readOnly ? 'postStatsReadOnly' : unavailable ? 'postStatsUnavailable' : action;
     button.title = text(button.dataset.i18nTitle);
     button.querySelector<HTMLElement>('[data-post-like-label]')!.textContent = text(liked ? 'postLiked' : 'postLike');
     if (state) button.querySelector<HTMLElement>('[data-post-like-count]')!.textContent = String(state.likes);
@@ -91,7 +93,7 @@ export function initPostInteractions() {
     const timer = window.setTimeout(abort, 10000);
     try {
       const response = await fetch(api + encodeURIComponent(id) + suffix, {
-        method, credentials: 'include', cache: 'no-store', signal: controller.signal,
+        method, credentials: readOnly ? 'omit' : 'include', cache: 'no-store', signal: controller.signal,
         headers: method === 'GET' ? { Accept: 'application/json' } : { 'X-HarkerX-Action': '1' },
       });
       if (!response.ok) throw new InteractionError(response.status);
@@ -119,21 +121,27 @@ export function initPostInteractions() {
   async function initialize() {
     const ids = [...groups.keys()];
     const firstId = currentId ?? ids[0];
-    const handshake = async () => { accept(await request(firstId)); };
-    // Finish one credentialed GET before parallel reads can issue competing cookies.
-    if (navigator.locks) await navigator.locks.request('harkerx-interactions-session', { signal }, handshake);
-    else await handshake();
+    if (!readOnly) {
+      const handshake = async () => { accept(await request(firstId)); };
+      // Finish one credentialed GET before parallel reads can issue competing cookies.
+      if (navigator.locks) await navigator.locks.request('harkerx-interactions-session', { signal }, handshake);
+      else await handshake();
+    }
     if (!live()) return;
     await Promise.all(ids.map(async id => {
       try {
-        if (id === currentId) accept(await request(id, '/view', 'POST'));
-        else if (id !== firstId) accept(await request(id));
+        if (readOnly || id !== firstId) accept(await request(id));
+        else if (id === currentId) accept(await request(id, '/view', 'POST'));
       } catch { markUnavailable(id); }
     }));
   }
 
   if (button && currentId) lifecycle.listen(button, 'click', async () => {
     if (!live() || busy) return;
+    if (readOnly) {
+      Solitude.snackbarShow(text('postStatsReadOnly'), false, 2500);
+      return;
+    }
     busy = true;
     let desired = true;
     renderButton();

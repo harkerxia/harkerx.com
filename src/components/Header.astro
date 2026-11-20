@@ -14,8 +14,19 @@ const cover =
   post && !post.data.not_cover
     ? (post.data.cover ?? cfg.post.default.cover[0])
     : undefined;
+const connectGroups = cfg.nav.group_enable
+  ? Object.entries(cfg.nav.group)
+      .filter(([, items]) => items.length > 0)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+  : [];
 const navButtons: ThemeLink[] = [
-  ...cfg.nav.right.custom,
+  ...cfg.nav.right.custom.filter(
+    (item) =>
+      cfg.display_mode.switch ||
+      (item.id !== "theme-toggle" &&
+        item.action !== "switchDarkMode" &&
+        item.action !== "toggleTheme"),
+  ),
   ...(cfg.nav.right.random
     ? [{ name: t('randomPost'), icon: 'fas fa-shuffle', action: 'randomPost', id: 'randomPost_button' }]
     : []),
@@ -47,11 +58,12 @@ navButtons.sort(
       id="nav-group"
       class="tw:[#page-header_#nav_&]:flex tw:[#page-header_#nav_&]:relative tw:[#page-header_#nav_&]:items-center"
     >
+      <div class="nav-brand-space">
       <div
         id="blog_name"
         class="tw:[#nav_&]:flex tw:[#nav_&]:items-center tw:[#nav_&]:absolute"
       >
-        {Object.keys(cfg.nav.group).length > 0 && (
+        {connectGroups.length > 0 && (
           <div
             class="back-home-button tw:flex tw:items-center tw:justify-center"
           >
@@ -72,9 +84,7 @@ navButtons.sort(
             </svg>
             </button>
             <div id="nav-connect-links" class="back-menu-list-groups tw:[.back-home-button_&]:absolute tw:[.back-home-button_&]:flex-col">
-              {Object.entries(cfg.nav.group)
-                .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-                .map(([name, items]) => (
+              {connectGroups.map(([name, items]) => (
                   <div class="back-menu-list-group tw:[.back-home-button_&]:flex tw:[.back-home-button_&]:flex-col">
                     <div class="back-menu-list-title"><I18n text={name} /></div>
                     <div class="back-menu-list tw:flex tw:flex-row tw:flex-wrap tw:justify-between tw:[#sidebar_#sidebar-menus_.back-menu-list-groups_&]:justify-start">
@@ -123,6 +133,7 @@ navButtons.sort(
           <i aria-hidden="true" class="nav-home-icon solitude fas fa-home tw:[#nav_#site-name_i.fas&]:absolute tw:[#nav_#site-name_i.fas&]:flex tw:[#nav_#site-name_i.fas&]:items-center tw:[#nav_#site-name_i.fas&]:justify-center" />
         </a>
       </div>
+      </div>
       <div id="page-name-mask">
         <div id="page-name">
           <a
@@ -168,18 +179,20 @@ navButtons.sort(
             </a>
           </div>
         ))}
-        <div class="nav-button nav-language-button">
-          <button
-            id="language-switch"
-            class="language-switch-trigger"
-            type="button"
-            data-ui-language-switch
-            aria-label="Switch to Chinese"
-            title="Switch to Chinese"
-          >
-            <span data-ui-language-label>中文</span>
-          </button>
-        </div>
+        {cfg.language.switch && (
+          <div class="nav-button nav-language-button">
+            <button
+              id="language-switch"
+              class="language-switch-trigger"
+              type="button"
+              data-ui-language-switch
+              aria-label="Switch to Chinese"
+              title="Switch to Chinese"
+            >
+              <span data-ui-language-label>中文</span>
+            </button>
+          </div>
+        )}
         {cfg.console.enable && (
           <div
             class="nav-button tw:[#page-header_#nav_#nav-right_&]:cursor-pointer"

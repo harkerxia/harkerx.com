@@ -1,14 +1,16 @@
 ---
 import I18n from './I18n.astro';
-import { config, url } from '../lib/site';
+import { url } from '../lib/site';
+import { getNavigationMenus } from '../lib/content';
 interface Props {
   mobile?: boolean;
 }
 const { mobile = false } = Astro.props;
+const menus = await getNavigationMenus();
 ---
 
 <div class="menus_items tw:[#nav_&]:relative tw:[#nav_&]:text-center tw:[#nav_&]:flex tw:[#nav_&]:flex-row tw:[#nav_&]:justify-center tw:[#nav_&]:box-border">
-  {config.menus.map((item, index) => {
+  {menus.map((item, index) => {
     const Tag = mobile && item.children ? 'button' : 'a';
     return (
     <div class="menus_item tw:[#nav_.menus\_items_&]:flex tw:[#nav_.menus\_items_&]:flex-col tw:[#nav_.menus\_items_&]:items-center tw:[#nav_.menus\_items_&]:relative">

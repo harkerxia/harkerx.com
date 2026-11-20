@@ -1,5 +1,5 @@
 ---
-title: Thoughts
+title: Notes
 description: Where thoughts come to rest.
 type: notes
 data: notes

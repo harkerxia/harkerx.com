@@ -45,6 +45,10 @@ const {
   toc = false,
   article,
 } = Astro.props;
+// Keep the expanded homepage metadata separate from the visible site name.
+const seoTitle = type === "solitude"
+  ? (config.seo?.homeTitle?.trim() || config.title)
+  : title;
 const posts = await getPosts(),
   pages = await getPages();
 const versions = await getArticleVersions();
@@ -52,16 +56,13 @@ const articleCatalog = buildArticleCatalog(versions);
 const articleSeo = post ? deriveArticleSeo(post, versions, absolute) : undefined;
 const defaultUiLocale = normalizeUiLocale(config.locale);
 const runtime = runtimeConfig(posts, pages, { ...page, type }, defaultUiLocale, versions);
-const runtimeLanguages = Object.fromEntries(
-  (["en", "zh-CN"] as const).map((locale) => [
-    locale,
-    runtimeLanguagePatch(
-      runtimeConfig(posts, pages, { ...page, type }, locale, versions),
-    ),
-  ]),
-);
-const commentsEnabled =
-  Boolean(cfg.comment.use) && pageCommentsEnabled(type, page.comment);
+const alternateLocale = defaultUiLocale === "en" ? "zh-CN" : "en";
+const runtimeLanguages = cfg.language.switch
+  ? { [alternateLocale]: runtimeLanguagePatch(
+      runtimeConfig(posts, pages, { ...page, type }, alternateLocale, versions),
+    ) }
+  : undefined;
+const commentsEnabled = pageCommentsEnabled(type, page.comment);
 const pageConfig = {
   is_post: Boolean(post),
   is_page: type !== "solitude" && !post,
@@ -98,7 +99,7 @@ const inlineVars = Object.entries(vars)
   lang={articleSeo?.locale ?? defaultUiLocale}
   data-article-locale={articleSeo?.locale}
   data-ui-language={defaultUiLocale}
-  data-theme="light"
+  data-theme={cfg.display_mode.type === "dark" ? "dark" : "light"}
   style={inlineVars}
 >
   <head>
@@ -114,10 +115,10 @@ const inlineVars = Object.entries(vars)
     <meta name="generator" content={Astro.generator} />
     <title
       data-i18n-text={
-        post ? undefined : type === "solitude" ? config.title : title
+        post ? undefined : seoTitle
       }
       data-i18n-suffix={type === "solitude" ? undefined : ` | ${config.title}`}
-    >{type==='solitude'?config.title:`${title} | ${config.title}`}</title>
+    >{type==='solitude'?seoTitle:`${title} | ${config.title}`}</title>
     <meta
       name="description"
       content={description}
@@ -138,8 +139,8 @@ const inlineVars = Object.entries(vars)
     <link rel="icon" href={url(cfg.site.icon)} />
     <meta
       property="og:title"
-      content={title}
-      data-i18n-content-text={post ? undefined : title}
+      content={seoTitle}
+      data-i18n-content-text={post ? undefined : seoTitle}
     />
     <meta
       property="og:description"
@@ -191,15 +192,15 @@ const inlineVars = Object.entries(vars)
     <script
       is:inline
       data-astro-rerun
-      set:html={`(${bootstrapUiLanguage.toString()})(${json(defaultUiLocale)});`}
+      set:html={`(${bootstrapUiLanguage.toString()})(${json(defaultUiLocale)}, ${json(cfg.language.switch)});`}
     ></script>
     <script
       is:inline
       data-astro-rerun
-      set:html={`(${applyInitialTheme.toString()})(${json(cfg.display_mode.type)});`}
+      set:html={`(${applyInitialTheme.toString()})(${json(cfg.display_mode.type)}, ${json(cfg.display_mode.switch)});`}
     ></script>
     <template id="site-config" set:html={json(runtime)} />
-    <template id="site-ui-config" set:html={json(runtimeLanguages)} />
+    {runtimeLanguages && <template id="site-ui-config" set:html={json(runtimeLanguages)} />}
     <template id="site-ui-copy" set:html={json(uiCopies)} />
     <template id="article-catalog" set:html={json(articleCatalog)} />
     <template id="config-diff" set:html={json(pageConfig)} />

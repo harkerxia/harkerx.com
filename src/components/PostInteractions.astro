@@ -11,7 +11,6 @@ const { postId } = Astro.props;
     class="post-like-button"
     data-post-like
     data-post-id={postId}
-    data-interactions-endpoint={cfg.interactions.endpoint}
     aria-label={t('postLike')}
     title={t('postLike')}
     data-i18n-aria-label="postLike"
@@ -22,6 +21,6 @@ const { postId } = Astro.props;
   >
     <i class="solitude fas fa-heart" aria-hidden="true" />
     <span data-post-like-label><I18n k="postLike" /></span>
-    <span data-post-like-count>0</span>
+    <span data-post-like-count>—</span>
   </button>
 )}

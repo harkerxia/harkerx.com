@@ -110,6 +110,8 @@
   font-size: 12px;
   font-weight: 400;
   line-height: 24px;
+  position: relative;
+  left: 2px;
 }
 
 #about-page .author-content-item-title,

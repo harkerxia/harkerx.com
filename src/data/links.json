@@ -22,6 +22,41 @@
           "descr": "Geek 计算机科学社 · 我们的校园故事"
         }
       ]
+    },
+    {
+      "class_name": "Resources",
+      "link_list": [
+        {
+          "name": "Z-Library",
+          "link": "https://z-library.sk/",
+          "avatar": "/img/resources/zlib.png",
+          "descr": "Search for books by title or author"
+        },
+        {
+          "name": "Wolfram|Alpha",
+          "link": "https://www.wolframalpha.com/",
+          "avatar": "/img/resources/wolalpha.png",
+          "descr": "Solve equations, convert units, and look up facts"
+        },
+        {
+          "name": "GeoGebra Calculator Suite",
+          "link": "https://www.geogebra.org/calculator",
+          "avatar": "/img/resources/calcsuite.png",
+          "descr": "Graph functions and explore geometry interactively"
+        },
+        {
+          "name": "generals.io",
+          "link": "https://generals.io/",
+          "avatar": "/img/resources/generals.png",
+          "descr": "A fast-paced online strategy game"
+        },
+        {
+          "name": "Astro",
+          "link": "https://github.com/withastro/astro",
+          "avatar": "/img/resources/astro.png",
+          "descr": "A web framework for blogs and other content sites"
+        }
+      ]
     }
   ]
 }

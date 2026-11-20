@@ -716,6 +716,62 @@ body[data-type=links] .article-container .flink-list-item:focus-within .flink-it
   width: 100%;
 }
 
+@media screen and (max-width: 768px) {
+  #friend-links-list .flink-list-item:is(:hover, :focus-within, :active) .flink-item-desc {
+    display: block;
+    padding: 4px 0 0;
+    text-align: center;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  #friend-links-list .flink-list-item:is(:hover, :focus-within, :active) .flink-item-info {
+    padding-inline: 8px;
+  }
+}
+
+/* Touch readers can read the description before following the link. */
+@media screen and (max-width: 768px) and (hover: none) {
+  #friend-links-list .flink-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-inline: 0;
+    padding-block: 6px;
+  }
+  #friend-links-list .flink-list-item {
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  #friend-links-list .flink-list-item a {
+    padding: 12px 8px;
+    gap: 6px;
+  }
+  #friend-links-list .flink-list-item a img {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    opacity: 1;
+  }
+  #friend-links-list .flink-list-item .flink-item-info {
+    padding: 0;
+  }
+  #friend-links-list .flink-list-item .flink-item-name {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #friend-links-list .flink-list-item .flink-item-desc {
+    display: block;
+    padding: 4px 0 0;
+    text-align: center;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
 div#banners {
   width: 100%;
   background: var(--efu-card-bg);
@@ -764,6 +820,12 @@ div#banners:not(.flink):hover {
 
 .flink .banners-title {
   top: 1.5rem;
+  left: clamp(1rem, 5vw, 2rem);
+}
+
+.flink .banners-title-small {
+  position: relative;
+  top: -6px;
 }
 
 div#banners .bannerText {

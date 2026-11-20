@@ -75,6 +75,7 @@ export interface SiteConfig {
   base: string;
   title: string;
   description: string;
+  seo?: { homeTitle?: string };
   locale: Locale;
   timeZone: string;
   hasCJKLanguage: boolean;
@@ -136,9 +137,12 @@ export function defineSolitudeConfig(input: SiteConfigInput): SiteConfig {
     throw new Error("base must start and end with /");
   if (!["local", "algolia", "docsearch"].includes(config.theme.search.type))
     throw new Error("Unknown search provider");
-  for (const p of config.theme.comment.use.split(",").filter(Boolean))
-    if (!["twikoo", "waline", "valine", "artalk", "giscus"].includes(p.trim()))
-      throw new Error(`Unknown comment provider: ${p}`);
+  const comment = config.theme.comment;
+  const providers = new Set(comment.use.split(",").map((provider) => provider.trim()).filter(Boolean));
+  for (const provider of providers)
+    if (!["twikoo", "waline", "valine", "artalk", "giscus"].includes(provider))
+      throw new Error(`Unknown comment provider: ${provider}`);
+  comment.use = comment.enable ? [...providers].join(",") : "";
   for (const shortcut of config.theme.keyboard.list)
     if (Boolean(shortcut.action) === Boolean(shortcut.url))
       throw new Error("A shortcut requires exactly one of action or url");

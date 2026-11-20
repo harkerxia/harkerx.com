@@ -125,7 +125,7 @@ span.tags-punctuation i {
 
 @media screen and (max-width: 768px) {
   .post .article-container {
-    padding: 0.5rem 0.5rem 1rem 0.5rem;
+    padding: 0.5rem 32px 1rem;
   }
 }
 
@@ -184,9 +184,15 @@ span.tags-punctuation i {
   font-size: 0.9rem;
   line-height: 1.7;
   font-weight: 400;
-  margin: 0.5rem 0;
-  text-align: justify;
+  margin: 1rem 0;
+  text-align: left;
   letter-spacing: 0.6px;
+}
+
+@media screen and (max-width: 768px) {
+  #post .post-content > p {
+    font-size: 0.8rem;
+  }
 }
 
 .article-container p a:not(.fancybox) {

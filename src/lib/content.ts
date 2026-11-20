@@ -1,5 +1,7 @@
 import type { CollectionEntry } from "astro:content";
-import { termPath } from "./site";
+import type { Link } from "./config";
+import { config, termPath } from "./site";
+import { disabledPagePaths, pageTypeEnabled } from "./page-availability";
 export { readingStats, wordCount } from "./reading-stats";
 import { articlePath, composeArticleVersions } from "./post-translations";
 import { translationReviewMessages } from "./translation-review";
@@ -75,9 +77,38 @@ export async function getArticleVersions(): Promise<Post[]> {
   }
   return versions;
 }
-export async function getPages() {
+async function getPublishedPages() {
   const { getCollection } = await import("astro:content");
   return published<Page>(await getCollection("pages"), import.meta.env.DEV);
+}
+
+export async function getPages() {
+  return (await getPublishedPages()).filter((page) =>
+    pageTypeEnabled(page.data.type),
+  );
+}
+
+export async function getNavigationMenus(): Promise<Link[]> {
+  if (disabledPagePaths.length === 0) return config.menus;
+  const disabled = new Set(disabledPagePaths.map(normalizedRoutePath));
+  const enabled = new Set<string>();
+  for (const page of await getPublishedPages()) {
+    const paths = pageTypeEnabled(page.data.type) ? enabled : disabled;
+    for (const path of [contentPath(page), ...page.data.aliases]) {
+      paths.add(normalizedRoutePath(path));
+    }
+  }
+  const filter = (links: Link[]): Link[] => links.flatMap((link) => {
+    const path = link.url?.split(/[?#]/, 1)[0];
+    if (path && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path)) {
+      const key = normalizedRoutePath("/" + path.replace(/^\//, ""));
+      if (disabled.has(key) && !enabled.has(key)) return [];
+    }
+    if (!link.children) return [link];
+    const children = filter(link.children);
+    return children.length ? [{ ...link, children }] : [];
+  });
+  return filter(config.menus);
 }
 export function paginate<T>(items: T[], size: number) {
   if (size < 1 || !Number.isInteger(size)) throw new Error("Invalid page size");

@@ -35,6 +35,7 @@ export const handleThemeChange = (mode: 'light' | 'dark') => {
 
 export const themeActions = {
   switchDarkMode() {
+    if (Solitude.config.display_mode?.switch === false) return;
     const isDarkMode =
       document.documentElement.getAttribute('data-theme') === 'dark';
     const newMode = isDarkMode ? 'light' : 'dark';

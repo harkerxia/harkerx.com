@@ -14,7 +14,6 @@ import { initActionDelegation } from "./core/actions";
 import { Solitude } from "./core/api";
 import { lifecycle } from "./core/lifecycle";
 import { initPostReadState } from "./features/reading";
-import { initPostInteractions } from "./features/interactions";
 import { initPreloader } from "./core/preloader";
 import { initToc } from "./toc";
 let coverColor: (music?: boolean) => void | Promise<void> = () => {};
@@ -34,6 +33,16 @@ const loadFeatureModules = async () => {
   if (features.search === "docsearch")
     requests.push(import("./search/docsearch"));
   if (features.friend_links) requests.push(import("./friend_links"));
+  if (
+    Solitude.config.interactions.enable &&
+    document.querySelector("[data-post-stats], [data-post-like]")
+  ) {
+    requests.push(
+      import("./features/interactions").then(({ initPostInteractions }) => {
+        if (!signal.aborted) initPostInteractions();
+      }),
+    );
+  }
   if (features.keyboard) requests.push(import("./keyboard"));
   if (features.right_menu)
     requests.push(
@@ -170,7 +179,6 @@ Solitude.refresh = async () => {
     () => Solitude.addPhotoFigcaption(),
     initGreeting,
     initPostReadState,
-    initPostInteractions,
     () => Solitude.tagPageActive(),
     () => Solitude.categoriesBarActive(),
     () => Solitude.listenToPageInputPress(),

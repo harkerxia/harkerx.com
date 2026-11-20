@@ -1,6 +1,6 @@
 ---
 import { cfg, config, t, url } from '../lib/site';
-import { homePosts, contentPath, postIdentity, getArticleVersions, selectArticleVersions, type Post } from '../lib/content';
+import { contentPath, legacyPostPath, postIdentity, getArticleVersions, selectArticleVersions, type Post } from '../lib/content';
 import { normalizeUiLocale } from '../lib/ui-language';
 interface Props {
   posts: Post[];
@@ -8,35 +8,43 @@ interface Props {
 const { posts } = Astro.props;
 const views = new Map(selectArticleVersions(await getArticleVersions(), normalizeUiLocale(config.locale))
   .map((version) => [postIdentity(version), version]));
-const normalize = (s: string) => s.replace(/\/$/, '').replace(/\.html$/, '');
-const hidden = new Set(
-  posts.filter((p) => !p.data.home).map(postIdentity),
-);
-const seen = new Set<string>();
-const items = cfg.hometop.recommendList.filter((p) => p.enable !== false).map((item) => {
-  const source = posts.find((post) => [contentPath(post), contentPath(post).replace(/^\/zh\//, '/en/')]
-    .some((path) => normalize(path) === normalize(item.url)));
-  const view = source && views.get(postIdentity(source));
-  return { ...item, articleId: source && postIdentity(source), title: view?.data.title ?? item.title, url: view ? contentPath(view) : item.url };
-}).filter((item) => {
-  if (item.articleId && hidden.has(item.articleId)) return false;
-  const key = item.articleId ?? normalize(item.url);
-  if (seen.has(key)) return false;
-  seen.add(key);
-  return true;
+const normalize = (path: string) => path.replace(/\/$/, '');
+const sourceByPath = new Map<string, Post>();
+for (const post of posts) {
+  const path = contentPath(post);
+  for (const alias of [path, path.replace(/^\/zh\//, '/en/'), path.replace(/^\/zh\//, '/'), legacyPostPath(post), ...post.data.aliases]) {
+    sourceByPath.set(normalize(alias), post);
+  }
+}
+const selected = new Set<string>();
+const items = cfg.hometop.recommendList.flatMap((item) => {
+  if (item.enable === false) return [];
+  const source = sourceByPath.get(normalize(item.url));
+  if (source?.data.home === false) return [];
+  const articleId = source && postIdentity(source);
+  const key = articleId ? 'article:' + articleId : 'url:' + normalize(item.url);
+  if (selected.has(key)) return [];
+  selected.add(key);
+  const view = articleId ? views.get(articleId) : undefined;
+  return [{
+    ...item,
+    articleId,
+    title: view?.data.title ?? item.title,
+    url: view ? contentPath(view) : item.url,
+  }];
 });
-for (const post of homePosts(posts).sort(
-  (a, b) => +b.data.date - +a.data.date,
-)) {
+for (const post of posts) {
   if (items.length >= 5) break;
-  if (!items.some((p) => p.articleId === postIdentity(post) || normalize(p.url) === normalize(contentPath(post))))
-    items.push({
-      title: (views.get(postIdentity(post)) ?? post).data.title,
-      articleId: postIdentity(post),
-      url: contentPath(views.get(postIdentity(post)) ?? post),
-      cover: post.data.cover,
-      label: post.data.categories[0],
-    });
+  const articleId = postIdentity(post);
+  if (post.data.home === false || selected.has('article:' + articleId)) continue;
+  const view = views.get(articleId) ?? post;
+  items.push({
+    title: view.data.title,
+    articleId,
+    url: contentPath(view),
+    cover: post.data.cover,
+    label: post.data.categories[0],
+  });
 }
 const first = items[0];
 ---
@@ -123,7 +131,7 @@ const first = items[0];
                   <img
                     class="nolazyload"
                     src={url(item.cover ?? cfg.post.default.cover[0])}
-                    alt=""
+                    alt={item.title} data-article-bind="alt:title"
                     loading="lazy"
                   />
                 </div>

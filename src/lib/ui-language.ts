@@ -206,14 +206,17 @@ export function applyUiLanguage(
     });
 }
 
-export function bootstrapUiLanguage(defaultLocale: UiLocale) {
+export function bootstrapUiLanguage(defaultLocale: UiLocale, allowSwitch = true) {
   const languageWindow = window as Window & { __harkerxUiLanguage?: UiLocale };
-  let locale = languageWindow.__harkerxUiLanguage ?? defaultLocale;
-  try {
-    const stored = localStorage.getItem("harkerx-ui-language");
-    if (stored === "en" || stored === "zh-CN") locale = stored;
-  } catch {
-    /* The current tab still retains its choice when storage is unavailable. */
+  let locale = defaultLocale;
+  if (allowSwitch) {
+    locale = languageWindow.__harkerxUiLanguage ?? defaultLocale;
+    try {
+      const stored = localStorage.getItem("harkerx-ui-language");
+      if (stored === "en" || stored === "zh-CN") locale = stored;
+    } catch {
+      /* The current tab still retains its choice when storage is unavailable. */
+    }
   }
   languageWindow.__harkerxUiLanguage = locale;
   document.documentElement.dataset.uiLanguage = locale;

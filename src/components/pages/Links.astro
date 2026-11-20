@@ -27,7 +27,7 @@ const pairs = friendBannerPairs(all);
   >
     <div class="banners-title tw:absolute tw:flex tw:flex-col">
       <div class="banners-title-small"><I18n text={description} /></div>
-      <div class="banners-title-big"><I18n text={title} /></div>
+      <h1 class="banners-title-big"><I18n text={title} /></h1>
     </div>
     <div class="tags-group-all nowrapMove tw:flex" aria-label={title} data-i18n-aria-label-text={title}>
       {[0, 1].map((row) => (
@@ -110,7 +110,7 @@ const pairs = friendBannerPairs(all);
                 </div>
                 <div class="site-card-text">
                   <span class="title cf-friends-name">{item.name}</span>
-                  <span class="desc">{item.descr}</span>
+                  <span class="desc"><I18n text={item.descr} /></span>
                 </div>
               </a>
             </div>
@@ -136,8 +136,8 @@ const pairs = friendBannerPairs(all);
                   <span class="flink-item-name cf-friends-name">
                     {item.name}
                   </span>
-                  <span class="flink-item-desc" title={item.descr}>
-                    {item.descr}
+                  <span class="flink-item-desc" title={item.descr} data-i18n-title-text={item.descr}>
+                    <I18n text={item.descr} />
                   </span>
                 </div>
               </a>

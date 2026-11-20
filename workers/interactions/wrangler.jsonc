@@ -6,7 +6,10 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "stats.harkerx.com", "custom_domain": true }],
-  "vars": { "SITE_ORIGIN": "https://harkerx.com" },
+  "vars": {
+    "SITE_ORIGIN": "https://harkerx.com",
+    "DEV_READ_ORIGINS": "http://localhost:4321,http://127.0.0.1:4321"
+  },
   "d1_databases": [{
     "binding": "DB",
     "database_name": "harkerx-interactions",

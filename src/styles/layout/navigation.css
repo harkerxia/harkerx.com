@@ -674,13 +674,26 @@
     margin 0.3s;
 }
 
+/* Keep the query space separate from the visible brand capsule. */
+.nav-brand-space {
+  display: contents;
+}
+
 @media screen and (max-width: 768px) {
-  #page-header #nav #blog_name {
-    position: static;
+  #page-header #nav .nav-brand-space {
+    display: flex;
     flex: 1 1 auto;
     min-width: 0;
-    padding: 0;
     container: nav-brand / inline-size;
+  }
+
+  #page-header #nav #blog_name {
+    position: static;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    width: max-content;
+    padding: 0;
   }
 }
 

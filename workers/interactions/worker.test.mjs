@@ -78,6 +78,32 @@ test('Worker API, signed identity, atomic SQL, deduplication and failure handlin
       assert.equal(r.headers.get('set-cookie'),null);
       assert.deepEqual(await r.json(),{postId:'vpn',views:1,likes:1,liked:true});
     });
+    await t.test('allowed local origins read totals without cookies or writes', async () => {
+      const local = 'http://localhost:4321';
+      const localEnv = { ...env, DEV_READ_ORIGINS: local + ', http://127.0.0.1:4321' };
+      for (const origin of [local, 'http://127.0.0.1:4321']) {
+        const r = await handle(req(undefined, { headers: { Origin: origin, Cookie: cookie } }), localEnv);
+        assert.equal(r.status, 200);
+        assert.equal(r.headers.get('access-control-allow-origin'), origin);
+        assert.equal(r.headers.get('access-control-allow-credentials'), null);
+        assert.equal(r.headers.get('set-cookie'), null);
+        assert.deepEqual(await r.json(), { postId: 'vpn', views: 1, likes: 1, liked: false });
+      }
+      const preflight = method => handle(req(undefined, {
+        method: 'OPTIONS', headers: { Origin: local, 'Access-Control-Request-Method': method },
+      }), localEnv);
+      assert.equal((await preflight('GET')).headers.get('access-control-allow-methods'), 'GET, OPTIONS');
+      assert.equal((await preflight('PUT')).status, 403);
+      for (const [action, method] of [['view', 'POST'], ['like', 'PUT'], ['like', 'DELETE']]) {
+        const r = await handle(req('/v1/posts/vpn/' + action, {
+          method, headers: { Origin: local, Cookie: cookie, 'X-HarkerX-Action': '1' },
+        }), localEnv);
+        assert.equal(r.status, 403);
+      }
+      assert.equal((await handle(req(undefined, { headers: { Origin: 'http://localhost:4322' } }), localEnv)).status, 403);
+      const production = await handle(req(undefined, { headers: { Cookie: cookie } }), localEnv);
+      assert.deepEqual(await production.json(), { postId: 'vpn', views: 1, likes: 1, liked: true });
+    });
     await t.test('another anonymous browser has independent liked state', async () => {
       const r=await handle(req(),env);const other=r.headers.get('set-cookie').split(';')[0];
       otherCookie=other;

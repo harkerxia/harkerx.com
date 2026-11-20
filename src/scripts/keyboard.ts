@@ -78,6 +78,7 @@ const normalizeShortcuts = (list: unknown) => {
       .trim()
       .toUpperCase();
     const action = String(item.action || '').trim();
+    if (action === 'toggleTheme' && Solitude.config.display_mode?.switch === false) return;
     const hasUrl = String(item.url || '').trim() !== '';
     const hasAction = action !== '';
     const name = String(item.name || '').trim();

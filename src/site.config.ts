@@ -23,6 +23,8 @@ const socialLinks: ThemeLink[] = [
 export default defineSolitudeConfig({
   site: "https://harkerx.com/",
   title: "HarkerX Harbor",
+  locale: "en",
+  seo: { homeTitle: "HarkerX Harbor | Tech, Ideas & Beyond" },
   description: "A harbor for all kinds of thoughts.",
   author: { name: "HarkerX" },
   menus: [
@@ -34,16 +36,27 @@ export default defineSolitudeConfig({
         { name: "Tags", url: "/tags/", icon: "fas fa-tags" },
       ],
     },
-    { name: "Thoughts", url: "/notes/" },
+    { name: "Notes", url: "/notes/" },
     { name: "About", url: "/about/" },
-    { name: "Friends", url: "/links/" },
+    { name: "Links", url: "/links/" },
   ],
   theme: {
-    // Enable after deploying and verifying the statistics Worker.
+    comment: { enable: true, use: "twikoo", card_count: true },
+    twikoo: { envId: "https://comments.harkerx.com" },
     interactions: { enable: true, endpoint: "https://stats.harkerx.com" },
-    // Add more groups here for games, tools, or other links.
-    nav: { group: { Connect: socialLinks } },
+    post: { share: { enable: true }, meta: { comment: true } },
+    // With switching disabled, use locale and display_mode.type.
+    language: { switch: true },
+    display_mode: { type: "auto", switch: true },
+    nav: {
+      group_enable: true,
+      group: { Connect: socialLinks },
+      right: { random: true },
+    },
+    search: { enable: true },
+    page: { about: { enable: true }, links: { enable: true } },
     hometop: {
+      enable: true,
       recommendList: [
         {
           title: "从零开始搭建个人博客",
@@ -72,9 +85,9 @@ export default defineSolitudeConfig({
       },
     },
     notes: {
+      enable: true,
       // 1: Responsive waterfall cards; 2: Single-column feed with author and date.
       style: 2,
     },
-    twikoo: { envId: "https://comments.harkerx.com", option: { lang: "en" } },
   },
 });

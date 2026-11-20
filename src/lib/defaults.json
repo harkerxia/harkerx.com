@@ -8,6 +8,7 @@
     "icon": "/img/icons/favicon.png"
   },
   "nav": {
+    "group_enable": true,
     "group": {},
     "right": {
       "random": true,
@@ -82,7 +83,9 @@
     }
   },
   "page": {
+    "about": { "enable": true },
     "links": {
+      "enable": true,
       "async_threshold": 200
     },
     "default": {
@@ -90,6 +93,7 @@
     }
   },
   "post": {
+    "share": { "enable": true },
     "default": {
       "cover": ["/img/default-cover.svg"],
       "locate": ""
@@ -118,8 +122,10 @@
     }
   },
   "display_mode": {
-    "type": "auto"
+    "type": "auto",
+    "switch": true
   },
+  "language": { "switch": true },
   "font": {
     "font_size": "16px",
     "code_font_size": "16px",
@@ -260,7 +266,9 @@
     "bookmark_icon": "/img/icons/favicon.png"
   },
   "comment": {
+    "enable": true,
     "use": "twikoo",
+    "card_count": false,
     "commentBarrage": false,
     "lazyload": false,
     "count": false,

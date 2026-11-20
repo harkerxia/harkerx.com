@@ -73,16 +73,17 @@ export async function handle(request, env) {
   const url = new URL(request.url);
   const origin = request.headers.get('Origin');
   const site = env.SITE_ORIGIN;
+  const siteRequest = origin === site;
+  const devRead = origin && !siteRequest &&
+    env.DEV_READ_ORIGINS?.split(',').some(value => value.trim() === origin);
   const headers = new Headers({
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'private, no-store',
     'Vary': 'Origin',
     'X-Content-Type-Options': 'nosniff',
   });
-  if (origin === site) {
-    headers.set('Access-Control-Allow-Origin', site);
-    headers.set('Access-Control-Allow-Credentials', 'true');
-  }
+  if (siteRequest || devRead) headers.set('Access-Control-Allow-Origin', origin);
+  if (siteRequest) headers.set('Access-Control-Allow-Credentials', 'true');
   const reply = (data, status = 200) => new Response(JSON.stringify(data), { status, headers });
   try {
     if (!site || new URL(site).origin !== site || !site.startsWith('https://') || !env.DB || typeof env.COOKIE_SECRET !== 'string' || env.COOKIE_SECRET.length < 32) {
@@ -99,10 +100,14 @@ export async function handle(request, env) {
       if (!(await unlikeSchemaReady(env.DB))) return reply({ error: 'schema_update_required' }, 503);
       return reply({ ok: true, version: 2 });
     }
-    if (origin !== site) return reply({ error: 'origin_not_allowed' }, 403);
+    const method = request.method === 'OPTIONS'
+      ? request.headers.get('Access-Control-Request-Method')
+      : request.method;
+    if (!siteRequest && !(devRead && method === 'GET'))
+      return reply({ error: 'origin_not_allowed' }, 403);
     if (request.method === 'OPTIONS') {
-      headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-      headers.set('Access-Control-Allow-Headers', 'X-HarkerX-Action');
+      headers.set('Access-Control-Allow-Methods', devRead ? 'GET, OPTIONS' : 'GET, POST, PUT, DELETE, OPTIONS');
+      if (siteRequest) headers.set('Access-Control-Allow-Headers', 'X-HarkerX-Action');
       headers.set('Access-Control-Max-Age', '600');
       return new Response(null, { status: 204, headers });
     }
@@ -126,6 +131,10 @@ export async function handle(request, env) {
       return reply({ error: 'rate_limited' }, 429);
     }
     if (!(await publishedPosts(site)).has(post)) return reply({ error: 'post_not_found' }, 404);
+    if (devRead) {
+      const { views, likes } = await statsQuery(env.DB, post, '').first();
+      return reply({ postId: post, views, likes, liked: false });
+    }
     const now = Math.floor(Date.now() / 1000);
     let visitor = await readVisitor(request, env.COOKIE_SECRET, now);
     if (!visitor && action) return reply({ error: 'visitor_required' }, 428);

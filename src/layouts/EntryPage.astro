@@ -94,7 +94,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
       <meta charset="utf-8" />
       {route.shareVersions ? (
         <script is:inline set:html={
-          "(" + redirectSharedArticle.toString() + ")(" + json(route.shareVersions) + ", " + json(normalizeUiLocale(config.locale)) + ");"
+          "(" + redirectSharedArticle.toString() + ")(" + json(route.shareVersions) + ", " + json(normalizeUiLocale(config.locale)) + ", " + json(cfg.language.switch) + ");"
         }></script>
       ) : (
         <script is:inline define:vars={{ redirectTarget: url(route.target) }}>
@@ -148,6 +148,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
           class="layout layout--home tw:[.layout#content-inner&]:flex-col tw:[.layout&]:relative"
           id="content-inner"
         >
+          <h1 class="visually-hidden">{config.title}</h1>
           <div class="home-layout-row tw:flex tw:[.layout#content-inner.layout--category_>_&]:flex">
             <div id="home">
               <div class="recent-posts tw:relative" id="recent-posts">
@@ -194,21 +195,25 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
                   ))}
                 </div>
               </div>
-              <div class="post-actions">
-                <PostInteractions postId={postIdentity(post)} />
-                <button
-                  class="post-share-button"
-                  type="button"
-                  title={t("copyLink")}
-                  aria-label={t("copyLink")}
-                  data-i18n-title="copyLink"
-                  data-i18n-aria-label="copyLink"
-                  data-solitude-action="copy"
-                  data-solitude-value={`${post.data.title} - ${absolute(contentPath(post))}`}
-                >
-                  <i class="solitude fas fa-share-from-square" aria-hidden="true" />
-                </button>
-              </div>
+              {(cfg.interactions.enable || cfg.post.share.enable) && (
+                <div class="post-actions">
+                  <PostInteractions postId={postIdentity(post)} />
+                  {cfg.post.share.enable && (
+                    <button
+                      class="post-share-button"
+                      type="button"
+                      title={t("copyLink")}
+                      aria-label={t("copyLink")}
+                      data-i18n-title="copyLink"
+                      data-i18n-aria-label="copyLink"
+                      data-solitude-action="copy"
+                      data-solitude-value={`${post.data.title} | ${absolute(contentPath(post))}`}
+                    >
+                      <i class="solitude fas fa-share-from-square" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {cfg.related_post.enable && related.length > 0 && (
@@ -296,7 +301,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
             )}
           </nav>
 
-          {commentsEnabled && cfg.comment.use && (
+          {commentsEnabled && (
             <div class="post-comments-card">
               <Comments enabled={commentsEnabled} />
             </div>
@@ -320,6 +325,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
         </div>
         <div class="archive-layout-row tw:flex tw:items-start">
           <div id="page">
+            <h1 class="visually-hidden"><I18n text={route.title} /></h1>
             <Archive posts={posts} />
           </div>
           <Aside posts={posts} enabled={!hideAside} />
@@ -355,7 +361,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
             </>
           ) : route.kind === "term" ? (
             <>
-              <div class="article-sort-title"><I18n text={route.title} /></div>
+              <h1 class="article-sort-title"><I18n text={route.title} /></h1>
               <div class="article-sort">
                 {route.posts?.map(listVersion).map((item) => (
                   <div data-article-id={postIdentity(item)} class="article-sort-item tw:[.article-sort_&]:relative tw:[.article-sort_&]:flex tw:[.article-sort_&]:items-center tw:[.article-sort_&]:overflow-hidden">
@@ -396,6 +402,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
               {fullEntry?.body?.trim() && Object.hasOwn(customZh, fullEntry.body.trim())
                 ? <p><I18n text={fullEntry.body.trim()} /></p>
                 : Content && <Content components={components} />}
+              {commentsEnabled && <p><I18n text="Want to exchange links? Leave a comment below!" /></p>}
             </Links>
           ) : type === "notes" ? (
             <Notes data={pageData(p.data, "notes")} />

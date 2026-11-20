@@ -195,7 +195,7 @@ async function setLanguage(
   persist = true,
   followArticle = true,
 ) {
-  if (switching) return;
+  if (switching || Solitude.config.language?.switch === false) return;
   const article = getArticleLanguage();
   const original = new URL(location.href);
   const versionPath = followArticle ? article?.versions[locale] : undefined;
@@ -300,26 +300,15 @@ export function initializeLanguage() {
   document.addEventListener("astro:before-swap", (event) => {
     applyLanguage(event.newDocument);
   });
+  if (Solitude.config.language?.switch === false) return;
   document.addEventListener("click", (event) => {
     const target =
       event.target instanceof Element
-        ? event.target.closest("[data-ui-language-switch]")
+        ? event.target.closest<HTMLElement>("[data-ui-language-switch]")
         : null;
-    if (!target) return;
+    const locale = target?.dataset.uiLanguageTarget;
+    if (locale !== "en" && locale !== "zh-CN") return;
     event.preventDefault();
-    const article = getArticleLanguage();
-    const counterpart =
-      article?.locale === "en"
-        ? "zh-CN"
-        : article?.locale === "zh-CN"
-          ? "en"
-          : undefined;
-    const locale =
-      counterpart && article?.versions[counterpart]
-        ? counterpart
-        : activeLocale === "en"
-          ? "zh-CN"
-          : "en";
     void setLanguage(locale);
   });
   window.addEventListener("storage", (event) => {
