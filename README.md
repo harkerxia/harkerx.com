@@ -29,7 +29,7 @@
   </p>
 </div>
 
-For local customization, start with [site.config.ts](./src/site.config.ts). See the [configuration guide](./docs/feature-config-acceptance.md) for feature switches and content files, and the [Worker guide](./workers/interactions/README.md) for deploying views and likes.
+<p align="center">For setup, configuration, bilingual publishing, and release checks, see the <a href="./docs/Instructions.md">Instructions</a>. The <a href="./workers/interactions/README.md">Worker guide</a> covers service deployment and upgrades.</p>
 
 ---
 

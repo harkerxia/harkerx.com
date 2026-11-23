@@ -29,7 +29,7 @@
   </p>
 </div>
 
-修改站点配置从 [site.config.ts](./src/site.config.ts) 开始。功能开关和内容文件见[配置指南](./docs/feature-config-acceptance.md)，浏览量与点赞的部署见 [Worker 指南](./workers/interactions/README.md)。
+<p align="center">站点配置、双语发布和验收步骤见 <a href="./docs/Instructions.zh-CN.md">操作说明</a>。浏览量与点赞服务的部署和升级见 <a href="./workers/interactions/README.md">Worker 指南</a>。</p>
 
 ---
 
