@@ -155,7 +155,9 @@ export function applyUiLanguage(
     const target = locale === "en" ? link.dataset.feedEn : link.dataset.feedZh;
     if (target) link.setAttribute("href", target);
   });
-  root.querySelectorAll<HTMLElement>("#nav, #footer, #search-mask").forEach((node) => { node.lang = locale; });
+  root.querySelectorAll<HTMLElement>(
+    "#nav, #footer, #sidebar-menus, #console, #rightMenu, .search-dialog, .docsearch-wrap",
+  ).forEach((node) => { node.lang = locale; });
   let article:
     { locale?: string; versions?: Record<string, string> } | undefined;
   const articleElement = root.getElementById("article-language");
@@ -195,13 +197,14 @@ export function applyUiLanguage(
           : targetLocale === "zh-CN"
             ? "切换为中文"
             : "切换为英文";
-      button.querySelectorAll("[data-ui-language-label]").forEach((node) => {
+      button.querySelectorAll<HTMLElement>("[data-ui-language-label]").forEach((node) => {
         node.textContent = label;
+        node.lang = targetLocale;
       });
       button.setAttribute("aria-label", title);
       button.setAttribute("title", title);
       button.setAttribute("heotip", title);
-      button.setAttribute("lang", targetLocale);
+      button.lang = locale;
       button.dataset.uiLanguageTarget = targetLocale;
     });
 }

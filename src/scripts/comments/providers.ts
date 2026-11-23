@@ -18,9 +18,11 @@ document.addEventListener("astro:after-swap", () => {
   }
 });
 
+let countRequest = 0;
 export async function renderTwikooCounts() {
   const countsToRender = Array.from(document.querySelectorAll<HTMLElement>("[data-twikoo-count]"));
   if (!countsToRender.length) return;
+  const request = ++countRequest;
   const signal = lifecycle.signal;
   const { envId, region, option } = Solitude.config.twikoo;
   const entries = countsToRender.map((node) => ({
@@ -32,7 +34,7 @@ export async function renderTwikooCounts() {
     await Solitude.loadScript(Solitude.config.cdn.twikoo);
     if (signal.aborted) return;
     const counts = await window.twikoo!.getCommentsCount({ envId, region, ...option, urls, includeReply: true });
-    if (signal.aborted || !Array.isArray(counts)) return;
+    if (signal.aborted || request !== countRequest || !Array.isArray(counts)) return;
     const byPath = new Map(counts.map(({ url, count }) => [url, count]));
     for (const { node, path } of entries) {
       const count = byPath.get(path);
@@ -122,7 +124,18 @@ export const initializeOtherProviders = async (enabled: CommentProvider[]) => {
       delete options.option;
       let instance: { destroy?(): void } | undefined;
       if (provider === "twikoo") {
-        await window.twikoo!.init({ ...options, el: mount });
+        let listLoaded = false;
+        await window.twikoo!.init({
+          ...options,
+          el: mount,
+          onCommentLoaded() {
+            if (signal.aborted || !mount.isConnected) return;
+            // The initial count already runs on page load. Refresh it after subsequent list updates.
+            if (listLoaded) void renderTwikooCounts();
+            listLoaded = true;
+            if (typeof options.onCommentLoaded === "function") options.onCommentLoaded();
+          },
+        });
         // Twikoo 2.0.17 has no public disposer; clean up its mounted Vue app.
         const host = mount as HTMLElement & {
           __vue_app__?: { unmount?(): void };

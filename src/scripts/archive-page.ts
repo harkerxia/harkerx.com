@@ -1,6 +1,7 @@
 import { navigate } from 'astro:transitions/client';
 import { pageRange } from '../lib/pagination';
 import { getArticlePresentation } from './core/article';
+import { normalizeUiLocale, type UiLocale } from '../lib/ui-language';
 /** Browser behavior preserved from Solitude Hugo; typed boundary: core/api.ts. */
 const SAFE_ARCHIVE_PROTOCOLS = new Set(['http:', 'https:']);
 const resolveArchivePostUrl = (value: unknown) => {
@@ -27,10 +28,11 @@ export const archivePageController = (() => {
     id: string;
     url: string;
     title: string;
-    cover: string;
+    cover?: string;
     year: string | number;
     primaryCategory?: string;
-    dateLabel: string;
+    date: string;
+    dates: Record<UiLocale, string>;
   }
   const controller = {
     shell: null as HTMLElement | null,
@@ -193,6 +195,7 @@ export const archivePageController = (() => {
     },
     createPostItem(post: ArchivePost) {
       const presentation = getArticlePresentation(post.id);
+      const locale = normalizeUiLocale(document.documentElement.dataset.uiLanguage);
       const titleText = presentation?.title ?? post.title;
       const postUrl = resolveArchivePostUrl(presentation?.path ?? post.url);
       const item = createElement(postUrl ? 'a' : 'div', 'archive-page-item');
@@ -202,35 +205,40 @@ export const archivePageController = (() => {
       item.dataset.articleId = post.id;
       item.dataset.articleBind = "href:path;title:title";
       const thumb = createElement('div', 'archive-page-thumb');
-      const image = createElement('img');
-      image.src = post.cover;
-      image.alt = titleText;
-      image.loading = 'lazy';
-      image.addEventListener(
-        'error',
-        () => thumb.classList.add('is-fallback'),
-        { once: true },
-      );
+      if (post.cover) {
+        const image = createElement('img');
+        image.alt = titleText;
+        image.loading = 'lazy';
+        image.addEventListener('error', () => thumb.classList.add('is-fallback'), { once: true });
+        image.src = post.cover;
+        thumb.append(image);
+      } else {
+        thumb.classList.add('is-fallback');
+      }
       const fallback = createElement(
         'span',
         'archive-page-thumb-fallback',
         (titleText || 'A').trim().charAt(0) || 'A',
       );
-      thumb.append(image, fallback);
+      thumb.append(fallback);
       const main = createElement('div', 'archive-page-item-main');
       const title = createElement('div', 'archive-page-item-title', titleText);
       title.dataset.articleText = 'title';
+      if (presentation) title.lang = presentation.locale;
       const language = createElement('small', 'article-language-label', '中文');
       language.dataset.articleLanguage = '';
-      language.hidden = !(document.documentElement.dataset.uiLanguage === 'en' && presentation?.locale === 'zh-CN');
+      language.lang = 'zh-CN';
+      language.hidden = !(locale === 'en' && presentation?.locale === 'zh-CN');
       const meta = createElement('div', 'archive-page-item-meta');
+      const date = createElement('time', 'archive-page-item-date', post.dates[locale]);
+      date.dateTime = post.date;
       meta.append(
         createElement(
           'span',
           'archive-page-item-category',
           post.primaryCategory || this.labels.uncategorized,
         ),
-        createElement('span', 'archive-page-item-date', post.dateLabel),
+        date,
       );
       main.append(title, language, meta);
       const arrow = createElement('div', 'archive-page-item-arrow');

@@ -29,6 +29,8 @@
   </p>
 </div>
 
+For local customization, start with [site.config.ts](./src/site.config.ts). See the [configuration guide](./docs/feature-config-acceptance.md) for feature switches and content files, and the [Worker guide](./workers/interactions/README.md) for deploying views and likes.
+
 ---
 
 <h2 align="center">Recent Posts</h2>

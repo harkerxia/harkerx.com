@@ -3,9 +3,10 @@ import I18n from "../../components/I18n.astro";
 import { cfg, url } from "../../lib/site";
 interface Props {
   title: string;
+  titleKey?: string;
   page?: import("../../lib/page-types").PageMetadata;
 }
-const { title, page = {} } = Astro.props;
+const { title, titleKey, page = {} } = Astro.props;
 const cover = page.cover || cfg.page.default.cover[0];
 const tip = page.desc || page.description;
 ---
@@ -21,9 +22,9 @@ const tip = page.desc || page.description;
     >
       <div class="card-content tw:[#aside-content_.card-widget_&]:relative tw:[#aside-content_.card-widget_&]:flex tw:[#aside-content_.card-widget_&]:flex-col tw:[.author-content-item_&]:absolute tw:[.author-content-item_&]:flex tw:[.author-content-item_&]:flex-col">
         {tip && <div class="author-content-item-tips">{tip}</div>}
-        <span class="author-content-item-title tw:[#console_&]:flex tw:[#console_&]:items-center tw:[#console_&]:justify-between tw:[#about-page_.interest-card_&]:flex tw:[#about-page_.interest-card_&]:items-start tw:[#about-page_.interest-card_&]:justify-between tw:[#about-page_.interest-card--media_&]:block">
-          {title}
-        </span>
+        <h1 class="author-content-item-title tw:mt-0 tw:[#console_&]:flex tw:[#console_&]:items-center tw:[#console_&]:justify-between tw:[#about-page_.interest-card_&]:flex tw:[#about-page_.interest-card_&]:items-start tw:[#about-page_.interest-card_&]:justify-between tw:[#about-page_.interest-card--media_&]:block">
+          <I18n k={titleKey} text={title} />
+        </h1>
         {(page.leftend || page.rightend) && (
           <div class="content-bottom tw:[.author-content-item_&]:flex tw:[.author-content-item_&]:items-center tw:[.author-content-item_&]:justify-between">
             {page.leftend && <span class="tips">{page.leftend}</span>}

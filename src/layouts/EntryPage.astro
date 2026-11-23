@@ -3,6 +3,8 @@ import { render } from "astro:content";
 import Base from "./Base.astro";
 import { redirectSharedArticle } from "../scripts/share-redirect-bootstrap";
 import I18n from "../components/I18n.astro";
+import CalendarDate from "../components/CalendarDate.astro";
+import { postHeaderCover, postThumbnail } from "../lib/article-ui";
 import { normalizeUiLocale } from "../lib/ui-language";
 import customZh from "../i18n/site.zh-CN.json";
 import {
@@ -12,7 +14,6 @@ import {
   url,
   absolute,
   json,
-  dateLabel,
   termPath,
 } from "../lib/site";
 import { getPosts, getArticleVersions, postIdentity, postLocale, selectArticleVersions, taxonomy, contentPath, type Post } from "../lib/content";
@@ -83,7 +84,10 @@ const related = post
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, cfg.related_post.limit)
-      .map((x) => localVersion(x.item)!)
+      .map(({ item }) => {
+        const version = localVersion(item)!;
+        return { item: version, cover: postThumbnail(version.data.cover) };
+      })
   : [];
 const commentsEnabled = pageCommentsEnabled(type, p.comment);
 ---
@@ -122,6 +126,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
 ) : (
   <Base
     title={route.title}
+    titleKey={route.titleKey}
     description={String(p.description ?? config.description)}
     type={type}
     post={post}
@@ -169,7 +174,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
       <main class="layout tw:[.layout&]:relative" id="content-inner">
         <div class="post-column">
           <div id="post">
-            {post.data.not_cover && <PostMeta post={post} />}
+            {!postHeaderCover(post) && <PostMeta post={post} />}
             <article class="post-content article-container" lang={route.article?.locale}>
               {Content && <Content components={components} />}
             </article>
@@ -233,29 +238,23 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
                   </button>
                 </div>
                 <div class="relatedPosts-list tw:flex tw:flex-col">
-                  {related.map((item) => (
+                  {related.map(({ item, cover }) => (
                     <article class="relatedPosts-item tw:[.relatedPosts_&]:relative tw:[.relatedPosts_&]:overflow-hidden">
                       <a
                         class="relatedPosts-link"
                         href={url(contentPath(item))}
                       >
-                        <img
+                        {cover && <img
                           class="cover"
-                          src={url(
-                            item.data.cover ?? cfg.post.default.cover[0],
-                          )}
+                          src={url(cover)}
                           alt=""
                           loading="lazy"
-                        />
+                        />}
                         <div class="content is-center">
                           <div class="title">{item.data.title}</div>
-                          <time class="date">
-                            {dateLabel(
-                              cfg.related_post.date_type === "updated"
-                                ? (item.data.lastmod ?? item.data.date)
-                                : item.data.date,
-                            )}
-                          </time>
+                          <CalendarDate class="date" date={cfg.related_post.date_type === "updated"
+                            ? (item.data.lastmod ?? item.data.date)
+                            : item.data.date} />
                         </div>
                       </a>
                     </article>
@@ -325,7 +324,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
         </div>
         <div class="archive-layout-row tw:flex tw:items-start">
           <div id="page">
-            <h1 class="visually-hidden"><I18n text={route.title} /></h1>
+            <h1 class="visually-hidden"><I18n k={route.titleKey} text={route.title} /></h1>
             <Archive posts={posts} />
           </div>
           <Aside posts={posts} enabled={!hideAside} />
@@ -341,7 +340,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
           {route.kind === "taxonomy" ? (
             <>
               <h1 class="page-title tw:[#page_h1&]:text-center">
-                <I18n text={route.title} />
+                <I18n k={route.titleKey} text={route.title} />
               </h1>
               <div class="category-lists">
                 <div class="tag-cloud-list is-center">
@@ -363,21 +362,23 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
             <>
               <h1 class="article-sort-title"><I18n text={route.title} /></h1>
               <div class="article-sort">
-                {route.posts?.map(listVersion).map((item) => (
+                {route.posts?.map(listVersion).map((item) => {
+                  const cover = postThumbnail(item.data.cover);
+                  return (
                   <div data-article-id={postIdentity(item)} class="article-sort-item tw:[.article-sort_&]:relative tw:[.article-sort_&]:flex tw:[.article-sort_&]:items-center tw:[.article-sort_&]:overflow-hidden">
-                    <a
+                    {cover && <a
                       class="article-sort-item-img tw:[.article-sort_.article-sort-item_&]:overflow-hidden" data-article-bind="href:path"
                       href={url(contentPath(item))}
                     >
                       <img
-                        src={url(item.data.cover ?? cfg.post.default.cover[0])}
+                        src={url(cover)}
                         alt={item.data.title} data-article-bind="alt:title"
                         loading="lazy"
                       />
-                    </a>
+                    </a>}
                     <div class="article-sort-item-info tw:[.article-sort_.article-sort-item_&]:flex tw:[.article-sort_.article-sort-item_&]:flex-col">
                       <div class="article-sort-item-time">
-                        <time>{dateLabel(item.data.date)}</time>
+                        <CalendarDate date={item.data.date} />
                       </div>
                       <a
                         class="article-sort-item-title" data-article-bind="href:path" data-article-text="title"
@@ -388,7 +389,8 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
                       <small class="article-language-label" data-article-language hidden>中文</small>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </>
           ) : type === "about" ? (
@@ -397,6 +399,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
             <Links
               data={pageData(p.data, "links")}
               title={route.title}
+              titleKey={route.titleKey}
               description={String(p.description ?? "")}
             >
               {fullEntry?.body?.trim() && Object.hasOwn(customZh, fullEntry.body.trim())
@@ -408,6 +411,7 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
             <Notes data={pageData(p.data, "notes")} />
           ) : type === "music" && cfg.music.enable ? (
             <>
+              <h1 class="visually-hidden"><I18n k={route.titleKey} text={route.title} /></h1>
               <div id="Music-bg" />
               <div id="Music-page" class="tw:relative tw:overflow-hidden">
                 <solitude-meting
@@ -426,12 +430,12 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
               </div>
             </>
           ) : type === "recentcomment" ? (
-            <RecentComments title={route.title} page={p} />
+            <RecentComments title={route.title} titleKey={route.titleKey} page={p} />
           ) : (
             <>
               <header class="page-title-wrap">
                 <h1 class="page-title tw:[#page_h1&]:text-center">
-                  <I18n text={route.title} />
+                  <I18n k={route.titleKey} text={route.title} />
                 </h1>
                 {p.description && <p><I18n text={String(p.description)} /></p>}
               </header>

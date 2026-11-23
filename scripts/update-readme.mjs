@@ -26,12 +26,13 @@ export function renderRecentPosts(posts, locale = 'en') {
       ...(locale === 'en' && version.locale === 'zh-CN' ? ['Chinese'] : []),
       escape(post.date),
     ].join(' · ');
-    return `    <td align="center" valign="top" width="${100 / posts.length}%">
-      <a href="${link}">
+    const cover = post.cover ? `      <a href="${link}">
         <img src="${httpUrl(post.cover)}" alt="${escape(version.title)}" width="360" height="200" />
       </a>
       <br />
-      <a href="${link}"><strong>${escape(version.title)}</strong></a>
+` : '';
+    return `    <td align="center" valign="top" width="${100 / posts.length}%">
+${cover}      <a href="${link}"><strong>${escape(version.title)}</strong></a>
       <br />
       <sub>${metadata}</sub>
     </td>`;

@@ -3,10 +3,11 @@ import I18n from "../components/I18n.astro";
 import Base from '../layouts/Base.astro';
 import { cfg, t, url } from '../lib/site';
 import { getPosts, contentPath, postIdentity } from '../lib/content';
+import { postThumbnail } from '../lib/article-ui';
 const posts = await getPosts();
 ---
 
-<Base title={t('pageNotFound')} type="404">
+<Base title={t('pageNotFound')} titleKey="pageNotFound" type="404">
   <main id="content-inner">
     <div id="error-wrap" aria-labelledby="error-page-title">
       <div class="error-content">
@@ -31,23 +32,24 @@ const posts = await getPosts();
     {cfg.errorpage.recommendList && (
       <section class="aside-list" aria-label={t('recentPosts')} data-i18n-aria-label="recentPosts">
         <div class="aside-list-group">
-          {posts.slice(0, 5).map((p) => (
-            <article class="aside-list-item" data-article-id={postIdentity(p)}>
-              <a class="thumbnail" href={url(contentPath(p))} data-article-bind="href:path">
-                <img
-                  src={url(p.data.cover ?? cfg.post.default.cover[0])}
-                  alt={p.data.title} data-article-bind="alt:title"
-                  loading="lazy"
-                />
-              </a>
-              <div class="content">
-                <a class="title" href={url(contentPath(p))} data-article-bind="href:path" data-article-text="title">
-                  {p.data.title}
-                </a>
-                <small class="article-language-label" data-article-language hidden>中文</small>
-              </div>
-            </article>
-          ))}
+          {posts.slice(0, 5).map((p) => {
+            const cover = postThumbnail(p.data.cover);
+            return (
+              <article class="aside-list-item" data-article-id={postIdentity(p)}>
+                {cover && (
+                  <a class="thumbnail" href={url(contentPath(p))} data-article-bind="href:path">
+                    <img src={url(cover)} alt={p.data.title} data-article-bind="alt:title" loading="lazy" />
+                  </a>
+                )}
+                <div class="content">
+                  <a class="title" href={url(contentPath(p))} data-article-bind="href:path" data-article-text="title">
+                    {p.data.title}
+                  </a>
+                  <small class="article-language-label" data-article-language hidden>中文</small>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     )}

@@ -119,21 +119,31 @@ export function initPostInteractions() {
   }
 
   async function initialize() {
-    const ids = [...groups.keys()];
-    const firstId = currentId ?? ids[0];
+    const pending = new Set(currentId ? [currentId, ...groups.keys()] : groups.keys());
+    async function load(id: string, recordView = false) {
+      try {
+        return accept(await (recordView ? request(id, '/view', 'POST') : request(id)));
+      } catch {
+        markUnavailable(id);
+        return false;
+      }
+    }
     if (!readOnly) {
-      const handshake = async () => { accept(await request(firstId)); };
-      // Finish one credentialed GET before parallel reads can issue competing cookies.
+      // Try one article at a time until a successful GET establishes the visitor cookie.
+      const handshake = async () => {
+        for (const id of pending) {
+          if (!live()) return;
+          pending.delete(id);
+          if (await load(id)) break;
+        }
+      };
       if (navigator.locks) await navigator.locks.request('harkerx-interactions-session', { signal }, handshake);
       else await handshake();
     }
     if (!live()) return;
-    await Promise.all(ids.map(async id => {
-      try {
-        if (readOnly || id !== firstId) accept(await request(id));
-        else if (id === currentId) accept(await request(id, '/view', 'POST'));
-      } catch { markUnavailable(id); }
-    }));
+    const reads = [...pending].map(id => load(id));
+    if (!readOnly && currentId && states.has(currentId)) reads.push(load(currentId, true));
+    await Promise.all(reads);
   }
 
   if (button && currentId) lifecycle.listen(button, 'click', async () => {

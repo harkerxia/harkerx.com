@@ -1,6 +1,11 @@
 import type { Post } from './content';
 import { contentPath, postIdentity, postLocale } from './content';
-import { url } from './site';
+import { cfg, url } from './site';
+
+export const defaultPostCover = cfg.post.default.cover.find((cover) => cover.trim())?.trim();
+export const postThumbnail = (cover?: string) => cover?.trim() || defaultPostCover;
+export const postHeaderCover = (post: Post) =>
+  post.data.not_cover ? undefined : postThumbnail(post.data.cover);
 
 export interface ArticlePresentation {
   title: string;

@@ -19,6 +19,8 @@ const socialLinks: ThemeLink[] = [
   },
   { name: "Email", url: "mailto:harkerxia@gmail.com", icon: "fas fa-envelope" },
 ];
+// Use one path for the Notes menu item and the built-in Notes page.
+const notesPath = "/notes/";
 
 export default defineSolitudeConfig({
   site: "https://harkerx.com/",
@@ -36,7 +38,7 @@ export default defineSolitudeConfig({
         { name: "Tags", url: "/tags/", icon: "fas fa-tags" },
       ],
     },
-    { name: "Notes", url: "/notes/" },
+    { name: "Notes", url: notesPath },
     { name: "About", url: "/about/" },
     { name: "Links", url: "/links/" },
   ],
@@ -86,6 +88,7 @@ export default defineSolitudeConfig({
     },
     notes: {
       enable: true,
+      page: notesPath,
       // 1: Responsive waterfall cards; 2: Single-column feed with author and date.
       style: 2,
     },

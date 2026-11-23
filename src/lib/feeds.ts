@@ -1,5 +1,6 @@
 import sanitizeHtml from 'sanitize-html';
-import { cfg, config, absolute, url } from './site';
+import { config, absolute, homeSeoTitle, url } from './site';
+import { postThumbnail } from './article-ui';
 import { contentPath, plainText, postIdentity, postLocale, type Post } from './content';
 import type { ArticleLocale } from './post-translations';
 import { siteText } from './ui-language';
@@ -159,10 +160,10 @@ interface RssOptions {
 export async function rss(
   posts: Post[],
   {
-    title = config.title,
     feedPath = '/rss.xml',
     sitePath = '/',
     locale = 'zh-CN',
+    title = siteText(homeSeoTitle, locale),
   }: RssOptions = {},
 ): Promise<string> {
   // Feeds always contain published posts, including during local draft preview.
@@ -174,7 +175,7 @@ export async function rss(
       const link = absolute(contentPath(post));
       const summary = post.data.description?.trim();
       const description = summary || plainText(post.body ?? '').slice(0, 300);
-      const coverPath = post.data.cover?.trim() || cfg.post.default.cover[0];
+      const coverPath = postThumbnail(post.data.cover);
       let cover: string | undefined;
       if (coverPath) {
         try {
@@ -218,7 +219,7 @@ export async function rss(
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">',
     '  <channel>',
-    `    <title>${xml(title === config.title ? title : `${config.title} — ${title}`)}</title>`,
+    `    <title>${xml(title)}</title>`,
     `    <link>${xml(absolute(sitePath))}</link>`,
     `    <description>${xml(siteText(config.description, locale))}</description>`,
     `    <language>${xml(locale)}</language>`,

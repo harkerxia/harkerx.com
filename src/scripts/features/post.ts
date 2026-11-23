@@ -138,9 +138,12 @@ export const postActions = {
   },
   addRuntime() {
     if (!Solitude.config.runtime) return;
+    const days = Solitude.timeDiff(new Date(String(Solitude.config.runtime)), new Date());
+    if (!Number.isFinite(days)) return;
     const runtime =
-      Solitude.timeDiff(new Date(String(Solitude.config.runtime)), new Date()) +
-      Solitude.config.lang.day;
+      days === 1 && document.documentElement.dataset.uiLanguage === "en"
+        ? "1 day"
+        : days + Solitude.config.lang.day;
     document
       .querySelectorAll<HTMLElement>(".runtimeshow, #runtimeshow")
       .forEach((element) => (element.textContent = runtime));

@@ -137,12 +137,27 @@ export function defineSolitudeConfig(input: SiteConfigInput): SiteConfig {
     throw new Error("base must start and end with /");
   if (!["local", "algolia", "docsearch"].includes(config.theme.search.type))
     throw new Error("Unknown search provider");
-  const comment = config.theme.comment;
+  const { interactions, comment, twikoo } = config.theme;
+  if (interactions.enable) {
+    const endpoint = URL.parse(interactions.endpoint);
+    if (!endpoint || endpoint.protocol !== "https:" ||
+      endpoint.username || endpoint.password || /[?#]/.test(endpoint.href))
+      throw new Error("theme.interactions.endpoint must be an HTTPS URL without credentials, a query, or a fragment");
+    interactions.endpoint = endpoint.href;
+  }
   const providers = new Set(comment.use.split(",").map((provider) => provider.trim()).filter(Boolean));
   for (const provider of providers)
     if (!["twikoo", "waline", "valine", "artalk", "giscus"].includes(provider))
       throw new Error(`Unknown comment provider: ${provider}`);
   comment.use = comment.enable ? [...providers].join(",") : "";
+  if (comment.enable && providers.has("twikoo")) {
+    // Keep the effective environment ID shared by server-rendered counters and the browser adapter.
+    const { envId = twikoo.envId, ...options } = twikoo.option as Record<string, unknown>;
+    if (typeof envId !== "string" || !envId.trim())
+      throw new Error("theme.twikoo.envId must be set when Twikoo comments are enabled");
+    twikoo.envId = envId.trim();
+    twikoo.option = options;
+  }
   for (const shortcut of config.theme.keyboard.list)
     if (Boolean(shortcut.action) === Boolean(shortcut.url))
       throw new Error("A shortcut requires exactly one of action or url");

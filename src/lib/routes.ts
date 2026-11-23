@@ -27,6 +27,7 @@ export interface Route {
   path: string;
   kind: "home" | "post" | "page" | "taxonomy" | "term" | "redirect";
   title: string;
+  titleKey?: string;
   entry?: Post | Page;
   posts?: Post[];
   current?: number;
@@ -83,6 +84,7 @@ export async function getRoutes(): Promise<Route[]> {
       path: `/${kind}/`,
       kind: "taxonomy",
       title: t(kind),
+      titleKey: kind,
       taxonomy: kind,
     });
     for (const group of groups)
@@ -97,34 +99,35 @@ export async function getRoutes(): Promise<Route[]> {
   // Publish implicit pages when their content or integration is ready.
   // Markdown pages supply their own content, subject to the page type switch.
   const defaults: [string, string, string, boolean][] = [
-    ["/archives/", "archives", t("allPosts"), true],
+    ["/archives/", "archives", "allPosts", true],
     [
       "/links/",
       "links",
-      t("links"),
+      "links",
       pageData(undefined, "links").links.some((g) => g.link_list.length > 0),
     ],
-    ["/music/", "music", t("music"), cfg.music.enable && Boolean(cfg.music.id)],
-    [cfg.envelope.page, "message", t("message"), cfg.envelope.enable],
+    ["/music/", "music", "music", cfg.music.enable && Boolean(cfg.music.id)],
+    [cfg.envelope.page, "message", "message", cfg.envelope.enable],
     [
       cfg.notes.page,
       "notes",
-      t("notes"),
-      pageData(undefined, "notes").items.length > 0,
+      "notes",
+      !pages.some((page) => page.data.type === "notes") &&
+        pageData(undefined, "notes").items.length > 0,
     ],
     [
       cfg.recent_comments.page,
       "recentcomment",
-      t("recentComments"),
+      "recentComments",
       cfg.recent_comments.enable && Boolean(cfg.comment.use),
     ],
   ];
   const explicitPaths = new Set(
     pages.map((p) => normalizedRoutePath(contentPath(p))),
   );
-  for (const [path, type, title, enabled] of defaults)
+  for (const [path, type, titleKey, enabled] of defaults)
     if (enabled && pageTypeEnabled(type) && !explicitPaths.has(normalizedRoutePath(path)))
-      routes.push({ path, kind: "page", type, title });
+      routes.push({ path, kind: "page", type, title: t(titleKey), titleKey });
   for (const entry of pages)
     routes.push({
       path: contentPath(entry),

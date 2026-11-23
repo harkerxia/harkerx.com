@@ -1,0 +1,22 @@
+---
+import { cfg, t } from '../lib/site';
+
+interface Props {
+  placement: 'card' | 'header';
+  commentPath?: string;
+}
+const { placement, commentPath } = Astro.props;
+const counters = [
+  { key: 'comments', icon: 'fa-comment', headerClass: 'post-meta-comments', attribute: 'data-twikoo-count', value: commentPath },
+  { key: 'pageViews', icon: 'fa-eye', headerClass: 'post-meta-views', attribute: 'data-post-views', value: cfg.interactions.enable ? '' : undefined },
+  { key: 'postLikes', icon: 'fa-heart', headerClass: 'post-meta-likes', attribute: 'data-post-likes', value: cfg.interactions.enable ? '' : undefined },
+];
+---
+
+{counters.filter(counter => counter.value !== undefined).map(counter => (
+  <span class={placement === 'card' ? 'post-card-stat' : counter.headerClass} title={t(counter.key)} data-i18n-title={counter.key}>
+    <i class:list={['solitude fas', counter.icon, { 'post-meta-icon': placement === 'header' }]} aria-hidden="true" />
+    <span class="visually-hidden" data-i18n={counter.key}>{t(counter.key)}</span>
+    <span {...{ [counter.attribute]: counter.value }}>—</span>
+  </span>
+))}

@@ -1,7 +1,8 @@
 ---
 import notes from "../../data/notes.json";
 import I18n from "../I18n.astro";
-import { cfg, config, dateLabel, t, url } from "../../lib/site";
+import CalendarDate from "../CalendarDate.astro";
+import { cfg, config, t, url } from "../../lib/site";
 import type { NotesData } from "../../lib/page-types";
 interface Props {
   data?: NotesData;
@@ -70,13 +71,7 @@ const items = data.items.slice(0, c.strip);
                   />
                   <div class="info">
                     <span class="notes_nick">{config.author.name}</span>
-                    <time
-                      class="notes_date"
-                      datetime={item.date.replace(" ", "T")}
-                      title={item.date}
-                    >
-                      {dateLabel(item.date.replace(" ", "T"))}
-                    </time>
+                    <CalendarDate class="notes_date" date={item.date} title={item.date} />
                   </div>
                 </div>
               )}
@@ -140,12 +135,7 @@ const items = data.items.slice(0, c.strip);
                       {c.style === 1 && (
                         <div class="notes-info-time">
                           <i class="solitude fas fa-calendar-day" />
-                          <time
-                            datetime={item.date.replace(" ", "T")}
-                            title={item.date}
-                          >
-                            {dateLabel(item.date.replace(" ", "T"))}
-                          </time>
+                          <CalendarDate date={item.date} title={item.date} />
                         </div>
                       )}
                       {item.location && (

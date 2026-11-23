@@ -1,13 +1,14 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { applyInitialTheme } from "../scripts/theme-bootstrap";
-import { cfg, config, url, absolute, json } from "../lib/site";
+import { cfg, config, homeSeoTitle, url, absolute, json } from "../lib/site";
 import { getPosts, getPages, getArticleVersions, deriveArticleSeo, contentPath, type Post } from "../lib/content";
 import { runtimeConfig, runtimeLanguagePatch } from "../lib/runtime-config";
 import {
   applyUiLanguage,
   bootstrapUiLanguage,
   normalizeUiLocale,
+  siteText,
   uiCopies,
 } from "../lib/ui-language";
 import I18n from "../components/I18n.astro";
@@ -29,6 +30,7 @@ import "../styles/astro.css";
 import "../styles/custom.css";
 interface Props {
   title?: string;
+  titleKey?: string;
   description?: string;
   type?: string;
   post?: Post;
@@ -38,6 +40,7 @@ interface Props {
 }
 const {
   title = config.title,
+  titleKey,
   description = config.description,
   type = "page",
   post,
@@ -46,15 +49,15 @@ const {
   article,
 } = Astro.props;
 // Keep the expanded homepage metadata separate from the visible site name.
-const seoTitle = type === "solitude"
-  ? (config.seo?.homeTitle?.trim() || config.title)
-  : title;
+const seoTitle = type === "solitude" ? homeSeoTitle : title;
 const posts = await getPosts(),
   pages = await getPages();
 const versions = await getArticleVersions();
 const articleCatalog = buildArticleCatalog(versions);
 const articleSeo = post ? deriveArticleSeo(post, versions, absolute) : undefined;
 const defaultUiLocale = normalizeUiLocale(config.locale);
+const localizedSeoTitle = post ? seoTitle : siteText(seoTitle, defaultUiLocale);
+const localizedDescription = post ? description : siteText(description, defaultUiLocale);
 const runtime = runtimeConfig(posts, pages, { ...page, type }, defaultUiLocale, versions);
 const alternateLocale = defaultUiLocale === "en" ? "zh-CN" : "en";
 const runtimeLanguages = cfg.language.switch
@@ -114,14 +117,13 @@ const inlineVars = Object.entries(vars)
     />
     <meta name="generator" content={Astro.generator} />
     <title
-      data-i18n-text={
-        post ? undefined : seoTitle
-      }
+      data-i18n={titleKey}
+      data-i18n-text={post || titleKey ? undefined : seoTitle}
       data-i18n-suffix={type === "solitude" ? undefined : ` | ${config.title}`}
-    >{type==='solitude'?seoTitle:`${title} | ${config.title}`}</title>
+    >{type === "solitude" ? localizedSeoTitle : `${localizedSeoTitle} | ${config.title}`}</title>
     <meta
       name="description"
-      content={description}
+      content={localizedDescription}
       data-i18n-content-text={post ? undefined : description}
     />
     {type === "404" && <meta name="robots" content="noindex, follow" />}
@@ -132,19 +134,20 @@ const inlineVars = Object.entries(vars)
     <link
       rel="alternate"
       type="application/rss+xml"
-      title={`${config.title} — 中文`}
+      title={siteText(homeSeoTitle, "zh-CN")}
       href={url("/rss.xml")}
     />
-    <link rel="alternate" type="application/rss+xml" title={`${config.title} — English`} href={url("/en/rss.xml")} />
+    <link rel="alternate" type="application/rss+xml" title={siteText(homeSeoTitle, "en")} href={url("/en/rss.xml")} />
     <link rel="icon" href={url(cfg.site.icon)} />
     <meta
       property="og:title"
-      content={seoTitle}
-      data-i18n-content-text={post ? undefined : seoTitle}
+      content={localizedSeoTitle}
+      data-i18n-content={titleKey}
+      data-i18n-content-text={post || titleKey ? undefined : seoTitle}
     />
     <meta
       property="og:description"
-      content={description}
+      content={localizedDescription}
       data-i18n-content-text={post ? undefined : description}
     />
     <meta property="og:url" content={canonicalUrl} />
@@ -242,7 +245,7 @@ const inlineVars = Object.entries(vars)
       id="body-wrap"
       class={type === "404" ? "error" : post ? "post" : "page"}
     >
-      <Header title={title} post={post} />
+      <Header title={title} titleKey={titleKey} post={post} />
       <slot />
       {type !== "404" && <Footer />}
     </div>

@@ -1,5 +1,6 @@
 ---
 import { cfg, config, t, url } from '../lib/site';
+import { defaultPostCover, postThumbnail } from '../lib/article-ui';
 import { contentPath, legacyPostPath, postIdentity, getArticleVersions, selectArticleVersions, type Post } from '../lib/content';
 import { normalizeUiLocale } from '../lib/ui-language';
 interface Props {
@@ -31,6 +32,7 @@ const items = cfg.hometop.recommendList.flatMap((item) => {
     articleId,
     title: view?.data.title ?? item.title,
     url: view ? contentPath(view) : item.url,
+    cover: postThumbnail(item.cover),
   }];
 });
 for (const post of posts) {
@@ -42,7 +44,7 @@ for (const post of posts) {
     title: view.data.title,
     articleId,
     url: contentPath(view),
-    cover: post.data.cover,
+    cover: postThumbnail(post.data.cover),
     label: post.data.categories[0],
   });
 }
@@ -64,8 +66,8 @@ const first = items[0];
           {items.slice(0, 5).map((item, i) => (
             <div
               class:list={[
-                'home-center-banner-item has-banner-cover',
-                { active: i === 0 },
+                'home-center-banner-item',
+                { active: i === 0, 'has-banner-cover': Boolean(item.cover) },
               ]}
               role="link"
               tabindex={i === 0 ? 0 : -1}
@@ -77,15 +79,15 @@ const first = items[0];
               data-label={item.label}
               data-color={item.color}
             >
-              <div class="home-center-cover tw:shrink-0 tw:flex tw:items-center tw:justify-center">
+              {item.cover && <div class="home-center-cover tw:shrink-0 tw:flex tw:items-center tw:justify-center">
                 <img
                   class="home-center-cover-img nolazyload tw:[.home-center-banner-item.has-banner-cover_&]:object-cover"
-                  src={url(item.cover ?? cfg.post.default.cover[0])}
+                  src={url(item.cover)}
                   alt={item.title} data-article-bind="alt:title"
                   loading={i === 0 ? 'eager' : 'lazy'}
-                  data-solitude-fallback={url(cfg.post.default.cover[0])}
+                  data-solitude-fallback={defaultPostCover ? url(defaultPostCover) : undefined}
                 />
-              </div>
+              </div>}
               <div class="home-center-mask tw:absolute" />
             </div>
           ))}
@@ -127,14 +129,14 @@ const first = items[0];
                 data-index={i} data-article-id={item.articleId}
                 aria-current={i === 0 ? 'true' : 'false'}
               >
-                <div class="home-center-item-icon tw:relative tw:flex tw:items-center tw:justify-center tw:shrink-0 tw:overflow-hidden">
+                {item.cover && <div class="home-center-item-icon tw:relative tw:flex tw:items-center tw:justify-center tw:shrink-0 tw:overflow-hidden">
                   <img
                     class="nolazyload"
-                    src={url(item.cover ?? cfg.post.default.cover[0])}
+                    src={url(item.cover)}
                     alt={item.title} data-article-bind="alt:title"
                     loading="lazy"
                   />
-                </div>
+                </div>}
                 <div class="home-center-item-title tw:overflow-hidden">
                   <a href={url(item.url)} data-article-bind="href:path" data-article-text="title">{item.title}</a>
                   <small class="article-language-label" data-article-language hidden>中文</small>

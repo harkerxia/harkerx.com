@@ -8,10 +8,12 @@ const links: LinksData = linksData;
 interface Props {
   data?: LinksData;
   title?: string;
+  titleKey?: string;
   description?: string;
 }
 const {
   title = t("links"),
+  titleKey = Astro.props.title === undefined ? "links" : undefined,
   description = "",
   data = links,
 } = Astro.props;
@@ -27,9 +29,9 @@ const pairs = friendBannerPairs(all);
   >
     <div class="banners-title tw:absolute tw:flex tw:flex-col">
       <div class="banners-title-small"><I18n text={description} /></div>
-      <h1 class="banners-title-big"><I18n text={title} /></h1>
+      <h1 class="banners-title-big"><I18n k={titleKey} text={title} /></h1>
     </div>
-    <div class="tags-group-all nowrapMove tw:flex" aria-label={title} data-i18n-aria-label-text={title}>
+    <div class="tags-group-all nowrapMove tw:flex" aria-label={title} data-i18n-aria-label={titleKey} data-i18n-aria-label-text={titleKey ? undefined : title}>
       {[0, 1].map((row) => (
         <div class:list={["tags-group-wrapper", { "tags-group-wrapper--reverse": row === 1 }]}>
           {[0, 1].map((copy) => (
@@ -63,7 +65,7 @@ const pairs = friendBannerPairs(all);
 )}
 {all.length === 0 && (
   <header class="page-title-wrap friend-links-heading">
-    <h1 class="page-title"><I18n text={title} /></h1>
+    <h1 class="page-title"><I18n k={titleKey} text={title} /></h1>
     {description && <p><I18n text={description} /></p>}
   </header>
 )}

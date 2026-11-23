@@ -3,7 +3,7 @@ const COOKIE_AGE = 365 * 24 * 60 * 60;
 const VISIT_WINDOW = 30 * 60;
 const encoder = new TextEncoder();
 let signingSecret, signingKey;
-let manifestOrigin, manifestPromise, manifestExpires = 0;
+let manifestUrl, manifestPromise, manifestExpires = 0;
 
 const base64url = bytes => btoa(String.fromCharCode(...bytes))
   .replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
@@ -41,12 +41,12 @@ async function newVisitor(secret, now) {
   return { id, cookie: `${COOKIE}=${payload}.${signature}; Path=/; Max-Age=${COOKIE_AGE}; Secure; HttpOnly; SameSite=Lax` };
 }
 
-async function publishedPosts(origin) {
-  if (manifestOrigin !== origin || !manifestPromise || Date.now() >= manifestExpires) {
-    manifestOrigin = origin;
+async function publishedPosts(url) {
+  if (manifestUrl !== url || !manifestPromise || Date.now() >= manifestExpires) {
+    manifestUrl = url;
     manifestExpires = Date.now() + 60000;
-    manifestPromise = (async () => {
-      const response = await fetch(`${origin}/post-identities.json`, {
+    const load = (async () => {
+      const response = await fetch(url, {
         signal: AbortSignal.timeout(5000), cf: { cacheTtl: 60 },
         headers: { Accept: 'application/json' },
       });
@@ -56,7 +56,11 @@ async function publishedPosts(origin) {
         throw new Error('Invalid published article manifest');
       }
       return new Set(data.postIds);
-    })().catch(error => { manifestPromise = undefined; throw error; });
+    })();
+    manifestPromise = load;
+    load.catch(() => {
+      if (manifestPromise === load) manifestPromise = undefined;
+    });
   }
   return manifestPromise;
 }
@@ -73,6 +77,7 @@ export async function handle(request, env) {
   const url = new URL(request.url);
   const origin = request.headers.get('Origin');
   const site = env.SITE_ORIGIN;
+  const base = env.SITE_BASE ?? '/';
   const siteRequest = origin === site;
   const devRead = origin && !siteRequest &&
     env.DEV_READ_ORIGINS?.split(',').some(value => value.trim() === origin);
@@ -89,6 +94,8 @@ export async function handle(request, env) {
     if (!site || new URL(site).origin !== site || !site.startsWith('https://') || !env.DB || typeof env.COOKIE_SECRET !== 'string' || env.COOKIE_SECRET.length < 32) {
       return reply({ error: 'not_configured' }, 503);
     }
+    if (!/^\/(?:[^/?#\\]+\/)*$/.test(base))
+      return reply({ error: 'not_configured' }, 503);
     if (url.pathname === '/health' && request.method === 'GET') {
       if (!env.READ_LIMITER?.limit) return reply({ error: 'rate_limit_not_configured' }, 503);
       const ip = await hash(env.COOKIE_SECRET, 'ip:' + (request.headers.get('CF-Connecting-IP') || 'unknown'));
@@ -130,7 +137,8 @@ export async function handle(request, env) {
       headers.set('Retry-After', '60');
       return reply({ error: 'rate_limited' }, 429);
     }
-    if (!(await publishedPosts(site)).has(post)) return reply({ error: 'post_not_found' }, 404);
+    const manifest = new URL(`${base}post-identities.json`, site);
+    if (!(await publishedPosts(manifest.href)).has(post)) return reply({ error: 'post_not_found' }, 404);
     if (devRead) {
       const { views, likes } = await statsQuery(env.DB, post, '').first();
       return reply({ postId: post, views, likes, liked: false });

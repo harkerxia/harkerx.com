@@ -242,6 +242,7 @@ export const initHomeCenter = () => {
       .trim();
     titleLink.dataset.articleId = selected.dataset.articleId || '';
     titleLink.textContent = selected.dataset.title || '';
+    titleLink.lang = selected.dataset.articleLocale || document.documentElement.lang;
     titleLink.href = selected.dataset.link || '';
     titleTag.textContent = selected.dataset.label || '';
     container.style.setProperty('--current-theme', color);

@@ -1,0 +1,15 @@
+---
+import { calendarLabels, config } from "../lib/site";
+import { normalizeUiLocale } from "../lib/ui-language";
+
+interface Props {
+  date: Date | string;
+  class?: string;
+  title?: string;
+}
+const { date, ...attributes } = Astro.props;
+const labels = calendarLabels(date);
+const datetime = date instanceof Date ? date.toISOString() : date.replace(" ", "T");
+---
+
+<time {...attributes} datetime={datetime} data-i18n-text={labels.en} data-i18n-zh={labels["zh-CN"]}>{labels[normalizeUiLocale(config.locale)]}</time>

@@ -29,6 +29,8 @@
   </p>
 </div>
 
+修改站点配置从 [site.config.ts](./src/site.config.ts) 开始。功能开关和内容文件见[配置指南](./docs/feature-config-acceptance.md)，浏览量与点赞的部署见 [Worker 指南](./workers/interactions/README.md)。
+
 ---
 
 <h2 align="center">最近文章</h2>

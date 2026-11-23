@@ -1,5 +1,6 @@
 ---
 import I18n from "./I18n.astro";
+import { postHeaderCover } from '../lib/article-ui';
 import { cfg, config, t, url } from '../lib/site';
 import type { Post } from '../lib/content';
 import type { ThemeLink } from '../lib/config';
@@ -7,13 +8,11 @@ import Menu from './Menu.astro';
 import PostMeta from './PostMeta.astro';
 interface Props {
   title: string;
+  titleKey?: string;
   post?: Post;
 }
-const { title, post } = Astro.props;
-const cover =
-  post && !post.data.not_cover
-    ? (post.data.cover ?? cfg.post.default.cover[0])
-    : undefined;
+const { title, titleKey, post } = Astro.props;
+const cover = post ? postHeaderCover(post) : undefined;
 const connectGroups = cfg.nav.group_enable
   ? Object.entries(cfg.nav.group)
       .filter(([, items]) => items.length > 0)
@@ -142,7 +141,7 @@ navButtons.sort(
             title={t('backTop')} data-i18n-title={'backTop'}
             heotip={t('backTop')} data-i18n-heotip={'backTop'}
           >
-            {post ? title : <I18n text={title} />}
+            {post ? title : <I18n k={titleKey} text={title} />}
           </a>
         </div>
       </div>

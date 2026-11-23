@@ -8,6 +8,7 @@
   "routes": [{ "pattern": "stats.harkerx.com", "custom_domain": true }],
   "vars": {
     "SITE_ORIGIN": "https://harkerx.com",
+    "SITE_BASE": "/",
     "DEV_READ_ORIGINS": "http://localhost:4321,http://127.0.0.1:4321"
   },
   "d1_databases": [{

@@ -1,15 +1,16 @@
-# HarkerX Harbor 功能开关与代码验收
+# HarkerX Harbor 配置与验收
 
 ## 配置入口
 
-`src/site.config.ts` 显式列出本轮涉及的站点开关。当前配置继续启用表中的功能。修改后重新构建静态站点即可应用。
+`src/site.config.ts` 管理站点标识、菜单和功能开关。支持的选项及默认值见 `src/lib/defaults.json`。修改后用 `pnpm dev` 预览，用 `pnpm check` 和 `pnpm build` 验证。
 
 | 功能 | 配置项 | 关闭后的行为 |
 | --- | --- | --- |
-| Twikoo 评论 | `theme.comment.enable` | 停止渲染和初始化评论，隐藏相关入口及 Links 留言提示。`theme.comment.use` 指定提供方，`theme.twikoo.envId` 指定服务地址。单篇文章仍可用 `comment: false`。 |
-| 文章浏览量与点赞 | `theme.interactions.enable` | 隐藏首页和文章页的计数及点赞按钮，页面停止加载统计模块和请求统计服务。 |
+| Twikoo 评论 | `theme.comment.enable` | 停止渲染和初始化评论，隐藏相关入口及 Links 留言提示。默认关闭。启用时设置 `theme.comment.use: "twikoo"` 与 `theme.twikoo.envId`。单篇文章可用 `comment: false`。 |
+| 评论数量 | `theme.comment.card_count`、`theme.post.meta.comment` | 分别隐藏列表卡片和文章页头的评论数量。 |
+| 文章浏览量与点赞 | `theme.interactions.enable` | 隐藏首页和文章页的浏览及点赞统计、点赞按钮。页面停止加载统计模块和请求统计服务。启用时设置 `theme.interactions.endpoint` 为 Worker 的 HTTPS 地址。 |
 | 文章末尾分享 | `theme.post.share.enable` | 隐藏复制按钮，可独立于浏览量和点赞开关使用。 |
-| 随想 | `theme.notes.enable` | 省略 Notes 路由、相应别名、菜单和站点地图条目。 |
+| 随想 | `theme.notes.enable` | 省略 Notes 路由、相应别名、菜单和站点地图条目。`theme.notes.style` 可选瀑布流或单列。 |
 | 友链 | `theme.page.links.enable` | 省略 Links 路由、相应别名、菜单、站点地图和页脚随机友链入口。`/links.json` 继续提供资源数据。 |
 | 关于 | `theme.page.about.enable` | 省略 About 路由、相应别名、菜单和站点地图条目。 |
 | 昼夜切换 | `theme.display_mode.switch` | 隐藏各处切换入口并禁用切换动作。由 `theme.display_mode.type` 设为 `light`、`dark` 或启动时根据系统偏好决定的 `auto`。 |
@@ -17,6 +18,13 @@
 | 左上角四瓣 Connect 按钮 | `theme.nav.group_enable` | 隐藏 Connect 按钮及分组，品牌链接和窄屏 Home 继续返回首页。 |
 | 首页顶部轮播 | `theme.hometop.enable` | 隐藏顶部轮播。`recommendList` 控制手动推荐顺序。 |
 | 搜索、导航随机文章 | `theme.search.enable`、`theme.nav.right.random` | 分别隐藏搜索和导航随机文章入口。搜索索引继续作为静态文件生成，文章内的随机浏览入口由相关组件管理。 |
+
+## 内容、样式与后端
+
+- 页面的版本化内容在 `src/data/about.json`、`src/data/links.json` 和 `src/data/notes.json`。默认 Notes 地址由 `site.config.ts` 中的 `notesPath` 同时提供给菜单和 `theme.notes.page`。若在 Notes Markdown 页显式设置 `url` 或 `slug`，请同步相应的菜单项。
+- 界面语言和站点标题由 `locale`、`title`、`description` 和 `seo.homeTitle` 等选项控制。这个站点的双语切换支持 `en` 和 `zh-CN`。站点特有的中文翻译维护在 `src/i18n/site.zh-CN.json`，文章的对照翻译在 `src/content/translations/`。首页和归档的分页大小由 `pagination` 控制。
+- 页面和组件的样式在 `src/styles/`，按基础样式、布局、页面和集成模块组织。`src/styles/custom.css` 保留给站点自行添加覆盖规则。
+- 关闭前端开关只影响重新构建的网站。Twikoo 需要自己的服务。浏览、点赞需要独立的 Cloudflare Worker、D1、限流绑定和密钥。配置新站点或子目录部署时，请按 [Worker 指南](../workers/interactions/README.md) 设置服务域名、`SITE_ORIGIN` 和 `SITE_BASE`。
 
 ## 代码优化
 
@@ -26,7 +34,7 @@
 - `Base.astro` 将默认语言配置直接交给页面，只为另一语言生成额外配置，并在关闭语言切换时省略该配置。文章路由按身份预先索引中英文 URL。
 - `HomeTop.astro` 索引文章路径，在手动推荐中识别中英文正式地址、分享短链和历史别名。按文章身份去重并统一应用 `home: false`。首页下方仍按置顶优先级和日期排列。
 
-## 验收结果
+## 此前功能开关验收记录
 
 | 检查 | 结果 |
 | --- | --- |

@@ -1,5 +1,6 @@
 /** Browser behavior preserved from Solitude Hugo; typed boundary: core/api.ts. */
 import { Solitude } from './core/api';
+const englishRelativeTime = new Intl.RelativeTimeFormat('en');
 export const utilsFn = {
   throttle: <A extends unknown[]>(
     func: (...args: A) => void,
@@ -212,10 +213,14 @@ export const utilsFn = {
     const hourCount = Math.floor(dateDiff / hour);
     const monthCount = Math.floor(dateDiff / month);
     if (monthCount > 12) return datePost.toISOString().slice(0, 10);
-    if (monthCount >= 1) return `${monthCount} ${time.month}`;
-    if (dayCount >= 1) return `${dayCount} ${time.day}`;
-    if (hourCount >= 1) return `${hourCount} ${time.hour}`;
-    if (minuteCount >= 1) return `${minuteCount} ${time.min}`;
+    const relative = (count: number, unit: Intl.RelativeTimeFormatUnit, label: string) =>
+      document.documentElement.dataset.uiLanguage === 'en'
+        ? englishRelativeTime.format(-count, unit)
+        : `${count} ${label}`;
+    if (monthCount >= 1) return relative(monthCount, 'month', time.month);
+    if (dayCount >= 1) return relative(dayCount, 'day', time.day);
+    if (hourCount >= 1) return relative(hourCount, 'hour', time.hour);
+    if (minuteCount >= 1) return relative(minuteCount, 'minute', time.min);
     return time.just;
   },
   loadComment: (dom: Element, callback: () => void) => {

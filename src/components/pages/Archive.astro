@@ -1,6 +1,8 @@
 ---
-import I18n from "../../components/I18n.astro";
-import { cfg, config, t, url, dateLabel, json } from '../../lib/site';
+import I18n from "../I18n.astro";
+import CalendarDate from "../CalendarDate.astro";
+import { postThumbnail } from '../../lib/article-ui';
+import { config, t, url, calendarLabels, isoDate, json } from '../../lib/site';
 import { contentPath, postIdentity, getArticleVersions, selectArticleVersions, type Post } from '../../lib/content';
 import { normalizeUiLocale } from '../../lib/ui-language';
 interface Props {
@@ -9,18 +11,22 @@ interface Props {
 const { posts } = Astro.props;
 const views = new Map(selectArticleVersions(await getArticleVersions(), normalizeUiLocale(config.locale))
   .map((version) => [postIdentity(version), version]));
-const data = posts.map((p) => views.get(postIdentity(p)) ?? p).map((p) => ({
-  id: postIdentity(p),
-  title: p.data.title,
-  url: url(contentPath(p)),
-  cover: url(p.data.cover ?? cfg.post.default.cover[0]),
-  primaryCategory: p.data.categories[0] ?? t('uncategorized'),
-  dateLabel: dateLabel(p.data.date),
-  year: new Intl.DateTimeFormat('en', {
-    timeZone: config.timeZone,
-    year: 'numeric',
-  }).format(p.data.date),
-}));
+const data = posts.map((p) => views.get(postIdentity(p)) ?? p).map((p) => {
+  const cover = postThumbnail(p.data.cover);
+  return {
+    id: postIdentity(p),
+    title: p.data.title,
+    url: url(contentPath(p)),
+    cover: cover && url(cover),
+    primaryCategory: p.data.categories[0],
+    date: isoDate(p.data.date),
+    dates: calendarLabels(p.data.date),
+    year: new Intl.DateTimeFormat('en', {
+      timeZone: config.timeZone,
+      year: 'numeric',
+    }).format(p.data.date),
+  };
+});
 ---
 
 <div
@@ -61,7 +67,7 @@ const data = posts.map((p) => views.get(postIdentity(p)) ?? p).map((p) => ({
     <div class="archive-page-list tw:grid" id="archives-page-list">
       {data.slice(0, config.pagination).map((p) => (
         <a class="archive-item" href={p.url} data-article-id={p.id} data-article-bind="href:path">
-          <time>{p.dateLabel}</time> <span data-article-text="title">{p.title}</span>
+          <CalendarDate date={p.date} /> <span data-article-text="title">{p.title}</span>
           <small class="article-language-label" data-article-language hidden>中文</small>
         </a>
       ))}

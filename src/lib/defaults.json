@@ -266,7 +266,7 @@
     "bookmark_icon": "/img/icons/favicon.png"
   },
   "comment": {
-    "enable": true,
+    "enable": false,
     "use": "twikoo",
     "card_count": false,
     "commentBarrage": false,

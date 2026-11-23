@@ -33,8 +33,9 @@ test('Worker API, signed identity, atomic SQL, deduplication and failure handlin
   let now = originalNow();
   Date.now = () => now;
   let manifestFails = false;
+  let expectedManifestUrl = 'https://harkerx.com/post-identities.json';
   globalThis.fetch = async url => {
-    assert.equal(String(url), 'https://harkerx.com/post-identities.json');
+    assert.equal(String(url), expectedManifestUrl);
     return Response.json(manifestFails ? {} : { version: 1, postIds: ['vpn', 'blog', 'guides/example'] }, { status: manifestFails ? 503 : 200 });
   };
   const db = database();
@@ -61,6 +62,22 @@ test('Worker API, signed identity, atomic SQL, deduplication and failure handlin
     });
     const mutation = (action, visitor = cookie, method = action === 'like' ? 'PUT' : 'POST') => req('/v1/posts/vpn/' + action, { method, headers: { Cookie: visitor, 'X-HarkerX-Action': '1' } });
     await t.test('missing identity cannot write', async () => assert.equal((await handle(mutation('like',''),env)).status,428));
+    await t.test('a subdirectory manifest preserves the site origin for CORS', async () => {
+      expectedManifestUrl = 'https://harkerx.com/blog/post-identities.json';
+      try {
+        const r = await handle(req(undefined, { headers: { Cookie: cookie } }), { ...env, SITE_BASE: '/blog/' });
+        assert.equal(r.status, 200);
+        assert.equal(r.headers.get('access-control-allow-origin'), env.SITE_ORIGIN);
+        assert.equal((await r.json()).postId, 'vpn');
+      } finally {
+        expectedManifestUrl = 'https://harkerx.com/post-identities.json';
+      }
+    });
+    await t.test('an invalid site base fails closed', async () => {
+      const r = await handle(req(), { ...env, SITE_BASE: '//example.com/' });
+      assert.equal(r.status, 503);
+      assert.deepEqual(await r.json(), { error: 'not_configured' });
+    });
     await t.test('signed-cookie tampering cannot write', async () => {
       const forged = cookie.slice(0,-2)+(cookie.endsWith('AA')?'BB':'AA');
       assert.equal((await handle(mutation('like',forged),env)).status,428);

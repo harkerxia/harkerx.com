@@ -6,6 +6,8 @@ This Worker belongs to HarkerX Harbor and is independent of Twikoo. It uses the 
 
 Run commands from the blog root in PowerShell. Wrangler is pinned and run through `npx.cmd`; it is not added to the blog's dependencies. `COOKIE_SECRET` must already be set as a Worker Secret in Cloudflare; do not put its value in source files.
 
+For a new site, update the Worker name, custom domain, D1 database, and rate-limit namespaces in `wrangler.jsonc` to use resources allocated for that site. Set `SITE_ORIGIN` to the blog origin without a trailing slash or path. Set `SITE_BASE` to the same value as `base` in `src/site.config.ts` if the blog is hosted under a subdirectory, for example `/blog/`. An omitted `SITE_BASE` defaults to `/`.
+
 1. Publish the blog with `theme.interactions.enable: false`. This publishes `/post-identities.json`, a list of published source IDs. The Worker caches it for at most about a minute. Drafts and translations do not add separate IDs. This order keeps the public UI unchanged until the API is ready.
 2. Log in to the Cloudflare account that owns the new Worker and D1:
 
@@ -38,7 +40,7 @@ Invoke-RestMethod 'https://stats.harkerx.com/v1/posts/vpn' -Headers @{ Origin = 
 
 Health must return `ok: true` and `version: 2`. It also verifies that the unlike trigger was installed. The article response has `postId`, `views`, `likes`, and `liked`. The second command reads statistics and issues an anonymous cookie; it does not count a view or create a like. Until the blog's manifest is published, article requests fail closed with HTTP 503. `/` is not a health endpoint.
 
-6. In `src/site.config.ts`, set only `theme.interactions.enable` to `true`. Build/check and publish the blog again. Test the real HTTPS site; localhost is intentionally not allowed to write to production statistics.
+6. In `src/site.config.ts`, set `theme.interactions.endpoint` to the Worker HTTPS URL and set `theme.interactions.enable` to `true`. Build/check and publish the blog again. Setting this flag back to `false` stops frontend requests while preserving the deployed service and its data.
 
 ## Upgrade an existing deployment
 
@@ -55,10 +57,11 @@ Run the schema command again, then deploy the Worker, and verify health returns 
 - D1 stores HMAC-derived visitor identifiers, not raw IP addresses or emails. A unique key and triggers update records and counters atomically. Losing the cookie or changing devices creates a new anonymous identity; this cannot enforce one like per real person.
 - The displayed view count is deduplicated visits, not unique people or proof that someone read the full article. Automated browsers can still imitate visitors.
 - Personalized responses use `private, no-store`; do not add a Cache Everything rule to this API.
-- Home cards display read-only views and likes before their dates. Card loads only perform GET requests and never count an article view. Statistics and date stay aligned to the bottom of the card, independently of the number of tag lines; on very narrow cards the complete group wraps together.
-- The article header shows read-only views followed by likes. The bottom action toggles like/unlike and displays localized success or error feedback. All visible counts use the logical article ID.
+- Article cards place the date beside the category at the top of the text area. The footer groups comment, view, and like totals when their features are enabled. Card loads only read data.
+- The article header groups view and like totals and can also show a Twikoo comment total. The bottom action toggles like/unlike and displays localized success or error feedback. View and like totals use the logical article ID.
 - Cross-tab notifications refresh counts without counting another view. Background reads are queued during local mutations, and late responses cannot restore an old liked state.
-- Views and likes initially display `0` and are replaced by the API totals after loading. Failed reads retain the displayed values and show an unavailable tooltip. The frontend permits a retry, ignores detached-page responses, cancels requests on navigation, and keeps the existing article and share functionality usable.
+- View and like placeholders display `—` until the API returns a count. A successful zero displays `0`. Failed reads retain the displayed values and show an unavailable tooltip. The frontend ignores detached-page responses and cancels requests on navigation.
+- Local development origins in `DEV_READ_ORIGINS` can only read published totals. The local frontend queries without credentials, skips recording views, and shows a read-only message when the like button is clicked.
 - New published articles become available through the blog manifest without redeploying the Worker. If the manifest is unavailable or invalid, no interaction is recorded. Old count rows are preserved when an article is removed from publication.
 
 ## Validation and maintenance

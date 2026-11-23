@@ -1,6 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import type { Link } from "./config";
-import { config, termPath } from "./site";
+import { cfg, config, termPath } from "./site";
 import { disabledPagePaths, pageTypeEnabled } from "./page-availability";
 export { readingStats, wordCount } from "./reading-stats";
 import { articlePath, composeArticleVersions } from "./post-translations";
@@ -23,12 +23,16 @@ export type Page = CollectionEntry<"pages">;
 export function contentPath(entry: {
   id: string;
   collection: string;
-  data: { url?: string; slug?: string };
+  data: { url?: string; slug?: string; type?: string };
 }): string {
+  const defaultPagePath = entry.collection === "pages" && entry.data.type === "notes" && entry.id === "notes"
+    ? cfg.notes.page
+    : `/${entry.id}/`;
   const path =
     entry.collection === "posts" || entry.collection === "translations"
       ? articlePath(entry as Post)
-      : (entry.data.url ?? `/${entry.data.slug ?? entry.id}/`);
+      : (entry.data.url ??
+          (entry.data.slug === undefined ? defaultPagePath : `/${entry.data.slug}/`));
   if (
     !path.startsWith("/") ||
     path.startsWith("//") ||

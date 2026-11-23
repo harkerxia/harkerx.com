@@ -1,7 +1,8 @@
 ---
 import I18n from "./I18n.astro";
+import PostCounters from './PostCounters.astro';
 import { postTwikooCountEnabled } from '../lib/comment-policy';
-import { cfg, t, url, dateLabel, isoDate, termPath } from '../lib/site';
+import { cfg, url, dateLabel, isoDate, termPath } from '../lib/site';
 import { legacyPostPath, postIdentity, readingStats, type Post } from '../lib/content';
 interface Props {
   post: Post;
@@ -81,24 +82,7 @@ const { count, minutes } = readingStats(post.body ?? '');
           </span>
         </span>
       )}
-      {showTwikooCount && (
-        <span class="post-meta-comments" title={t("comments")} data-i18n-title="comments">
-          <i class="post-meta-icon solitude fas fa-comment" aria-hidden="true" />
-          <span data-twikoo-count={url(legacyPostPath(post))}>—</span>
-        </span>
-      )}
-      {cfg.interactions.enable && (
-        <span class="post-meta-views" title={t("pageViews")} data-i18n-title="pageViews">
-          <i class="post-meta-icon solitude fas fa-eye" aria-hidden="true" />
-          <span data-post-views>—</span>
-        </span>
-      )}
-      {cfg.interactions.enable && (
-        <span class="post-meta-likes" title={t("postLikes")} data-i18n-title="postLikes">
-          <i class="post-meta-icon solitude fas fa-heart" aria-hidden="true" />
-          <span data-post-likes>—</span>
-        </span>
-      )}
+      <PostCounters placement="header" commentPath={showTwikooCount ? url(legacyPostPath(post)) : undefined} />
       {cfg.post.meta.locate && (
         <span class="post-meta-position">
           <i class="solitude fas fa-location-dot" />

@@ -7,7 +7,6 @@ export async function GET() {
   });
   return new Response(await rss(posts, {
     locale: 'en',
-    title: 'English posts',
     feedPath: '/en/rss.xml',
     sitePath: '/archives/',
   }), {

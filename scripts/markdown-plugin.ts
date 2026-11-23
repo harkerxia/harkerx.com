@@ -1,10 +1,40 @@
 import type { SiteConfig } from '../src/lib/config';
 import type {
+  HastNode,
   HastPluginDefinition,
   MdastPluginDefinition,
   MdastVisitorContext,
 } from 'satteri';
 import katex from 'katex';
+
+const hasTopLevelHeading = (node: HastNode): boolean =>
+  (node.type === 'element' && node.tagName === 'h1') ||
+  ('children' in node && node.children.some(hasTopLevelHeading));
+
+export function articleHeadingLevels(): HastPluginDefinition {
+  return {
+    name: 'article-heading-levels',
+    before(root, ctx) {
+      // The article layout already renders its title as H1. Older Markdown
+      // used H1 for sections, so shift their hierarchy as a unit.
+      const article = /\/src\/content\/(?:posts|translations)\//.test(ctx.fileURL?.pathname ?? '');
+      ctx.data.shiftArticleHeadings = article && hasTopLevelHeading(root);
+    },
+    element: {
+      filter: ['h1', 'h2', 'h3', 'h4', 'h5'],
+      visit(node, ctx) {
+        if (!ctx.data.shiftArticleHeadings) return;
+        const level = Number(node.tagName[1]);
+        return {
+          ...node,
+          tagName: `h${level + 1}`,
+          properties: { ...node.properties, 'data-heading-level': String(level) },
+        };
+      },
+    },
+  };
+}
+
 export function solitudeMarkdown(config: SiteConfig): HastPluginDefinition {
   return {
     name: 'solitude-content',
