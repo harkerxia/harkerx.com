@@ -293,7 +293,7 @@ table {
   empty-cells: show;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   table {
     display: block;
     overflow-x: auto;

@@ -8,3 +8,37 @@ export function pageRange(current: number, total: number): (number | 'gap')[] {
     return [1, 'gap', total - 4, total - 3, total - 2, total - 1, total];
   return [1, 'gap', current - 1, current, current + 1, 'gap', total];
 }
+
+/** Shared targets for compact home and archive pagination. */
+export function pageControls(current: number, total: number) {
+  return [
+    {
+      key: 'first',
+      label: 'firstPage',
+      page: 1,
+      icon: 'angles-left',
+      disabled: current <= 1,
+    },
+    {
+      key: 'prev',
+      label: 'previousPage',
+      page: Math.max(1, current - 1),
+      icon: 'chevron-left',
+      disabled: current <= 1,
+    },
+    {
+      key: 'next',
+      label: 'nextPage',
+      page: Math.min(total, current + 1),
+      icon: 'chevron-right',
+      disabled: current >= total,
+    },
+    {
+      key: 'last',
+      label: 'lastPage',
+      page: total,
+      icon: 'angles-right',
+      disabled: current >= total,
+    },
+  ];
+}

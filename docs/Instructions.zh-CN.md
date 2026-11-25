@@ -292,12 +292,14 @@
 
 | 调整目标 | 源文件 |
 | --- | --- |
-| 调整正文、段落间距和阅读宽度 | 正文使用 `0.9rem`，在视口宽度 768 CSS 像素及以下使用 `0.8rem`。段落外边距和文章卡片内边距有各自的规则。[阅读布局](../src/styles/layout/shell.css) |
+| 调整正文、段落间距和阅读宽度 | 正文使用 `0.9rem`，在视口宽度小于 768 CSS 像素时使用 `0.8rem`。段落外边距和文章卡片内边距有各自的规则。[阅读布局](../src/styles/layout/shell.css) |
 | 调整桌面导航或移动端首页按钮 | [导航样式](../src/styles/layout/navigation.css) · [页头组件](../src/components/Header.astro) · [移动端浮层](../src/components/Overlays.astro) |
 | 调整卡片、日期和计数位置 | [文章卡片](../src/styles/components/post-feed.css) · [集成样式微调](../src/styles/integrations/refinements.css) |
 | 调整文章页头、标签和页尾操作 | [文章页样式](../src/styles/pages/post.css) |
 | 调整独立页面的间距和卡片 | [关于页](../src/styles/pages/about.css) · [友链页](../src/styles/pages/links.css) · [随想页](../src/styles/pages/notes.css) |
 | 添加站点专用样式覆盖 | [自定义样式表](../src/styles/custom.css) |
+
+响应式分界按视口的 CSS 像素尺寸判断。每个分界使用 `(width < Npx)` 表示小屏布局、`(width >= Npx)` 表示大屏布局；临界值本身归入大屏。CSS 与 JavaScript 的 `matchMedia()` 条件必须保持一致。宽度分界为 1300、1200、900、768、600、480、360px；控制台另有 800px 高度分界，使用 `(height < 800px)` 表示矮屏布局。验收时检查略小于、等于和略大于分界的尺寸，并包含小数宽度。
 
 维护功能时从共用实现入手，确保桌面和移动端的表现一致。
 

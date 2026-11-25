@@ -22,7 +22,7 @@ export function initToc() {
   const toggles = document.querySelectorAll<HTMLElement>(
     '[data-solitude-toc-toggle]',
   );
-  const compact = matchMedia('(max-width: 1200px)');
+  const compact = matchMedia('(width < 1200px)');
   const placeholder = document.createComment('Solitude TOC position');
   panel.before(placeholder);
   const mask = document.createElement('div');

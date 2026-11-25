@@ -602,7 +602,7 @@
 
 #about-page .about-story .about-tags { margin-top: 24px; }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
   #content-inner:has(#about-page) { padding-right: 0; padding-left: 0; }
   #page:has(#about-page) { margin-top: 20px; padding: 0 20px; }
   #about-page { width: 100%; max-width: none; }

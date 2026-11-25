@@ -12,7 +12,7 @@
   pointer-events: none;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .post #page-header.post-bg .post-radius-bottom {
     z-index: 12;
     height: 12px;
@@ -263,7 +263,7 @@ figure.highlight .highlight-tools .caption {
   color: var(--efu-secondtext);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   figure.highlight .highlight-tools .caption {
     display: none;
   }

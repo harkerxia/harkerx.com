@@ -96,7 +96,7 @@
   display: flex;
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   #rightside button.pc {
     display: none;
   }
@@ -106,7 +106,7 @@
   display: none;
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   #rightside button.mobile {
     display: flex;
   }
@@ -152,7 +152,7 @@
   box-shadow: var(--efu-shadow-glass-inset), 0 8px 20px -8px rgba(0,0,0,0.55);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #rightside {
     bottom: 15px;
   }

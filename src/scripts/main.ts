@@ -122,7 +122,6 @@ const initTooltip = () => {
 };
 const initObserver = () => {
   const commentElement = document.getElementById("post-comment");
-  const paginationElement = document.getElementById("pagination");
   const commentButton = document.querySelector<HTMLButtonElement>(
     "#rightside .rightside-comment",
   );
@@ -131,7 +130,6 @@ const initObserver = () => {
   if (commentElement) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        paginationElement?.classList.toggle("show-window", entry.isIntersecting);
         if (commentButton) commentButton.hidden = entry.isIntersecting;
         if (Solitude.config.comment?.commentBarrage && commentBarrageElement) {
           commentBarrageElement.style.bottom = entry.isIntersecting
@@ -181,7 +179,6 @@ Solitude.refresh = async () => {
     initPostReadState,
     () => Solitude.tagPageActive(),
     () => Solitude.categoriesBarActive(),
-    () => Solitude.listenToPageInputPress(),
     () => Solitude.musicScrubberBind(),
     () => Solitude.musicBind(),
     () => Solitude.addNavBackgroundInit(),

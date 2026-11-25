@@ -33,7 +33,7 @@
   border-radius: 50px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #footer #footer_deal .footer_mini_logo {
     display: none;
   }
@@ -47,7 +47,7 @@
   width: 100%;
   max-width: 1200px;
   justify-content: space-evenly;
-  margin: 1rem auto 3rem;
+  margin: 0rem auto 0rem;
   padding: 0 1rem;
 }
 
@@ -130,7 +130,7 @@
   padding: 20px 1.5rem 12px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #footer-bar .footer-bar-links {
     justify-content: center;
     gap: 8px;
@@ -141,7 +141,7 @@
   gap: 8px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #footer-bar .footer-bar-left {
     align-items: center;
   }
@@ -155,7 +155,7 @@
   gap: 8px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #footer-bar .footer-bar-left .beian-group {
     justify-content: center;
   }

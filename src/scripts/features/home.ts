@@ -37,7 +37,7 @@ export const initHomeCenter = () => {
   let settleTimer: ReturnType<typeof setTimeout>;
   let touching = false;
   let loopEnabled = false;
-  const mobile = window.matchMedia('(max-width: 900px)');
+  const mobile = window.matchMedia('(width < 900px)');
   const clones: HTMLElement[] = [];
   const slideWidth = () => banners[0]?.getBoundingClientRect().width || 0;
   const scrollToIndex = (

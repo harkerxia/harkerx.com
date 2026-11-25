@@ -17,7 +17,7 @@
   transition: all 0.3s ease 0s;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #page .category-lists .tag-cloud-list a {
     zoom: 0.85;
   }
@@ -57,71 +57,10 @@ span.tagsPageCount {
   margin-left: 4px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #tag {
     padding: 0 1rem;
   }
-}
-
-#tag #tag-page-tags {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  width: 100%;
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 0;
-  max-height: 44px;
-  overflow: hidden;
-  background: var(--efu-card-bg);
-  backdrop-filter: saturate(180%) blur(20px);
-  transition: 0.1s ease-out;
-  border-radius: 12px;
-  border: var(--style-border-always);
-}
-
-@media screen and (max-width: 768px) {
-  #tag #tag-page-tags {
-    display: none;
-  }
-}
-
-#tag #tag-page-tags:hover {
-  max-height: 1000px;
-  transition: 0.3s ease-out;
-  background: var(--efu-maskbgdeep);
-}
-
-#tag #tag-page-tags a {
-  padding: 0.1rem 0.5rem;
-  margin: 0.25rem 0.25rem;
-  line-height: 1.6;
-  border-radius: 8px;
-  color: var(--efu-fontcolor) !important;
-  border: var(--style-border-always);
-  display: flex;
-  align-items: center;
-  background: var(--efu-card-bg);
-  transition: all 0.3s ease-out 0s;
-}
-
-#tag #tag-page-tags a.select {
-  order: -1;
-  color: var(--efu-card-bg) !important;
-  background: var(--efu-theme);
-  box-shadow: var(--efu-shadow-theme);
-}
-
-#tag #tag-page-tags a:hover {
-  color: var(--efu-white) !important;
-  background: var(--efu-theme);
-  box-shadow: var(--efu-shadow-theme);
-}
-
-#tag #tag-page-tags a.select .tagsPageCount {
-  background: var(--efu-card-bg);
-  color: var(--efu-lighttext);
 }
 
 .layout.layout--archive {
@@ -491,7 +430,7 @@ span.tagsPageCount {
   outline-offset: 2px;
 }
 
-@media (max-width: 1200px) {
+@media (width < 1200px) {
   .archive-layout-row {
     flex-direction: column;
   }
@@ -501,7 +440,7 @@ span.tagsPageCount {
   }
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
   .layout.layout--archive {
     gap: 8px;
     padding: 0;
@@ -565,47 +504,9 @@ span.tagsPageCount {
     display: none;
   }
   .archive-page-section-pagination .pagination {
-    gap: 10px;
-  }
-  .archive-page-section-pagination .archive-page-number,
-  .archive-page-section-pagination .archive-page-space {
     display: none;
   }
-  .archive-page-section-pagination .archive-page-extend {
-    position: static;
-    display: flex;
-    flex: 1 1 0;
-    width: 100%;
-    min-width: 0;
-    height: 50px;
-    margin: 0;
-    padding: 0;
-    color: var(--efu-fontcolor);
-    line-height: 50px;
-    background: var(--efu-card-bg);
-    border: var(--style-border-always);
-    border-radius: 12px;
-    box-shadow: var(--efu-shadow-border);
-  }
-  .archive-page-section-pagination
-    .archive-page-extend:is(:hover, :focus-visible):not(:disabled) {
-    color: var(--efu-nav-hover-text);
-    background: var(--efu-theme);
-    border-color: var(--efu-theme);
-  }
-  .archive-page-section-pagination .archive-page-extend:disabled {
-    display: none;
-  }
-  .archive-page-section-pagination .archive-page-extend i {
-    display: none;
-  }
-  .archive-page-section-pagination .archive-page-extend span {
-    display: inline;
-    max-width: none;
-    margin: 0;
-    opacity: 1;
-    overflow: visible;
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -646,19 +547,19 @@ div.console_recentcomments {
   min-height: calc(100% / 3 - 6px);
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   .console-card .comment-card {
     width: 100%;
   }
 }
 
-@media screen and (max-width: 1300px) {
+@media screen and (width < 1300px) {
   .comment-card {
     min-width: 100%;
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .comment-card {
     width: 100%;
   }

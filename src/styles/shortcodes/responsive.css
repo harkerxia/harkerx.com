@@ -75,7 +75,7 @@
   margin-left: auto;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (width < 900px) {
   .article-container .solitude-tag.tag-videos[data-columns='4'] {
     --tag-video-columns: 2;
   }
@@ -85,7 +85,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .article-container details.solitude-tag.tag-fold .tag-fold-summary,
   .article-container details.solitude-tag.tag-fold .tag-fold-content,
   .article-container .solitude-tag.tag-tabs .tab-contents,
@@ -129,7 +129,7 @@
   }
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (width < 600px) {
   .article-container {
     --efu-radius-md: 11px;
     --efu-radius-lg: 12px;

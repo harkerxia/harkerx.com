@@ -554,7 +554,7 @@
   opacity: 1;
 }
 
-@media (max-width: 480px) {
+@media (width < 480px) {
   #nav-music {
     --capsule-title-max-width: min(110px, 28vw);
     --capsule-author-max-width: min(140px, 36vw);
@@ -563,7 +563,7 @@
 }
 
 @layer solitude.components {
-  @media screen and (max-width: 768px) {
+  @media screen and (width < 768px) {
     body:not([data-type="music"]) #nav-music.needEndHide,
     body:not([data-type="music"]) #nav-music.needEndHide.hide {
       display: flex !important;

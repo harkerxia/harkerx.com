@@ -174,7 +174,7 @@ export const utilsFn = {
               },
             },
             breakpoints: {
-              '(min-width: 768px)': {
+              '(width >= 768px)': {
                 Toolbar: {
                   display: {
                     left: ['counter'],

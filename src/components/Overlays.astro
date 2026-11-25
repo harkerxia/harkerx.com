@@ -17,6 +17,12 @@ const rssLink = cfg.nav.right.custom.find((item) => item.id === "rss-feed");
 const themeSwitch = cfg.display_mode.switch
   ? cfg.nav.right.custom.find((item) => item.id === "theme-toggle")
   : undefined;
+const compactLinks = cfg.nav.right.custom.filter(
+  (item) =>
+    !["rss-feed", "theme-toggle", "search-button"].includes(item.id ?? "") &&
+    (cfg.display_mode.switch ||
+      !["switchDarkMode", "toggleTheme"].includes(item.action ?? "")),
+);
 const actionLabels: Record<string, string> = {
   toggleKeyboard: "keyboardDisable",
   showConsole: "keyboardConsole",
@@ -331,37 +337,57 @@ const contextItems = [
           </div>
         )}
     </div>
-    {(cfg.nav.right.random || rssLink || themeSwitch || cfg.language.switch) && (
-      <div class="mobile-menu-features">
-        <span class="sidebar-menu-item-title"><I18n k="sidebarFeatures" /></span>
-        <div class="sidebar-menu-item tw:[#sidebar_#sidebar-menus_&]:flex tw:[#sidebar_#sidebar-menus_&]:flex-col">
-          {cfg.nav.right.random && (
-            <button id="mobile-random-post" type="button" class="menu-child" data-solitude-action="randomPost">
-              <i class="solitude fas fa-shuffle" aria-hidden="true" />
-              <span><I18n k="randomPost" /></span>
-            </button>
-          )}
-          {rssLink && (
-            <a id="mobile-rss-feed" class="menu-child" href={url(rssLink.url ?? "/rss.xml")} data-astro-reload data-feed-link data-feed-en={url("/en/rss.xml")} data-feed-zh={url("/rss.xml")}>
-              <i class={rssLink.icon || "fas fa-rss"} aria-hidden="true" />
-              <span><I18n text={rssLink.name} /></span>
-            </a>
-          )}
-          {themeSwitch && (
-            <button id="mobile-theme-toggle" type="button" class="darkmode_switchbutton menu-child" data-solitude-action={themeSwitch.action ?? "toggleTheme"}>
-              <i class={themeSwitch.icon || "fas fa-circle-half-stroke"} aria-hidden="true" />
-              <span><I18n k="displayMode" /></span>
-            </button>
-          )}
-          {cfg.language.switch && (
-            <button id="mobile-language-switch" type="button" class="menu-child" data-ui-language-switch aria-label="Switch to Chinese">
-              <i class="solitude fas fa-language" aria-hidden="true" />
-              <span data-ui-language-label>中文</span>
-            </button>
-          )}
-        </div>
+    <div class="mobile-menu-features">
+      <span class="sidebar-menu-item-title"><I18n k="sidebarFeatures" /></span>
+      <div class="sidebar-menu-item tw:[#sidebar_#sidebar-menus_&]:flex tw:[#sidebar_#sidebar-menus_&]:flex-col">
+        {cfg.nav.right.random && (
+          <button id="mobile-random-post" type="button" class="menu-child" data-solitude-action="randomPost">
+            <i class="solitude fas fa-shuffle" aria-hidden="true" />
+            <span><I18n k="randomPost" /></span>
+          </button>
+        )}
+        {rssLink && (
+          <a id="mobile-rss-feed" class="menu-child" href={url(rssLink.url ?? "/rss.xml")} data-astro-reload data-feed-link data-feed-en={url("/en/rss.xml")} data-feed-zh={url("/rss.xml")}>
+            <i class={rssLink.icon || "fas fa-rss"} aria-hidden="true" />
+            <span><I18n text={rssLink.name} /></span>
+          </a>
+        )}
+        {themeSwitch && (
+          <button id="mobile-theme-toggle" type="button" class="darkmode_switchbutton menu-child mobile-menu-feature-compact" data-solitude-action={themeSwitch.action ?? "toggleTheme"}>
+            <i class={themeSwitch.icon || "fas fa-circle-half-stroke"} aria-hidden="true" />
+            <span><I18n k="displayMode" /></span>
+          </button>
+        )}
+        {cfg.language.switch && (
+          <button id="mobile-language-switch" type="button" class="menu-child mobile-menu-feature-compact" data-ui-language-switch aria-label="Switch to Chinese">
+            <i class="solitude fas fa-language" aria-hidden="true" />
+            <span data-ui-language-label>中文</span>
+          </button>
+        )}
+        {compactLinks.map((item) => (
+          <a
+            class="menu-child mobile-menu-feature-compact"
+            href={url(item.url ?? "#")}
+            data-solitude-action={item.action}
+            data-solitude-prevent={item.action ? "true" : undefined}
+            data-mobile-menu-close
+          >
+            <i class={item.icon || "fas fa-link"} aria-hidden="true" />
+            <span><I18n text={item.name} /></span>
+          </a>
+        ))}
+        {cfg.console.enable && (
+          <button type="button" class="menu-child mobile-menu-feature-compact" data-solitude-action="toggleConsole" data-mobile-menu-close>
+            <i class="fas fa-sliders" aria-hidden="true" />
+            <span><I18n k="console" /></span>
+          </button>
+        )}
+        <button id="mobile-back-to-top" type="button" class="menu-child mobile-menu-feature-compact" data-solitude-action="toTop" data-mobile-menu-close>
+          <i class="fas fa-arrow-up" aria-hidden="true" />
+          <span><I18n k="backTop" /></span>
+        </button>
       </div>
-    )}
+    </div>
     <span class="sidebar-menu-item-title"><I18n k="sidebarNavigation" /></span>
     <Menu mobile />
     <span class="sidebar-menu-item-title"><I18n k="tags" /></span>

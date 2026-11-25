@@ -206,7 +206,7 @@ export const rm = {
     const rightConfig = Solitude.config.right_menu;
     if (!button || !rightConfig) return;
     const available =
-      hasPageAside() && window.matchMedia("(width > 1200px)").matches;
+      hasPageAside() && window.matchMedia("(width >= 1200px)").matches;
     button.hidden = !available;
     button.style.display = available ? "flex" : "none";
     if (!available) return;
@@ -234,7 +234,7 @@ document.addEventListener("contextmenu", (ele) => {
   const rightConfig = Solitude.config.right_menu;
   if (!rightConfig) return;
   if (!Solitude.config.right_menu || !rm.menu || !rm.mask) return;
-  if (document.body.clientWidth <= 768) return;
+  if (window.matchMedia("(width < 768px)").matches) return;
   rm.updateAside();
   if (rightConfig.ctrlOriginalMenu) {
     if (firstShowRightMenu) {

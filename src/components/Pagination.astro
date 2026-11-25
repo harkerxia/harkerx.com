@@ -1,7 +1,8 @@
 ---
 import I18n from "./I18n.astro";
-import { url, t } from '../lib/site';
-import { pageRange } from '../lib/pagination';
+import { config, url, t } from '../lib/site';
+import { pageControls, pageRange } from '../lib/pagination';
+import { normalizeUiLocale, uiText } from '../lib/ui-language';
 interface Props {
   current: number;
   total: number;
@@ -14,6 +15,7 @@ const href = (n: number) => url(n === 1 ? `${base}/` : `${base}/page/${n}/`);
 {total > 1 && (
   <nav
     id="pagination"
+    data-mobile-pagination
     aria-label={t('paginationNavigation')} data-i18n-aria-label="paginationNavigation"
     class="tw:[#post_&]:overflow-hidden"
   >
@@ -53,6 +55,28 @@ const href = (n: number) => url(n === 1 ? `${base}/` : `${base}/page/${n}/`);
           <i class="fas fa-chevron-right" aria-hidden="true" />
         </a>
       )}
+    </div>
+    <div class="pagination-mobile">
+      <span
+        class="page-position"
+        role="status"
+        aria-label={uiText('pagePosition', normalizeUiLocale(config.locale), { current, total })}
+        data-i18n-aria-label="pagePosition"
+        data-i18n-values={JSON.stringify({ current, total })}
+      >{current} / {total}</span>
+      {pageControls(current, total).map((control) => (
+        <a
+          class={`page-control ${control.key}`}
+          href={control.disabled ? undefined : href(control.page)}
+          role="link"
+          aria-disabled={control.disabled ? "true" : undefined}
+          tabindex={control.disabled ? -1 : undefined}
+          aria-label={t(control.label)} data-i18n-aria-label={control.label}
+          title={t(control.label)} data-i18n-title={control.label}
+        >
+          <i class={`solitude fas fa-${control.icon}`} aria-hidden="true" />
+        </a>
+      ))}
     </div>
   </nav>
 )}

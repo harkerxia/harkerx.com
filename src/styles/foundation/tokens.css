@@ -185,7 +185,7 @@
   --efu-background: #f7f9fe;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   :root {
     --style-border: 0px solid var(--efu-none);
     --style-border-hover: 0px solid var(--efu-main);

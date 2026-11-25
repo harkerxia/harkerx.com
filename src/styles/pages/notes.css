@@ -227,11 +227,11 @@ body[data-type='notes'] #page {
 #notes .notes-video :is(video, iframe) { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--notes-radius); }
 #notes-tips { margin: 20px 0; color: var(--efu-secondtext); font-size: 14px; }
 
-@media (max-width: 1300px) {
+@media (width < 1300px) {
   #notes .waterfall { --notes-columns: 2; }
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
   .notes-header-lighthouse { right: 0; width: 240px; height: 160px; }
   body[data-type='notes'] .layout#content-inner { padding: 0 16px; }
   #notes .waterfall { --notes-columns: 1; }

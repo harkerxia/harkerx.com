@@ -75,7 +75,7 @@ body[data-type=links] .flink .tags-group-icon:focus-visible {
   transform: scale(1.05);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .flink .tags-group-all.nowrapMove {
     padding-top: 7.5rem;
   }
@@ -263,7 +263,7 @@ body[data-type=links] .flink .tags-group-icon:focus-visible {
   height: 100%;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .flink.article-container .flink-list.normal-five-row-horizontal {
     width: 100%;
     margin: 1rem 0;
@@ -291,7 +291,7 @@ body[data-type=links] .flink .tags-group-icon:focus-visible {
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .flink.article-container .flink-normal-scroll-btn {
     display: none;
   }
@@ -335,17 +335,27 @@ body[data-type=links] .flink .tags-group-icon:focus-visible {
   background-color: var(--efu-speed);
 }
 
+.article-container .site-card-group,
+.article-container .flink-list:not(.normal-five-row-horizontal) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media screen and (width < 1200px) {
+  .article-container .site-card-group,
+  .article-container .flink-list:not(.normal-five-row-horizontal) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .article-container .site-card-group {
   padding: 20px 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  margin: -8px;
+  display: grid;
+  gap: 16px;
   align-items: stretch;
 }
 
 .article-container .site-card-group .site-card {
-  margin: 8px;
+  min-width: 0;
   display: block;
   line-height: 1.4;
   border: var(--style-border);
@@ -355,33 +365,8 @@ body[data-type=links] .flink .tags-group-icon:focus-visible {
   overflow: hidden;
   height: 200px;
   position: relative;
-  width: calc(100% / 7 - 16px);
   background: var(--efu-card-bg);
   box-shadow: var(--efu-shadow-border);
-}
-
-@media screen and (max-width: 1200px) {
-  .article-container .site-card-group .site-card {
-    width: calc(20% - 16px);
-  }
-}
-
-@media screen and (max-width: 1024px) {
-  .article-container .site-card-group .site-card {
-    width: calc(25% - 16px);
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .article-container .site-card-group .site-card {
-    width: calc(100% / 3 - 16px);
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .article-container .site-card-group .site-card {
-    width: calc(100% / 2 - 16px);
-  }
 }
 
 .article-container .site-card-group .site-card .img {
@@ -434,6 +419,7 @@ body[data-type=links] .flink .tags-group-icon:focus-visible {
 
 .article-container .site-card-group .site-card .info .site-card-text {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   align-items: flex-start;
 }
@@ -484,15 +470,14 @@ body[data-type=links] .article-container .site-card-group .site-card:focus-withi
   background: var(--efu-main);
 }
 
-@media screen and (min-width: 768px) {
-  .article-container .site-card-group .site-card:hover .img,
-  body[data-type=links] .article-container .site-card-group .site-card:focus-within .img {
-    height: 80px;
-  }
-  .article-container .site-card-group .site-card:hover .img img,
-  body[data-type=links] .article-container .site-card-group .site-card:focus-within .img img {
-    transform: scale(1.1);
-  }
+.article-container .site-card-group .site-card:hover .img,
+body[data-type=links] .article-container .site-card-group .site-card:focus-within .img {
+  height: 80px;
+}
+
+.article-container .site-card-group .site-card:hover .img img,
+body[data-type=links] .article-container .site-card-group .site-card:focus-within .img img {
+  transform: scale(1.1);
 }
 
 .article-container .site-card-group .site-card:hover a,
@@ -530,9 +515,11 @@ body[data-type=links] .article-container .site-card-group .site-card:focus-withi
   width: 100%;
 }
 
-.article-container .flink-list {
-  padding: 0;
-  margin: 0.5rem -6px 1rem -6px;
+.article-container .flink-list:not(.normal-five-row-horizontal) {
+  display: grid;
+  gap: 12px;
+  padding: 6px 0;
+  margin: 0.5rem 0 1rem;
   overflow-x: hidden;
   text-align: center;
 }
@@ -553,35 +540,24 @@ body[data-type=links] .article-container .site-card-group .site-card:focus-withi
 }
 
 .article-container .flink-list-item {
-  margin: 6px 6px;
+  min-width: 0;
   transition: 0.3s;
   border-radius: 12px;
   transition-timing-function: ease-in-out;
-  width: calc(20% - 12px);
   border: var(--style-border-always);
   box-shadow: var(--efu-shadow-border);
   background: var(--efu-card-bg);
-  float: left;
   height: 90px;
   line-height: 17px;
   transform: translateZ(0);
 }
 
-@media screen and (max-width: 1200px) {
-  .article-container .flink-list-item {
-    width: calc(25% - 12px);
+@media screen and (width < 768px) {
+  .article-container .site-card-group,
+  .article-container .flink-list:not(.normal-five-row-horizontal) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-@media screen and (max-width: 1024px) {
   .article-container .flink-list-item {
-    width: calc(33.3333% - 12px);
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .article-container .flink-list-item {
-    width: calc(50% - 12px);
     height: 120px;
   }
   .article-container .flink-list-item a {
@@ -615,6 +591,7 @@ body[data-type=links] .article-container .site-card-group .site-card:focus-withi
 
 .article-container .flink-list-item a .flink-item-info {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   justify-content: center;
   width: calc(100% - 90px);
@@ -622,7 +599,7 @@ body[data-type=links] .article-container .site-card-group .site-card:focus-withi
   padding: 0 4px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .article-container .flink-list-item a .flink-item-info {
     align-items: center;
     width: 100%;
@@ -716,7 +693,7 @@ body[data-type=links] .article-container .flink-list-item:focus-within .flink-it
   width: 100%;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #friend-links-list .flink-list-item:is(:hover, :focus-within, :active) .flink-item-desc {
     display: block;
     padding: 4px 0 0;
@@ -730,7 +707,7 @@ body[data-type=links] .article-container .flink-list-item:focus-within .flink-it
 }
 
 /* Touch readers can read the description before following the link. */
-@media screen and (max-width: 768px) and (hover: none) {
+@media screen and (width < 768px) and (hover: none) {
   #friend-links-list .flink-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -787,7 +764,7 @@ div#banners {
   height: 100%;
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   #home_top div#banners {
     height: calc(328px + 0.5rem);
   }
@@ -834,7 +811,7 @@ div#banners .bannerText {
   font-weight: 700;
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (width < 600px) {
   #home_top .tags-group-all {
     opacity: 0.06;
     filter: blur(8px);
@@ -852,7 +829,7 @@ div#banners .bannerText {
   display: flex;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .tags-group-all.nowrapMove .tags-group-wrapper {
     margin-top: 7.5rem;
   }
@@ -892,7 +869,7 @@ div#banners .bannerText {
   box-shadow: var(--efu-shadow-blackdeep);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .flink .tags-group-icon {
     width: 70px;
     height: 70px;
@@ -916,20 +893,20 @@ div#banners .bannerText {
   gap: 0.5rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .author-content {
     margin-top: 0;
     flex-direction: column;
   }
 }
 
-@media screen and (max-width: 1300px) {
+@media screen and (width < 1300px) {
   .author-content .author-content-item {
     animation: slide-in 0.6s 0s backwards;
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .author-content .author-content-item {
     width: 100% !important;
     padding: 1rem;
@@ -995,7 +972,7 @@ div#banners .bannerText {
   padding: 1rem 2rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .author-content-item .card-content {
     padding: 1rem;
   }

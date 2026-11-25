@@ -1,12 +1,12 @@
 /* Aside cards, table of contents, and console surfaces. */
-@media screen and (width > 1200px) {
+@media screen and (width >= 1200px) {
   #aside-content {
     width: 300px;
     padding-left: 15px;
   }
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   #aside-content .card-widget:not(#card-toc) {
     display: none;
   }
@@ -275,35 +275,25 @@
   margin-left: 2px;
 }
 
-#card-toc:hover .toc-content .toc-link:not(.active) span {
-  filter: blur(0);
-  opacity: 1;
+#card-toc {
+  right: 0;
+  padding: 0.5rem;
 }
 
-@media screen and (min-width: 901px) {
-  #card-toc {
-    right: 0;
-    padding: 0.5rem;
-  }
+#card-toc .toc-close {
+  display: none;
 }
 
-@media screen and (max-width: 1200px) {
-  #card-toc {
-    position: fixed;
-    right: 3rem;
-    bottom: 1rem;
-    z-index: 100;
-    max-width: 380px;
-    max-height: calc(100% - 60px);
-    width: calc(100% - 80px);
-    transition: transform 0.3s;
-    transform: scale(0);
-    transform-origin: right bottom;
-    padding: 0.5rem;
-  }
-  #card-toc.open {
-    transform: scale(1);
-  }
+#toc-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: var(--efu-maskbgdeep);
+  backdrop-filter: blur(4px);
+}
+
+#toc-mask[hidden] {
+  display: none;
 }
 
 #card-toc .toc-content {
@@ -311,19 +301,9 @@
   max-height: calc(100vh - 300px);
 }
 
-#card-toc .toc-content * > .toc-item > .toc-child {
-  margin-left: 10px;
-  transition: display 0.3s ease-in-out 0s;
-  padding-left: 10px;
-}
-
 #card-toc .toc-content ol {
   margin: 0;
   padding-left: 0.4rem;
-}
-
-#card-toc .toc-content olul {
-  list-style: none;
 }
 
 #card-toc .toc-content > ol {
@@ -332,13 +312,12 @@
 
 #card-toc .toc-content .toc-child {
   display: none;
+  margin-left: 10px;
+  padding-left: 10px;
 }
 
-#card-toc .toc-content .toc-child .toc-child {
-  display: none;
-}
-
-#card-toc .toc-content .toc-child .toc-child.active {
+#card-toc .toc-content .toc-child .toc-child.active,
+#card-toc .toc-content .toc-item.active > .toc-child {
   display: block;
 }
 
@@ -362,10 +341,83 @@
 }
 
 #card-toc .toc-content .toc-link:not(.active) span {
-  opacity: 0.6;
+  opacity: 1;
   cursor: pointer;
-  filter: blur(1px);
+  filter: none;
   transition: 0.3s;
+}
+
+@media (width < 1200px) {
+  /* Hide the panel until its dialog placement and open state are ready. */
+  #card-toc:is(:not([role="dialog"]), :not(.open)) {
+    display: none;
+  }
+  #card-toc {
+    position: fixed;
+    inset: auto 12px 12px;
+    z-index: 1101;
+    width: auto;
+    max-width: 680px;
+    margin: 0 auto;
+    max-height: 60dvh;
+    padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--efu-card-bg);
+    border: var(--style-border-always);
+    border-radius: var(--efu-radius-lg);
+    box-shadow: var(--efu-shadow-border);
+    transform: translateY(24px);
+    visibility: visible;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--efu-motion-fast), transform var(--efu-motion-fast);
+  }
+  #card-toc.open {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #card-toc .item-headline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  #card-toc .toc-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    background: var(--efu-card-btn-bg);
+    color: var(--efu-fontcolor);
+    border: 0;
+    border-radius: var(--efu-radius-sm);
+    cursor: pointer;
+  }
+  #card-toc .toc-content {
+    min-height: 0;
+    max-height: none;
+    overscroll-behavior: contain;
+  }
+  #card-toc .toc-content .toc-child {
+    display: block;
+  }
+  #card-toc .toc-content .toc-link,
+  #card-toc .toc-content .toc-link.active {
+    min-height: 44px;
+    font-size: 15px;
+    border-radius: var(--efu-radius-sm);
+    overflow-wrap: anywhere;
+  }
+  #card-toc .toc-content .toc-link.active {
+    background: var(--efu-theme-op-light);
+  }
 }
 
 .sticky_layout {
@@ -746,7 +798,7 @@
   transition: 0.3s;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #console .console-card-group {
     display: none;
   }
@@ -758,7 +810,7 @@
   height: 100%;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (width < 900px) {
   #console .console-card-group-left {
     display: none;
   }
@@ -770,7 +822,7 @@
   height: 100%;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (width < 900px) {
   #console .console-card-group-right {
     width: 100%;
   }
@@ -792,7 +844,7 @@
   height: 100%;
 }
 
-@media screen and (max-height: 800px) {
+@media screen and (height < 800px) {
   #console .console-card.tags {
     height: 100%;
   }
@@ -922,7 +974,7 @@
   box-shadow: none;
 }
 
-@media screen and (max-height: 800px) {
+@media screen and (height < 800px) {
   #console .console-card.history {
     display: none;
   }
@@ -986,21 +1038,21 @@
   height: 100%;
 }
 
-@media screen and (max-width: 1300px) {
+@media screen and (width < 1300px) {
   #console #consoleMusic,
   #console #consoleCommentBarrage {
     display: none;
   }
 }
 
-@media screen and (max-height: 800px) {
+@media screen and (height < 800px) {
   #console #consoleMusic,
   #console #consoleCommentBarrage {
     display: none;
   }
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   #console #consoleHideAside {
     display: none;
   }
@@ -1009,12 +1061,6 @@
 #footer {
   background: linear-gradient(180deg, var(--efu-card-bg-none) 0, var(--efu-card-bg) 25%);
   margin-top: 24px;
-}
-
-@media screen and (max-width: 768px) {
-  #footer {
-    margin-top: 24px;
-  }
 }
 
 #footer:before {
@@ -1029,13 +1075,9 @@
   padding-top: 2rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #footer #footer_deal {
     flex-wrap: wrap;
     flex-direction: row;
   }
-}
-
-#card-toc .toc-content .toc-item.active > .toc-child {
-  display: block;
 }

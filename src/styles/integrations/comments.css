@@ -27,7 +27,7 @@
   padding: 0 2rem 0.5rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .post #post-comment {
     padding: 0 0.5rem 0.5rem;
   }
@@ -77,7 +77,7 @@
   padding: 1rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #owo-big {
     display: none !important;
   }
@@ -125,7 +125,7 @@
   padding: 10px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vemojis {
     max-width: 300px;
   }
@@ -149,7 +149,7 @@
   gap: 0.5rem;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vwrap .vheader {
     flex-direction: column;
   }
@@ -167,7 +167,7 @@
   line-height: 1;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vwrap .vheader input {
     width: 100%;
   }
@@ -188,7 +188,7 @@
   bottom: 78px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vreply-wrapper .vrow .vcol:first-child {
     bottom: 164px;
   }
@@ -201,7 +201,7 @@
   bottom: 31px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style
     .vreply-wrapper
     .vrow
@@ -235,7 +235,7 @@
   width: auto;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vrow .vcol:first-child {
     bottom: 141px;
   }
@@ -252,7 +252,7 @@
   height: 34px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vrow .vcol.text-right:not(.vctrl) {
     bottom: 94px;
   }
@@ -267,7 +267,7 @@
   opacity: 0.2;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vrow .vcol.text-right:not(.vctrl) button {
     height: 119px;
   }
@@ -311,7 +311,7 @@
   word-break: break-all;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #vcomment.valine-theme-style .vcard {
     padding: 1rem;
     border: var(--style-border-always);

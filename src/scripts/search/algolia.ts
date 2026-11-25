@@ -366,7 +366,7 @@ export class AlgoliaSearch {
     return this.elements.searchDialog?.style.display === 'flex';
   }
   fixSafariHeight = () => {
-    if (window.innerWidth < 768 && this.elements.searchDialog) {
+    if (window.matchMedia('(width < 768px)').matches && this.elements.searchDialog) {
       this.elements.searchDialog.style.setProperty(
         '--search-height',
         `${window.innerHeight}px`,

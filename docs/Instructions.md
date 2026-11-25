@@ -292,12 +292,14 @@ Article cards only read the totals. Opening a published article from the product
 
 | Task | Source |
 | --- | --- |
-| Adjust prose, paragraph spacing, and reading width | Post body text uses `0.9rem`, with `0.8rem` at 768 CSS pixels and below. Paragraph margin and article card padding have separate rules. [Reading layout](../src/styles/layout/shell.css) |
+| Adjust prose, paragraph spacing, and reading width | Post body text uses `0.9rem`, with `0.8rem` below 768 CSS pixels. Paragraph margin and article card padding have separate rules. [Reading layout](../src/styles/layout/shell.css) |
 | Adjust the desktop navigation or mobile Home button | [Navigation styles](../src/styles/layout/navigation.css) · [Header](../src/components/Header.astro) · [Mobile overlays](../src/components/Overlays.astro) |
 | Adjust cards, card dates, and count placement | [Post cards](../src/styles/components/post-feed.css) · [Integration refinements](../src/styles/integrations/refinements.css) |
 | Adjust the post header, tags, and footer actions | [Post styles](../src/styles/pages/post.css) |
 | Adjust standalone page spacing and cards | [About](../src/styles/pages/about.css) · [Links](../src/styles/pages/links.css) · [Notes](../src/styles/pages/notes.css) |
 | Add site-specific overrides | [Custom stylesheet](../src/styles/custom.css) |
+
+Responsive boundaries use CSS pixel viewport dimensions. For each breakpoint, use `(width < Npx)` for the compact layout and `(width >= Npx)` for the wider layout; the exact breakpoint belongs to the wider layout. Keep CSS and JavaScript `matchMedia()` conditions in sync. The width breakpoints are 1300, 1200, 900, 768, 600, 480, and 360px. The console also has a height breakpoint at 800px, using `(height < 800px)` for its shorter layout. Test each breakpoint just below, exactly at, and just above it, including fractional widths.
 
 When maintaining a feature, start with the shared implementation so that desktop and mobile views agree.
 

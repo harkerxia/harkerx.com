@@ -61,37 +61,19 @@ button:disabled:not(.post-like-button) { cursor: default; opacity: .45; }
 #local-search #search-pagination .pagination-button.select { color: var(--efu-nav-hover-text); }
 #local-search #search-suggestions .tag-list { min-height: 44px; padding: 8px 12px; }
 
-.toc-close { display: none; }
-#toc-mask { position: fixed; inset: 0; z-index: 1100; background: var(--efu-maskbgdeep); backdrop-filter: blur(4px); }
-#toc-mask[hidden] { display: none; }
-#card-toc .toc-content .toc-link:not(.active) span { filter: none; opacity: 1; }
 /* Legacy Markdown anchors are scroll targets and should not create a blank line. */
 .post-content a[id]:empty:not([href]) { position: absolute; }
 .article-container :is(h1,h2,h3,h4,h5,h6),
 .post-content a[id]:empty:not([href]) { scroll-margin-top: 80px; }
-@media (max-width: 1200px) {
-  /* Before the drawer is moved to the body, the aside clips its fixed positioning. */
-  #card-toc:is(:not([role="dialog"]), :not(.open)) { display: none; }
-  #card-toc {
-    position: fixed; inset: auto 12px 12px; z-index: 1101;
-    width: auto; max-width: 680px; margin: 0 auto;
-    max-height: 60dvh; padding: 12px 12px max(12px, env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; gap: 8px;
-    background: var(--efu-card-bg); border: var(--style-border-always); border-radius: var(--efu-radius-lg);
-    box-shadow: var(--efu-shadow-border);
-    transform: translateY(24px); visibility: visible; opacity: 0; pointer-events: none;
-    transition: opacity var(--efu-motion-fast), transform var(--efu-motion-fast);
+/* Floating player styles are unlayered, so keep modal visibility here. */
+@media (width < 1200px) {
+  html.toc-open #nav-music,
+  html.toc-open #rightside {
+    opacity: 0;
+    pointer-events: none;
   }
-  #card-toc.open { transform: none; visibility: visible; opacity: 1; pointer-events: auto; }
-  #card-toc .item-headline { display: flex; align-items: center; gap: 8px; min-height: 44px; flex-shrink: 0; font-weight: 700; }
-  #card-toc .toc-close { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 44px; height: 44px; background: var(--efu-card-btn-bg); color: var(--efu-fontcolor); border: 0; border-radius: var(--efu-radius-sm); cursor: pointer; }
-  #card-toc .toc-content { overflow-y: auto; min-height: 0; max-height: none; overscroll-behavior: contain; }
-  #card-toc .toc-content .toc-child { display: block; }
-  #card-toc .toc-content .toc-link { min-height: 44px; font-size: 15px; border-radius: var(--efu-radius-sm); overflow-wrap: anywhere; }
-  #card-toc .toc-content .toc-link.active { background: var(--efu-theme-op-light); }
-  html.toc-open #nav-music, html.toc-open #rightside { opacity: 0; pointer-events: none; }
 }
-@media (max-width: 768px) {
+@media (width < 768px) {
   .post #page-header.post-bg { height: auto; min-height: clamp(300px, 45svh, 400px); display: flex; align-items: flex-end; }
   .post #page-header.post-bg #post-info { position: relative; inset: auto; height: auto; padding: 100px 20px 32px; gap: 8px; }
   .post #page-header.post-bg #post-info .post-title { display: block; -webkit-line-clamp: unset; height: auto; overflow: visible; overflow-wrap: anywhere; font-size: 24px; line-height: 1.35; }
@@ -117,7 +99,7 @@ button:disabled:not(.post-like-button) { cursor: default; opacity: .45; }
 /* Collapse the comment shortcut and any empty shell while comments are visible. */
 #rightside .rs_show > button[hidden],
 #rightside .rs_show:not(:has(> button:not([hidden]))) { display: none; }
-@media (width > 1200px) {
+@media (width >= 1200px) {
   #rightside .rs_show:not(:has(> button:not(.mobile):not([hidden]))) { display: none; }
 }
 #local-search #search-tips.search-status-only { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

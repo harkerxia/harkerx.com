@@ -65,7 +65,7 @@ export class MusicPlayer {
     );
   }
   isMobile() {
-    return window.matchMedia('(max-width: 798px)').matches;
+    return window.matchMedia('(width < 768px)').matches;
   }
   handleResize() {
     this.setViewportHeight();

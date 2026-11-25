@@ -76,6 +76,7 @@ const data = posts.map((p) => views.get(postIdentity(p)) ?? p).map((p) => {
   <section class="archive-page-section archive-page-section-pagination">
     <nav
       id="pagination"
+      data-mobile-pagination
       aria-label={t('paginationNavigation')} data-i18n-aria-label="paginationNavigation"
       class="tw:[#post_&]:overflow-hidden"
     >

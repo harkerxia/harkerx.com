@@ -1,7 +1,7 @@
 import { navigate } from 'astro:transitions/client';
-import { pageRange } from '../lib/pagination';
+import { pageControls, pageRange } from '../lib/pagination';
 import { getArticlePresentation } from './core/article';
-import { normalizeUiLocale, type UiLocale } from '../lib/ui-language';
+import { normalizeUiLocale, uiText, type UiLocale } from '../lib/ui-language';
 /** Browser behavior preserved from Solitude Hugo; typed boundary: core/api.ts. */
 const SAFE_ARCHIVE_PROTOCOLS = new Set(['http:', 'https:']);
 const resolveArchivePostUrl = (value: unknown) => {
@@ -252,6 +252,7 @@ export const archivePageController = (() => {
       const { pagination, paginationSection } = this;
       if (!pagination || !paginationSection) return;
       pagination.replaceChildren();
+      pagination.parentElement?.querySelector('.pagination-mobile')?.remove();
       paginationSection.hidden = totalPages <= 1;
       if (totalPages <= 1) return;
       pagination.appendChild(
@@ -291,6 +292,32 @@ export const archivePageController = (() => {
           'fa-chevron-right',
         ),
       );
+      const locale = normalizeUiLocale(document.documentElement.dataset.uiLanguage);
+      const values = { current: this.currentPage, total: totalPages };
+      const mobile = createElement('div', 'pagination-mobile');
+      const position = createElement('span', 'page-position', `${values.current} / ${values.total}`);
+      position.setAttribute('role', 'status');
+      position.setAttribute('aria-label', uiText('pagePosition', locale, values));
+      position.dataset.i18nAriaLabel = 'pagePosition';
+      position.dataset.i18nValues = JSON.stringify(values);
+      mobile.append(position);
+      for (const control of pageControls(this.currentPage, totalPages)) {
+        const label = uiText(control.label, locale);
+        const button = this.createPageButton(
+          control.page,
+          label,
+          `page-control ${control.key}`,
+          control.disabled,
+        );
+        button.title = label;
+        button.dataset.i18nAriaLabel = control.label;
+        button.dataset.i18nTitle = control.label;
+        const icon = createElement('i', `solitude fas fa-${control.icon}`);
+        icon.setAttribute('aria-hidden', 'true');
+        button.replaceChildren(icon);
+        mobile.append(button);
+      }
+      pagination.parentElement?.append(mobile);
     },
     createPageButton(
       page: number,

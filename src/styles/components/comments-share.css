@@ -1,5 +1,5 @@
 /* Comments, barrage, share, and interaction surfaces. */
-@media screen and (max-width: 900px) {
+@media screen and (width < 900px) {
   .author-content-item .card-content .banner-button-group {
     right: 1rem;
     bottom: 1rem;
@@ -127,7 +127,7 @@
   pointer-events: none;
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
   .message-barrage-region {
     --message-barrage-height: 240px;
   }
@@ -151,7 +151,7 @@
   min-height: calc(100vh - 464px);
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #page {
     padding: 0 1rem;
   }
@@ -162,14 +162,14 @@
   animation: slide-in 0.6s 0.2s backwards;
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (width >= 768px) {
   .needEndHide.hide:not(#rightside) {
     bottom: -200px !important;
     opacity: 0;
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .needEndHide:not(#rightside) {
     display: none !important;
   }
@@ -187,7 +187,7 @@
   user-select: none;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .comment-barrage {
     display: none !important;
   }
@@ -402,7 +402,7 @@
   transition: 0.3s;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .social-share .social-share-ico:nth-child(n + 6) {
     display: none;
   }
@@ -481,7 +481,7 @@
   border-color: #000;
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (width < 900px) {
   .social-share .icon-qrcode {
     display: none;
   }
@@ -555,7 +555,7 @@
   transition: 0.3s;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .post #page-header.post-bg {
     z-index: 1;
     height: 30rem;
@@ -648,7 +648,7 @@
   box-shadow: var(--efu-shadow-main);
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   .post .post-cover-aside {
     display: none;
   }
@@ -669,7 +669,7 @@
   transition: transform 0.18s ease-out;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .post .post-cover-aside {
     inset: 0;
     z-index: 0;
@@ -722,7 +722,7 @@
   animation: slide-in 0.6s 0s backwards;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   .post #post-info {
     top: auto;
     right: 0;
@@ -759,7 +759,7 @@
   margin-left: 40px;
 }
 
-@media screen and (max-width: 1200px) {
+@media screen and (width < 1200px) {
   .post #post-info #post-firstinfo,
   .post #post-info .post-title,
   .post #post-info #post-meta {

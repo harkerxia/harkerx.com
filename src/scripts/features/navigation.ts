@@ -67,7 +67,7 @@ export const sidebarFn = () => {
   lifecycle.listen($mobileSidebarMenus, 'click', (event) => {
     if (
       event.target instanceof Element &&
-      event.target.closest('a[href]:not([data-solitude-prevent="true"])')
+      event.target.closest('[data-mobile-menu-close], a[href]:not([data-solitude-prevent="true"])')
     )
       closeMobileSidebar();
   });
@@ -286,58 +286,5 @@ export const navigationActions = {
       .querySelectorAll<HTMLElement>('.card-allinfo .card-tag-cloud')
       .forEach((tagCloudElement) => tagCloudElement.classList.add('all-tags'));
     document.getElementById('more-tags-btn')?.remove();
-  },
-  listenToPageInputPress() {
-    const toGroup = document.querySelector<HTMLElement>('.toPageGroup');
-    const pageText = document.querySelector<HTMLInputElement>('#toPageText');
-    if (!pageText) return;
-    const pageButton =
-      document.querySelector<HTMLAnchorElement>('#toPageButton');
-    if (!pageButton) return;
-    const pageNumbers = document.querySelectorAll<HTMLElement>('.page-number');
-    const lastPageNumber = +(
-      pageNumbers[pageNumbers.length - 1]?.textContent || 1
-    );
-    if (lastPageNumber === 1) {
-      if (toGroup) toGroup.style.display = 'none';
-      return;
-    }
-    lifecycle.listen(pageText, 'keydown', (event) => {
-      if (event.key === 'Enter') {
-        Solitude.toPage();
-        Solitude.navigate(pageButton.href);
-      }
-    });
-    lifecycle.listen(pageText, 'input', () => {
-      pageText.value = pageText.value.replace(/[^0-9]/g, '');
-      if (pageText.value === '0') pageText.value = '';
-      pageButton.classList.toggle(
-        'haveValue',
-        pageText.value !== '' && pageText.value !== '0',
-      );
-      if (+pageText.value > lastPageNumber) {
-        pageText.value = String(lastPageNumber);
-      }
-    });
-  },
-  toPage() {
-    const pageNumbers = document.querySelectorAll<HTMLElement>('.page-number');
-    const maxPageNumber = parseInt(
-      pageNumbers[pageNumbers.length - 1].innerHTML,
-    );
-    const inputElement =
-      document.querySelector<HTMLInputElement>('#toPageText');
-    const button = document.querySelector<HTMLAnchorElement>('#toPageButton');
-    if (!inputElement || !button) return;
-    const inputPageNumber = parseInt(inputElement.value);
-    button.href =
-      !isNaN(inputPageNumber) &&
-      inputPageNumber <= maxPageNumber &&
-      inputPageNumber > 1
-        ? window.location.href.replace(/\/page\/\d+\/$/, '/') +
-          'page/' +
-          inputPageNumber +
-          '/'
-        : '/';
   },
 };

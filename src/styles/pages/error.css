@@ -151,7 +151,7 @@
   font-weight: 700;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (width < 768px) {
   #body-wrap.error {
     padding-top: 0;
   }
@@ -161,7 +161,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (width < 600px) {
   #body-wrap.error .aside-list .aside-list-group {
     grid-template-columns: minmax(0, 1fr);
   }

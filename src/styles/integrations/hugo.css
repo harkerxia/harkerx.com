@@ -298,7 +298,7 @@
   text-underline-offset: 3px;
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
   .code-block {
     max-width: 100%;
   }
@@ -330,7 +330,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (width < 768px) {
 
   .gallery-container[data-columns] {
     column-count: 1;
