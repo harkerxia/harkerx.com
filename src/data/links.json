@@ -6,19 +6,19 @@
         {
           "name": "Whindsers 灵长的博客园",
           "link": "https://www.cnblogs.com/masida-hall-LZ",
-          "avatar": "https://img.harkerx.com/whindsers.png",
+          "avatar": "/img/resources/whindsers.png",
           "descr": "算法、竞赛与编程随笔"
         },
         {
           "name": "Kris Hu 的博客",
           "link": "https://blog.krishu.moe/",
-          "avatar": "https://img.harkerx.com/krishukr.png",
+          "avatar": "/img/resources/krishukr.png",
           "descr": "技术笔记、生活见闻与随想"
         },
         {
           "name": "SFLS Geek · Dear Moments",
           "link": "https://sflsgal.top/",
-          "avatar": "https://img.harkerx.com/sflsgeek.png",
+          "avatar": "/img/resources/sflsgeek.png",
           "descr": "Geek 计算机科学社 · 我们的校园故事"
         }
       ]
