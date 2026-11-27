@@ -39,22 +39,22 @@
 <table align="center">
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://harkerx.com/en/p/blog/">
-        <img src="https://harkerx.com/img/covers/blog.png" alt="Building a Personal Blog from Scratch" width="360" height="200" />
+      <a href="https://harkerx.com/en/p/millennium-problems/">
+        <img src="https://harkerx.com/img/covers/millennium-problems.png" alt="The Seven Millennium Prize Problems, Explained Simply" width="360" height="200" />
       </a>
       <br />
-      <a href="https://harkerx.com/en/p/blog/"><strong>Building a Personal Blog from Scratch</strong></a>
+      <a href="https://harkerx.com/en/p/millennium-problems/"><strong>The Seven Millennium Prize Problems, Explained Simply</strong></a>
       <br />
-      <sub><a href="https://harkerx.com/categories/experience/">Experience</a> · 2023-02-12</sub>
+      <sub><a href="https://harkerx.com/categories/mathematics/">Mathematics</a> · 2026-11-21</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://harkerx.com/en/p/vpn/">
-        <img src="https://harkerx.com/img/covers/vpn.png" alt="A Comprehensive Guide to VPNs and Bypassing Internet Censorship" width="360" height="200" />
+      <a href="https://harkerx.com/en/p/leverage-idea/">
+        <img src="https://harkerx.com/img/covers/leverage-idea.png" alt="Some Thoughts on Leverage" width="360" height="200" />
       </a>
       <br />
-      <a href="https://harkerx.com/en/p/vpn/"><strong>A Comprehensive Guide to VPNs and Bypassing Internet Censorship</strong></a>
+      <a href="https://harkerx.com/en/p/leverage-idea/"><strong>Some Thoughts on Leverage</strong></a>
       <br />
-      <sub><a href="https://harkerx.com/categories/technologies/">Technologies</a> · 2023-01-23</sub>
+      <sub><a href="https://harkerx.com/categories/thought/">Thought</a> · 2026-11-15</sub>
     </td>
   </tr>
 </table>
