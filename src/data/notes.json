@@ -6,29 +6,14 @@
   },
   "items": [
     {
-      "date": "2025-09-19",
-      "content": "原码反码补码的原理是因为二进制位数换成十进制可以构成一个环，做减法的本质是把这个环给切一半，正的环对应到左边，然后再加上，进行取模，这样就得到结果了。而至于为什么要加一，是因为0对应到左边会多出来无效的一位，所以给它加上。这是被减数大于减数的时候能成立。而且一定会跨过最大值和0那里，所以要加上1。而被减数小于减数又该如何判断呢？计算机没办法判断被减数和减数哪个大，所以多加一位作为符号位，然后能表示的范围不变。在取反的时候，我们连着符号位一起取反。如果被减数大于减数，那么最后相加后最高位一定会爆掉，然后符号位变成0，我们就知道这个是个正数了。而如果被减数小于减数，因为环形被切成两半了，就算加上后也不会爆掉导致需要取模，所以最高位一定是1，我们就知道这个结果是负数了，然后需要对应回原来的值。因为-0和+0的存在，用总共能表示的数的数量对这个值加一进行取模，就得到我们想要的答案了。而这个加上1就是补码。补码的天才之处就在于它消灭了-0。0取反是11111111，而+1就爆位了变回0000000了，所以就不存在这个问题了。我们之后把所有的东西都顺时针移动一位，然后用总共能表达的位数取模就行了。这也就是为什么总共有32位数但是最大是2^31-1。"
-    },
-    {
-      "date": "2025-11-25",
-      "content": "当时看到一个书中说，在做决策的时候，要考虑期望。如果做的期望大于不做，那么就做，反之亦然。当时看到感觉挺有道理的，但是总感觉哪里不对劲。后来突然琢磨通了。之前看算法在生活中的应用里提到过，如果有一个老虎机，你每次投入钱进去，要么可以直接翻三倍，要么就直接归零。这个如果按照期望算的话，一个是50%×300%,一个是50%×100%。相减一下，期望是正的，能净赚一倍呢！但是理性的人都知道，如果最后一直玩下去，最后总会有某次运气不好，可能是第一次，也可能是第十次，直接一把归零。所以即使是这种期望，将风险进行把控也是很重要的。比如计算在最坏情况，n次之后所剩钱的最低的概率为多少。以及总是留一部分钱出来，用来将未来与现在作平衡。"
-    },
-    {
-      "date": "2025-12-18",
-      "content": "资产具有价值，可以看作是货币，同时也有很多其他属性。要将他们量化，需要流动性。比如房子和车就不具备很好的流动性，而一些共识度高（信任度高），且需求量大的具有好的流动性。还有些资产，被使用则会有折旧率。譬如新车开过一段时间之后价值立马低非常多。其他的，比如法币，具有高信任度，高流动性。但是具有一定的通胀率，因为可能会超发。当我们有多余的资产的时候，需要存起来。这需要的货币属性有：1. 高流动性。当你缺钱想用的时候，要有人买。2. 高信任度，不能波动过大了，让你感到不心安。3. 抗通胀且无折旧率。一个好的储蓄应该是能让它放在那至少不贬值。举个例子，像lv，gucci，他们就是资产。这类奢侈品的价值来源是人们对这些公司品牌的信任。买回来后，如果使用了，比如有划痕了，它们就会贬值。因为它们的可信度不高（仅仅来源于人们对这些品牌的信任，公司一脑抽这种共识很可能会被破坏），也不抗通胀（另一种意义上的，随着时间流逝产生磨损导致价格下跌）。所以它们并不是好的储蓄产品。"
-    },
-    {
-      "date": "2026-06-03",
-      "content": "奶汁烩白菜：1. 烧一壶开水，中高火油热下仨鸡蛋。煎至金黄，推到一旁，转大火，加葱姜。2. 炒几秒激发香气，随后往鸡蛋上加大量滚烫开水，汤瞬间变白。接着放白菜帮子，炖煮数分钟。稍变软后，加菜叶子。3. 待都变软后，加牛奶上色，加一小勺盐，一撮白胡椒，一小块黄油调味，放葱绿，翻均匀，再炖一分钟即可出锅。PS：剥掉白菜最外层叶子可以避免有些发涩的口感。加完牛奶黄油等调味后，可以转中小火避免出现可能的结块。"
-    },
-    {
       "date": "2026-11-16",
-      "content": "真正的机会通常是不会那么着急的。机会窗口的区间通常都大到足以认真思考研究分析透彻后再做决定，一步步来都完全来得及。通过说时间紧迫，大机会等，很多时候都是陷阱或营销手段。不管是比特币的抄底区间，例如会有很多人说暴跌时赶紧抓紧时间抄底等。但这有很大可能是接飞刀。又或者是年初的OpenClaw龙虾热。一堆人说错过了龙虾，就跟不上时代了。但是时间验证，后面热度满满淡了，很少人谈了。但是，这个看似无人问津不是全民狂热的时候反而才是最好的时机。本质上是Agent，关于Agent可以看另一篇帖子。距离那个时候已经过了一年了，但是仍然有相当充分的时间去学习Agent，了解，使用。完全不晚。在很多情况下，慢即是快。"
+      "content": "真正的机会通常没那么着急。机会窗口往往足够长，容得下认真思考、研究和分析，再一步步做决定。反倒是那些反复强调“时间紧迫”“大机会”的说法，很多时候是陷阱或营销手段。比如比特币暴跌时，总有人催着赶紧抄底，但这很可能是在接飞刀。又比如年初的 OpenClaw“龙虾热”，一堆人说错过了就跟不上时代。后来热度渐渐退去，讨论也少了。但在不再全民狂热的时候，反而可能更适合踏实学习和尝试。它的核心是 Agent，这部分可以看另一篇帖子。热潮过去之后，仍然有充分的时间去学习、了解和使用 Agent，完全不晚。很多时候，慢即是快。",
+      "translation": "Real opportunities usually do not demand quite so much haste. The window is often long enough to think carefully, research, analyze, and make a decision one step at a time. Claims that repeatedly stress an urgent deadline or a huge opportunity, on the other hand, are often traps or marketing tactics. When Bitcoin crashes, for example, someone is always urging people to hurry up and buy the dip, even though they may be catching a falling knife. Another example was the OpenClaw “lobster” craze earlier in the year, when plenty of people claimed that anyone who missed it would be left behind. Eventually, the hype faded and the discussions became quieter. But a quieter period may actually be a better time to learn and experiment at your own pace. The core idea is AI agents, which I discuss in another post. Even after the hype has passed, there is still plenty of time to learn about agents, understand them, and use them. It is not too late. Often, going slowly is the faster way forward."
     },
     {
       "date": "2026-11-12",
-      "content": "当持有盈利持有到觉得想和别人炫耀的时候，就要认真考虑减仓了。即使心理不愿意抛，想着仍然看好长期逻辑，在短期却可能风险剧增。要反过来想想，如果我现在拥有当前账面金额的资金，还愿不愿意在当前这个情况以这么高的价格来买入现在这么多。如果答案是否，那么就要开始减仓，降低短期可能的风险与回撤，而不是死拿不放赌能继续升值。",
-      "translation": "When a position has gained enough that you feel like bragging about it, it’s time to seriously consider trimming it. You may still believe in the long-term case and feel reluctant to sell, but the short-term risk can rise sharply. Turn the question around: if you had the current value of the position in cash, would you buy the same amount at today’s price under the same conditions? If the answer is no, start trimming to reduce the risk of a near-term drawdown. Don’t hold on just because you’re betting it will keep going up."
+      "content": "当一笔持仓盈利到让自己心态飘起来的时候，就要认真考虑减仓了。即使不愿意卖，仍然看好长期逻辑，短期风险也可能已经大幅增加。可以反过来想：如果现在手里拿着与这笔持仓当前市值相等的现金，还愿不愿意在同样的情况下，以当前价格买入这么多？如果答案是否，那就该开始考虑减仓，降低短期风险与回撤，而不是死拿着，赌它还会继续涨。",
+      "translation": "When the gains on a position start going to your head, it is time to seriously consider trimming it. You may feel reluctant to sell and still believe in the long-term case, but the short-term risk may already have risen sharply. Turn the question around: if you held the position's current market value in cash, would you buy the same amount at today's price under the same conditions? If the answer is no, consider trimming to reduce short-term risk and drawdowns, rather than holding on and betting that it will keep rising."
     },
     {
       "date": "2026-11-06",
@@ -51,9 +36,14 @@
       "translation": "I think a major difference between AI and humans today is that AI cannot have the full range of human sensory experiences. Large language models mainly learn from and generate content using enormous amounts of text and other data, which are already highly compressed forms of information. Humans also understand the world through what they see with their own eyes, what they personally experience, and what they feel in their bodies. Current large models do not have those abilities, so I believe they lack genuine subjective consciousness and related qualities."
     },
     {
+      "date": "2026-06-03",
+      "content": "奶汁烩白菜：1. 先烧一壶开水。中高火热油，打入三个鸡蛋，煎至金黄后推到一旁。转大火，加入葱白和姜。2. 炒几秒激发香气，随后往鸡蛋上倒入大量滚烫的开水，汤会迅速变白。接着放入白菜帮，炖煮数分钟，稍微变软后再加菜叶。3. 待白菜都变软后，加入牛奶调色，再用一小勺盐、一撮白胡椒和一小块黄油调味。最后放入葱绿，翻匀，再炖一分钟即可出锅。PS：剥掉白菜最外层的叶子，可以减少发涩的口感。加入牛奶、黄油等调料后，可以转中小火，避免结块。",
+      "translation": "Napa cabbage in a milky broth: 1. Bring a kettle of water to a boil. Heat some oil over medium-high heat, crack in three eggs, and fry until golden. Push them to one side, turn the heat up to high, and add the white parts of some scallions and a little ginger. 2. Stir-fry for a few seconds to bring out the aroma, then pour plenty of boiling water over the eggs. The broth will quickly turn milky white. Add the thick parts of the napa cabbage leaves and simmer for a few minutes. Once they begin to soften, add the leafy parts. 3. When all the cabbage is tender, add milk for color, then season with a small spoonful of salt, a pinch of white pepper, and a small piece of butter. Add the scallion greens, stir, and simmer for another minute before serving. P.S. Removing the outermost cabbage leaves can reduce any astringent taste. After adding the milk, butter, and other seasonings, lower the heat to medium-low to help prevent curdling."
+    },
+    {
       "date": "2026-01-10",
-      "content": "思考理解有点像是对已有记忆和经验的重新排列与组合。遇到新情况时，我们会从过去的经历里寻找关联，有时还会注意到两个原本看似无关的东西其实存在联系。组合的数量、层次和复杂程度，还会影响思考的深度。如果不存在相应知识储备，便无法思考关联或产生灵感。灵感是知识的堆叠加以发散的思考方式。",
-      "translation": "Thinking and understanding are somewhat like rearranging and recombining existing memories and experiences. When we encounter something new, we look for connections to past experiences, and sometimes notice that two things that once seemed unrelated are actually connected. The number, layers, and complexity of these combinations also affect the depth of our thinking. Without the relevant knowledge to draw on, we cannot make those connections or come up with inspiration. Inspiration is a way of thinking that builds on accumulated knowledge and branches out from it."
+      "content": "思考和理解有点像对已有记忆与经验的重新排列组合。遇到新情况时，我们会从过去的经历里寻找关联，有时也会发现，两个原本看似无关的东西其实存在联系。组合的数量、层次和复杂程度，还会影响思考的深度。如果没有相应的知识储备，就很难建立这些关联或产生灵感。灵感往往来自知识的积累，以及在此基础上展开的发散思考。",
+      "translation": "Thinking and understanding are somewhat like rearranging and recombining existing memories and experiences. When we encounter something new, we look for connections to past experiences, and sometimes discover that two things that once seemed unrelated are actually connected. The number, layers, and complexity of these combinations also affect the depth of our thinking. Without the relevant knowledge to draw on, it is difficult to make those connections or find inspiration. Inspiration often grows out of accumulated knowledge and the divergent thinking that builds on it."
     },
     {
       "date": "2026-01-03",
@@ -61,14 +51,29 @@
       "translation": "There is an unbridgeable gap between the objective world and the subjective world. Humans cannot even see ultraviolet or infrared light directly. The world we think we know so well is actually constructed by our brains from limited sensory information. Even if instruments allow us to learn more, that does not mean we can step outside our own ways of perceiving and directly see the whole of reality."
     },
     {
+      "date": "2025-12-18",
+      "content": "资产具有价值，其中一些也能承担部分货币职能，但它们各自还有不同的属性。要把资产的价值兑现，就需要考虑流动性。比如房子和车，流动性通常不算好；而共识度高、信任度高、需求量大的资产，通常更容易交易。有些资产还会随着使用而折旧，比如新车开过一段时间后，转售价格就可能明显下降。法币的流动性和接受度较高，但也存在通胀风险，超发可能使购买力下降。当我们有多余的资产想存起来时，我觉得需要考虑几个属性：1. 流动性好，需要用钱时能卖得出去。2. 信任度高，价值相对稳定，不至于波动得让自己不心安。3. 能抵御通胀，也不容易因使用而折旧。好的储蓄工具，至少应该尽量保住购买力。比如 LV、Gucci 这类奢侈品，它们的部分价值来自人们对品牌的认可。买回来使用后，一旦出现划痕、磨损，就可能贬值；品牌共识也可能随着公司的决策而改变。再加上转售折价，它们也未必能抵御通胀，所以我不觉得它们是理想的储蓄工具。",
+      "translation": "Assets have value, and some can serve some of the functions of money, but each also has its own characteristics. Liquidity matters when we want to turn that value into cash. A house or a car is usually not particularly liquid, while assets with broad acceptance, a high level of trust, and strong demand are generally easier to trade. Some assets also depreciate with use: a new car, for example, may lose a substantial part of its resale value after being driven for a while. Fiat currency is relatively liquid and widely accepted, but it carries inflation risk; issuing too much of it can reduce its purchasing power. When choosing how to store surplus wealth, I think several qualities matter: 1. Good liquidity, so we can sell when we need cash. 2. A high level of trust and relative stability, so fluctuations do not leave us constantly uneasy. 3. Resistance to inflation and to depreciation through use. Ideally, a savings vehicle should at least help preserve purchasing power. Luxury goods from brands such as LV and Gucci derive part of their value from people's recognition of the brand. Scratches and wear can reduce their value once they are used, while confidence in the brand can change with the company's decisions. Resale discounts are another factor, and these goods may not protect against inflation either. That is why I do not see them as ideal savings vehicles."
+    },
+    {
+      "date": "2025-11-25",
+      "content": "之前在一本书里看到，做决策时要考虑期望：如果做的期望收益大于不做，那就做，反之亦然。当时觉得挺有道理，但总感觉哪里不太对。后来突然想通了。之前读到过一个关于老虎机的例子：假设每次把投入的钱押上去，有一半概率变成三倍，另一半概率直接归零。单次下注的期望净收益是 50%×200% - 50%×100% = 50%，看起来很划算。但如果每次都把全部本金和收益押上去，一直玩下去，只要输一次就会归零。可能是第一次，也可能是第十次。所以，即使期望收益为正，风险控制也很重要。不能只看平均能赚多少，还要考虑连续下注后亏损甚至归零的概率，以及自己能否承受。总要留一部分钱出来，在未来的可能收益与当下的生存能力之间取得平衡。",
+      "translation": "I once read in a book that decisions should be based on expected value: if the expected payoff from doing something is greater than the payoff from not doing it, do it, and vice versa. It sounded reasonable, but something still felt off. Later, an example involving a slot machine helped it click. Suppose each bet has a 50% chance of tripling the money you put in and a 50% chance of wiping it out. The expected net return on a single bet is 50% × 200% - 50% × 100% = 50%, which looks attractive. But if you keep betting your entire bankroll, including any winnings, a single loss wipes you out. That loss might come on the first round or the tenth. So even when the expected return is positive, risk management still matters. We need to consider not only the average payoff, but also the chance of losing money or going broke over repeated bets, and whether we can withstand those losses. Keeping some money in reserve helps balance potential future gains against the ability to stay in the game today."
+    },
+    {
       "date": "2025-10-23",
-      "content": "照片和视频的意义，不只是保存画面，更在于它们能承载大量与当时有关的信息。很多时候，原本很多事已经不能主动想起来了，只要重新看到某张照片或某段视频，就能想起当时发生的事、周围的环境，甚至那一刻的感受，像是又触发了一遍当时的共鸣。这份记忆的唤醒是拍摄照片更深刻的意义所在。",
-      "translation": "The meaning of photos and videos goes beyond preserving images: they also carry a great deal of information about a particular moment. Often, there are things we can no longer recall on our own, yet seeing a certain photo or video again can bring back what happened, the surroundings, and even how we felt at the time, as though that moment resonates with us all over again. This awakening of memories is the deeper meaning of taking photos."
+      "content": "照片和视频的意义，不只是保存画面，更在于它们能承载大量与当时有关的信息。很多事情原本已经无法主动想起，但只要重新看到某张照片或某段视频，就能想起当时发生的事、周围的环境，甚至那一刻的感受，像是再次与当时的自己产生共鸣。唤醒这些记忆，是拍摄照片更深刻的意义所在。",
+      "translation": "The meaning of photos and videos goes beyond preserving images: they also carry a great deal of information about a particular moment. There are things we can no longer recall on our own, yet seeing a certain photo or video again can bring back what happened, the surroundings, and even how we felt at the time, as though we are reconnecting with who we were then. Awakening those memories is a deeper part of what makes taking photos meaningful."
     },
     {
       "date": "2025-10-16",
-      "content": "有个不错的思考方法叫奥卡姆剃刀，如非必要，勿增实体。这句话直接看有些抽象。换成更容易理解的说法就是，面对同一个问题的多种解释，在解释力相近的情况下，可以优先考虑那个需要更少未经验证的前提假设的版本。这种思路在科学假设中很有用，放在人际关系和日常判断中，也能帮助自己少做一些不必要的脑补减少内耗，并可能更接近真实。",
-      "translation": "A useful way of thinking is Occam's razor: do not multiply entities beyond necessity. That can sound a little abstract at first. Put more simply, when there are several explanations for the same problem, and they explain it equally well, we can favor the one that requires fewer unverified assumptions. This is useful in scientific hypotheses, but it can also help with relationships and everyday judgments by reducing unnecessary speculation and mental strain, and perhaps bringing us closer to what is real."
+      "content": "有个不错的思考方法叫奥卡姆剃刀：如非必要，勿增实体。这句话直接看有些抽象。换成更容易理解的说法就是，面对同一个问题的多种解释，在解释力相近的情况下，可以优先考虑需要更少未经验证的前提假设的那个版本。这种思路在科学假设中很有用，放在人际关系和日常判断中，也能帮助自己减少不必要的脑补和内耗，并可能更接近真实。",
+      "translation": "A useful way of thinking is Occam's razor: do not multiply entities beyond necessity. That can sound a little abstract at first. Put more simply, when several explanations account for the same problem about equally well, we can favor the one that requires fewer unverified assumptions. This is useful in scientific hypotheses, but it can also help with relationships and everyday judgments by reducing unnecessary speculation and mental strain, and perhaps bringing us closer to the truth."
+    },
+    {
+      "date": "2025-09-19",
+      "content": "理解原码、反码和补码，可以先把固定位数的二进制数看成一个环。对于 n 位二进制数，这个环上共有 2^n 个位置，计算结果超出位宽时，就相当于对 2^n 取模。减去一个数，可以换成加上它在环上的反方向位移。比如减去 x，就相当于加上 2^n - x。而对 x 按位取反，得到的是 2^n - 1 - x，所以还要再加 1，才得到表示 -x 的补码。这样，减法也可以交给加法器处理。再把这个环分成两半：最高位为 0 的一半表示非负数，最高位为 1 的一半表示负数。判断正负时看的是保留下来的最高位，而不是有没有产生进位；如果结果超出了有符号数的表示范围，还需要另外判断溢出。补码巧妙的地方之一，是它消除了原码和反码中 +0、-0 并存的问题。以 8 位为例，00000000 取反得到 11111111，再加 1 后舍弃超出位宽的进位，又回到 00000000，所以零只有一种表示。正数一侧还要留一个位置给零，因此 n 位补码的范围是 -2^(n-1) 到 2^(n-1)-1。这也解释了为什么 32 位有符号整数的最大值是 2^31-1。",
+      "translation": "One way to understand sign-magnitude, one's complement, and two's complement is to picture a fixed-width binary number as a position on a circle. With n bits, there are 2^n positions. Discarding any bits beyond that width is equivalent to taking the result modulo 2^n. Subtracting a number can then be replaced by adding the equivalent displacement around the circle in the other direction: subtracting x is equivalent to adding 2^n - x. Flipping all the bits of x gives 2^n - 1 - x, so we need to add 1 to obtain the two's complement representation of -x. This lets an adder handle subtraction as well. We can divide the circle into two halves: the half with a leading 0 represents nonnegative numbers, while the half with a leading 1 represents negative numbers. The sign is determined by the highest bit that remains, not by whether the addition produced a carry. If the result falls outside the signed range, overflow must be checked separately. One clever feature of two's complement is that it eliminates the separate +0 and -0 found in sign-magnitude and one's complement. With 8 bits, for example, flipping 00000000 gives 11111111. Adding 1 and discarding the carry beyond the fixed width brings us back to 00000000, leaving just one representation of zero. Since one position on the nonnegative side is reserved for zero, the range of an n-bit two's complement integer is -2^(n-1) to 2^(n-1)-1. This also explains why the largest signed 32-bit integer is 2^31-1."
     },
     {
       "date": "2024-10-25",
@@ -77,8 +82,8 @@
     },
     {
       "date": "2024-10-11",
-      "content": "人从出生起就在不断接受环境的奖惩反馈，并逐渐学会预测什么行为会带来快乐、什么行为会带来痛苦。通过与环境交互，来适应世界，建立起一套思维模式并不断优化。类似于机器学习中强化学习优化模型。",
-      "translation": "From birth, people continuously receive rewards and punishments from their environment and gradually learn to predict which actions will bring happiness and which will bring pain. Through interacting with their surroundings, they adapt to the world, build up a way of thinking, and keep refining it. This resembles the way a model is optimized through reinforcement learning in machine learning."
+      "content": "人从出生起就在不断接受环境的奖惩反馈，并逐渐学会预测哪些行为会带来快乐、哪些行为会带来痛苦。通过与环境交互，我们适应世界，建立起一套思维模式，并不断调整和优化。这有点像机器学习中通过强化学习优化模型的过程。",
+      "translation": "From birth, people continuously receive rewards and punishments from their environment and gradually learn to predict which actions will bring happiness and which will bring pain. Through interacting with our surroundings, we adapt to the world, build up a way of thinking, and keep adjusting and refining it. This is somewhat like the process of optimizing a model through reinforcement learning in machine learning."
     },
     {
       "date": "2024-10-10",
