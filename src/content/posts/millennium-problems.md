@@ -1,12 +1,16 @@
 ---
 title: "千禧年七大数学难题：小学生也能听懂的讲解"
 date: 2026-11-21
-draft: true
+description: 用苹果、甜甜圈、迷宫和水流等直观比喻，介绍千禧年七大数学难题的核心问题、解决状态，以及猜想、证明与实际应用之间的区别。
+categories: [Mathematics]
+tags: [Millennium-Problems, Number-Theory, Topology, Computational-Complexity, Mathematical-Physics]
+cover: /img/covers/millennium-problems.png
+draft: false
 ---
 
 # 千禧年七大数学难题：小学生也能听懂的讲解
 
-想象一下，世界上最聪明的一群数学家聚在一起，发现有七道题，连他们都不知道答案。
+数学世界里，有七道特别著名的难题，连世界上最优秀的数学家也长期没能找到答案。
 
 于是他们宣布：
 
@@ -33,11 +37,11 @@ draft: true
 截至 **2026 年 11 月 21 日**，**正式被列为已解决的有 1 道，另外 6 道尚未完成最终确认**。
 
 <figure class="status-figure">
-  <img src="./img/status-progress.svg" alt="七大数学难题官方状态：1 / 7 已正式解决，另外 6 道尚未正式确认" loading="lazy">
-  <figcaption>要注意：2026 年有两道题出现了非常重大的新证明进展，后面会专门解释。</figcaption>
+  <img src="https://img.harkerx.com/millennium-problems/status-progress.svg" alt="七大数学难题官方状态：1 / 7 已正式解决，另外 6 道尚未正式确认" loading="lazy">
+  <figcaption>正式解决状态以克雷数学研究所公布的分类为准；证明进展与正式认定需要区分。</figcaption>
 </figure>
 
-下面按照从容易想象到比较抽象的顺序，讲解这七道题。
+这七道题可以按照从直观到抽象的顺序来理解。
 
 ## 三、七大难题的小学生版本
 
@@ -46,13 +50,13 @@ draft: true
 <span class="badge badge-solved">✓ 已解决</span>
 
 <div class="image-grid image-grid-2">
-  <figure><img src="./img/apple.png" alt="一个红苹果，帮助理解没有洞的球形表面" loading="lazy"><figcaption>苹果：表面没有像甜甜圈那样的洞</figcaption></figure>
-  <figure><img src="./img/donut.png" alt="一个中间有洞的甜甜圈，用来对比苹果表面的拓扑结构" loading="lazy"><figcaption>甜甜圈：中间存在一个洞</figcaption></figure>
+  <figure><img src="https://img.harkerx.com/millennium-problems/apple.png" alt="一个红苹果，帮助理解没有洞的球形表面" loading="lazy"><figcaption>苹果：表面没有像甜甜圈那样的洞</figcaption></figure>
+  <figure><img src="https://img.harkerx.com/millennium-problems/donut.png" alt="一个中间有洞的甜甜圈，用来对比苹果表面的拓扑结构" loading="lazy"><figcaption>甜甜圈：中间存在一个洞</figcaption></figure>
 </div>
 
-假设你有一个苹果和一个甜甜圈。
+苹果和甜甜圈可以用来说明两种不同的表面结构。
 
-你在它们表面套上一根橡皮筋。
+在它们的表面各套上一根橡皮筋：
 
 - **苹果**：橡皮筋可以慢慢缩成一个小点。
 - **甜甜圈**：如果橡皮筋正好绕住中间的洞，就没办法在不剪断它的情况下缩成一个点。
@@ -63,7 +67,7 @@ draft: true
 
 > 如果一个封闭的三维空间里，所有这样的橡皮筋都能缩成一个点，那么它一定是三维球面那样的空间吗？
 
-注意，真正的题目研究的是比普通球面更高一维的空间。苹果和甜甜圈只是帮助我们理解。
+真正的题目研究的是比普通球面更高一维的空间，苹果和甜甜圈只是辅助理解的比喻。
 
 **答案：是的！**
 
@@ -77,11 +81,11 @@ draft: true
 
 <span class="badge badge-unsolved">未解决</span>
 
-想象老师给你一座非常复杂的迷宫。
+一座复杂的迷宫，可以直观地说明寻找答案与检查答案的区别。
 
 <div class="image-grid image-grid-2">
-  <figure><img src="./img/maze-unsolved.png" alt="还没有标记正确路径的迷宫，代表寻找答案" loading="lazy"><figcaption><strong>找出口</strong><span>你可能需要试很多条路。</span></figcaption></figure>
-  <figure><img src="./img/maze-solved.png" alt="同一座迷宫标上红色正确路线，代表验证答案" loading="lazy"><figcaption><strong>检查路线</strong><span>别人画好正确路线，你沿着检查就行。</span></figcaption></figure>
+  <figure><img src="https://img.harkerx.com/millennium-problems/maze-unsolved.svg" alt="还没有标记正确路径的迷宫，代表寻找答案" loading="lazy"><figcaption><strong>找出口</strong><span>可能需要尝试很多条路。</span></figcaption></figure>
+  <figure><img src="https://img.harkerx.com/millennium-problems/maze-solved.svg" alt="同一座迷宫标上红色正确路线，代表验证答案" loading="lazy"><figcaption><strong>检查路线</strong><span>沿着给定路线检查，就能判断是否通向出口。</span></figcaption></figure>
 </div>
 
 于是数学家问：
@@ -100,7 +104,7 @@ draft: true
 
 <span class="badge badge-review">尚未正式确认解决</span>
 
-你知道质数吧？
+质数是大于 1、只能被 1 和自身整除的整数，例如：
 
 2、3、5、7、11、13、17、19、23……
 
@@ -109,7 +113,7 @@ draft: true
 数学家已经知道，数字越大，质数一般越稀少。但是，质数到底会怎样忽多忽少？
 
 <figure class="diagram-figure">
-  <img src="./img/primes-1-100.svg" alt="1 至 100 的数字表，质数被标记为绿色：2、3、5、7 等" loading="lazy">
+  <img src="https://img.harkerx.com/millennium-problems/primes-1-100.svg" alt="1 至 100 的数字表，质数被标记为绿色：2、3、5、7 等" loading="lazy">
   <figcaption>1 到 100 的质数分布图。绿色代表质数，其余为非质数。</figcaption>
 </figure>
 
@@ -125,9 +129,9 @@ draft: true
 
 <span class="badge badge-review">有重大证明进展 · 尚待正式确认</span>
 
-<figure class="wide-figure"><img src="./img/water-vortex.png" alt="蓝色水流围绕中心形成漩涡的原创示意插图" loading="lazy"><figcaption>湍流和漩涡：真实水流会出现十分复杂的运动。</figcaption></figure>
+<figure class="wide-figure"><img src="https://img.harkerx.com/millennium-problems/water-vortex.png" alt="蓝色水流围绕中心形成漩涡的原创示意插图" loading="lazy"><figcaption>湍流和漩涡：真实水流会出现十分复杂的运动。</figcaption></figure>
 
-想象你打开水龙头。
+水龙头打开后，水流会呈现不同的状态。
 
 水有时流得很平稳，有时会出现漩涡和乱流。
 
@@ -137,7 +141,7 @@ draft: true
 
 > 如果水一开始流动得很平滑，数学方程描述的速度等，会不会在某个时刻突然变得无限大，失去平滑性？
 
-就像一个游戏，最开始一切正常，但你不知道它会不会突然出现一个数学上的“爆炸错误”。
+这类似于一个起初运行正常的游戏，是否可能在某个时刻突然出现数学上的“爆炸错误”。
 
 科学家每天都在使用这些方程研究飞机、天气和海洋，但相关的三维数学保证长期没有被彻底证明。
 
@@ -145,9 +149,9 @@ draft: true
 
 <span class="badge badge-unsolved">未解决</span>
 
-<figure class="wide-figure"><img src="./img/quantum-particles.png" alt="抽象量子粒子与轨道的科学艺术插图，非真实实验照片" loading="lazy"><figcaption>量子世界示意图（艺术化插画，不代表真实粒子轨迹）。</figcaption></figure>
+<figure class="wide-figure"><img src="https://img.harkerx.com/millennium-problems/quantum-particles.png" alt="抽象量子粒子与轨道的科学艺术插图，非真实实验照片" loading="lazy"><figcaption>量子世界示意图（艺术化插画，不代表真实粒子轨迹）。</figcaption></figure>
 
-想象你玩电子游戏。
+电子游戏里的能量球，可以作为一个直观的比喻。
 
 游戏里有一种特殊的能量球，规则是：
 
@@ -157,7 +161,7 @@ draft: true
 
 中间有一段无法获得这种能量球的范围。
 
-这个最低门槛，可以帮助我们理解“质量间隙”。
+这个最低门槛，可以用来帮助理解“质量间隙”。
 
 科学家通过理论、实验和计算机模拟，有很强的理由相信相关的量子理论存在这样的间隙。
 
@@ -171,13 +175,13 @@ draft: true
 
 <span class="badge badge-unsolved">未解决</span>
 
-<figure class="wide-figure"><img src="./img/hodge-shapes.png" alt="层层交织的抽象数学曲面和几何线框" loading="lazy"><figcaption>复杂几何结构的抽象示意图，并非霍奇猜想的严格数学图形。</figcaption></figure>
+<figure class="wide-figure"><img src="https://img.harkerx.com/millennium-problems/hodge-shapes.png" alt="层层交织的抽象数学曲面和几何线框" loading="lazy"><figcaption>复杂几何结构的抽象示意图，并非霍奇猜想的严格数学图形。</figcaption></figure>
 
-想象你有一套神奇的数学积木。
+一套神奇的数学积木，可以作为理解这个问题的比喻。
 
-你拿到一个非常复杂的形状，里面有各种弯曲、洞和连接。
+一个复杂的形状，可能包含各种弯曲、洞和连接。
 
-你想知道：
+问题在于：
 
 > 这个复杂东西里面，某些重要的形状结构，能不能都用符合特定方程的简单数学积木组合出来？
 
@@ -185,17 +189,17 @@ draft: true
 
 不过真正的“积木”不是普通正方形和三角形，而是由多项式方程描述的几何对象；它也不是说所有形状都能这样拼，而是针对特定类型的几何信息。
 
-这是七道题里最抽象的一道之一。
+这是七道题里最抽象的题目之一。
 
 ### 7. BSD 猜想：一条数学曲线上能找到多少个特殊点？
 
 <span class="badge badge-unsolved">未解决</span>
 
-<figure class="diagram-figure"><img src="./img/elliptic-curve.svg" alt="椭圆曲线 y² = x³ − x + 1 的示意图，蓝点是部分整数坐标点" loading="lazy"><figcaption>示意图：曲线上的点。真正的椭圆曲线方程和图形可能更复杂。</figcaption></figure>
+<figure class="diagram-figure"><img src="https://img.harkerx.com/millennium-problems/elliptic-curve.svg" alt="椭圆曲线 y² = x³ − x + 1 的示意图，蓝点是部分整数坐标点" loading="lazy"><figcaption>示意图：曲线上的点。真正的椭圆曲线方程和图形可能更复杂。</figcaption></figure>
 
-先来玩个小游戏。
+一个关于曲线的小游戏，可以说明这类问题。
 
-老师画了一条特殊的曲线，要求你找出曲线上所有坐标都能写成分数的点。
+在一条特殊的曲线上，寻找横、纵坐标都能写成分数的点。
 
 比如坐标是 `(1/2, 3/4)`，这样的点就是符合要求的候选点。
 
@@ -203,7 +207,7 @@ draft: true
 
 两位数学家伯奇和斯温纳顿-戴尔提出：
 
-> 我们可以通过研究另一种数学函数的特殊表现，知道这条曲线上有多少个独立的“基本分数点”。
+> 通过研究另一种数学函数的特殊表现，可以了解这条曲线上有多少个独立的“基本分数点”。
 
 这就是 BSD 猜想的核心思想。
 
@@ -211,17 +215,15 @@ draft: true
 
 ## 四、哪些还没有证明，却已经被人们当成前提使用？
 
-这是你问的最有意思的部分。
+一个简单的推理例子是：
 
-先想象一个小学生说：
-
-> 我还没证明所有天鹅都是白色的，但我先假设它们都是白色的，看看能推出什么结果。
+> 即使还没有证明所有天鹅都是白色的，也可以先假设它们都是白色的，再研究能推出什么结果。
 
 数学家也会这样研究问题。
 
 但有一个重要区别：**数学家必须明确写出“假设这个猜想成立”，不能把它偷偷当成已经证明的事实。**
 
-我们把七道题整理成一张表：
+七道题中，已证明的结论与条件性假设可以整理如下：
 
 | 难题 | 人们有多相信它？ | 有没有先假设它成立来研究？ |
 |---|---|---|
@@ -233,21 +235,21 @@ draft: true
 | 霍奇猜想 | 有重要的特殊情形已证明 | 某些数学研究中会条件性假设 |
 | BSD 猜想 | 大量计算证据和部分成果支持 | 数论研究中经常条件性使用 |
 
-这里我特别挑出三个例子。
+以下三个例子可以进一步说明这种区别。
 
 ### 例子 A：黎曼猜想——先假设规律成立，再研究质数
 
-假设你发现一个规律：
+假设观察中出现了这样一个规律：
 
 每次下雨，小明都会带伞。
 
-你连续观察了 1000 次，都发现这个规律成立。
+连续观察 1000 次，这个规律都成立。
 
-于是你推测：
+由此可以推测：
 
 > 小明下次遇到下雨，也会带伞。
 
-但你还没有证明他永远如此。
+但这些观察并没有证明他永远如此。
 
 数学家对黎曼猜想也会这样做。他们可以写：
 
@@ -257,27 +259,25 @@ draft: true
 
 ### 例子 B：P ≠ NP——密码学建立在计算困难性之上
 
-假设你造了一把密码锁。
+假设一把密码锁的设计足够复杂，连最快的计算机也需要很长时间才能试出密码。
 
-你认为全世界最快的计算机也需要非常久才能试出密码。
+这样的锁可以用来保护秘密。
 
-于是你用这把锁保护秘密。
-
-但严格来说，你没有证明永远不会有人发明一种超级聪明的开锁方法。
+但严格来说，这并不等于已经证明，永远不会出现一种更高效的开锁方法。
 
 现代密码学的很多设计就是建立在某些计算问题难以解决的假设上。
 
-不过必须注意：**P ≠ NP 本身不足以证明现有密码系统安全。** 实际密码系统需要更具体、更强的安全假设。
+不过需要区分：**P ≠ NP 本身不足以证明现有密码系统安全。** 实际密码系统需要更具体、更强的安全假设。
 
 ### 例子 C：纳维–斯托克斯——没证明一切，也可以先造飞机
 
-<figure class="wide-figure"><img src="./img/wind-tunnel.png" alt="飞机与围绕机身流动的气流流线示意图" loading="lazy"><figcaption>工程师利用气流模型与实验来研究飞机的空气动力学表现。</figcaption></figure>
+<figure class="wide-figure"><img src="https://img.harkerx.com/millennium-problems/wind-tunnel.png" alt="飞机与围绕机身流动的气流流线示意图" loading="lazy"><figcaption>工程师利用气流模型与实验来研究飞机的空气动力学表现。</figcaption></figure>
 
 这可能是最容易理解的例子。
 
-想象飞机工程师说：
+飞机工程的实际情况是：
 
-> 我们还没有证明这套流体方程在所有允许的情况下都不会出现数学问题，但在我们研究的具体条件下，已经能通过实验、数学分析和计算来预测空气流动。
+> 即使尚未证明这套流体方程在所有允许的情况下都不会出现数学问题，在特定研究条件下，仍然可以通过实验、数学分析和计算来预测空气流动。
 
 于是工程师照样可以设计飞机。
 
@@ -287,18 +287,8 @@ draft: true
 
 **科学模型可以在适用范围内有效，而数学家想要的证明，是对命题所说的全部情况都成立的严格保证。**
 
-## 五、2026 年有两个特别重要的新进展
 
-<div class="news-card">
-  <div class="news-item"><div class="news-icon" aria-hidden="true">≈</div><div><strong>2026 年 9 月 11 日：纳维–斯托克斯问题</strong><p>克雷数学研究所发布声明，表示这一难题看来已经获得解决，但仍需要按照程序检查、理解和确认新的证明。</p><p class="source-link"><a href="https://www.claymath.org/news/navier-stokes-announcement/">来源：Clay 官方声明</a></p></div></div>
-  <div class="news-item"><div class="news-icon" aria-hidden="true">ζ</div><div><strong>2026 年 11 月 20—21 日：黎曼猜想</strong><p>数学家 Levent Alpöge 宣布与 AI 系统 Claude 合作找到了证明，另有独立声明出现。11 月 21 日，Lean FRO 与 Mathlib Initiative 宣布独立检查了其形式化证明。尽管如此，克雷研究所的正式获奖认定程序并未完成，不能把“通过形式化检查”与“奖金已正式授予”混为一谈。</p><p class="source-link"><a href="https://www.theguardian.com/technology/2026/nov/21/anthropic-riemann-hypothesis-solved-claude-ai">来源：The Guardian，2026-11-21</a></p></div></div>
-</div>
-
-所以，按克雷研究所目前的**正式分类**，更准确的描述仍是：**一个已正式解决，两个出现重大新证明进展，其他仍未解决。** 这不等于三个已经完成最终认定。
-
-> **时效说明**：以上为 2026 年 11 月 21 日的状态快照。这两道问题的进展非常新，后续可能更新；发布或转载时建议再次查看[克雷数学研究所的官方页面](https://www.claymath.org/millennium-problems/)。
-
-## 六、最后，用七句话记住这七大难题
+## 五、七大难题的七句话概括
 
 1. **庞加莱**：怎样判断一个空间本质上是不是球？
 2. **P vs NP**：检查答案容易，找到答案也一定容易吗？
@@ -308,10 +298,10 @@ draft: true
 6. **霍奇**：某些复杂几何结构能不能由代数方程描述的部分组合出来？
 7. **BSD**：能不能通过一个特殊函数判断椭圆曲线上有多少独立的有理数点？
 
-最后我想分享一个数学里很有意思的观念：
+数学中有个重要的观念：
 
 **“看起来永远正确”和“已经证明永远正确”，是两件完全不同的事。**
 
-你可以检查一个猜想 1 万亿次，每次都是对的，但只要还有无穷多个情况没有检查，它就可能在某个特别遥远的地方失败。
+一个猜想即使检查了 1 万亿次，每次都成立，只要还有无穷多个情况没有检查，就仍然可能在某个尚未检查到的地方失败。
 
 这就是为什么七大难题如此困难，也如此重要。

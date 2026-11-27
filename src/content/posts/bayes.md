@@ -5,6 +5,7 @@ description: 通过人脸识别误报、职场判断、风险投资和推荐算�
 categories: [Mathematics]
 tags: [Bayesian-Theorem, Probability, Statistics]
 slug: bayes
+cover: /img/covers/bayes.png
 draft: false
 reprint: true
 source: https://www.zhihu.com/question/585631721/answer/2029876683273142552

@@ -1,11 +1,12 @@
 ---
-title: 杠杆讲解
+title: 对杠杆的一些想法
 date: 2026-11-15
-description: 你他妈傻逼吧操
+description: 把本金分成多份，每次只用一份开杠杆仓位。如果价格先跌后涨，这和一次买入现货有什么区别？用一个简化模型讨论反弹收益和本金耗尽的风险。
 categories: [Thought]
-tags: [Finance]
-slug: leverage
-draft: true
+tags: [Finance, Leverage, Risk-Management]
+slug: leverage-idea
+cover: /img/covers/leverage-idea.png
+draft: false
 ---
 
 假设一个你长期看好的标的现在价格是x，你有y的（闲置）资金，最高能持仓z*y的资金，比如z可以设置为100，如何控制风险收益比？

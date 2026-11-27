@@ -58,27 +58,7 @@ export default defineSolitudeConfig({
     search: { enable: true },
     page: { about: { enable: true }, links: { enable: true } },
     hometop: {
-      enable: true,
-      recommendList: [
-        {
-          title: "从零开始搭建个人博客",
-          url: "/zh/p/blog/",
-          cover: "/img/covers/blog.png",
-          label: "Experience",
-        },
-        {
-          title: "史上最全翻墙教程",
-          url: "/zh/p/vpn/",
-          cover: "/img/covers/vpn.png",
-          label: "Technologies",
-        },
-        {
-          title: "VSCode的安装及环境配置",
-          url: "/zh/p/vscode/",
-          cover: "/img/covers/vscode.png",
-          label: "Experience",
-        },
-      ],
+      enable: true
     },
     aside: {
       my_card: {

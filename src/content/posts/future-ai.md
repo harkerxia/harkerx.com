@@ -5,7 +5,7 @@ description: 从电力革命到 AI Agent：当认知劳动像体力劳动一样�
 categories: [Thought]
 tags: [AI, Agent, Future]
 slug: future-ai
-draft: true
+draft: false
 cover: /img/covers/future-ai.png
 ---
 
