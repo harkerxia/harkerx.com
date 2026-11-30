@@ -41,7 +41,7 @@ const categories = taxonomy(posts, 'categories');
         id={`category-${c.name}`}
         data-default-order={i + 2}
       >
-        <a href={url(c.path)}>{c.name}</a>
+        <a href={url(c.path)}><I18n text={c.name} /></a>
       </div>
     ))}
   </div>

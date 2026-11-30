@@ -3,7 +3,7 @@ translationOf: blog
 title: Building a Personal Blog from Scratch
 description: A detailed walkthrough of building a personal blog from scratch.
 draft: false
-sourceRevision: d42cda05992f1069dcc93ebd2dfc67f14cdfc78a8de046219af4a7bceb0580bf
+sourceRevision: 0f53cb4e181fa0177a23484eb9c0aa06a4b7103815a632cd0a24e9b2b5aa1792
 ---
 
 **This tutorial walks through how to build a personal blog from scratch.**

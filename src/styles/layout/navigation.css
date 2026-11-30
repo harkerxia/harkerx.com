@@ -194,8 +194,14 @@
   color: var(--efu-white);
 }
 
-#page-header #nav #nav-right .language-switch-trigger:hover {
+#page-header #nav #nav-right .language-switch-trigger:is(:hover, :focus-visible) {
+  background: var(--efu-lighttext);
+  color: var(--efu-nav-hover-text);
+}
+
+.post #page-header:not(.nav-fixed) #nav #nav-right .language-switch-trigger:is(:hover, :focus-visible) {
   background: var(--efu-white-op);
+  color: var(--efu-white);
 }
 
 #page-header #nav #nav-right .language-switch-trigger:focus-visible {
@@ -457,7 +463,7 @@
   > .menus_items
   > .menus_item:hover
   > .site-page {
-  background: var(--efu-none);
+  background: var(--efu-white-op);
   box-shadow: none;
   color: var(--efu-white);
 }
@@ -771,7 +777,7 @@
 }
 
 #nav .menus_items .menus_item:hover > .site-page {
-  background: var(--efu-main);
+  background: var(--efu-lighttext);
   color: var(--efu-nav-hover-text);
   box-shadow: var(--efu-shadow-main);
 }
@@ -1132,12 +1138,6 @@
   background-color: var(--efu-lighttext);
 }
 
-@media screen and (width >= 768px) {
-  .nav-fixed #nav .menus_item:hover > a.site-page {
-    background-color: var(--efu-main);
-  }
-}
-
 .post .post-bg .back-home-button {
   color: var(--efu-white);
 }
@@ -1243,7 +1243,7 @@
 @media screen and (width >= 768px) {
   .page .menus_item:hover > a.site-page {
     color: var(--efu-nav-hover-text) !important;
-    background: var(--efu-main);
+    background: var(--efu-lighttext);
     box-shadow: var(--efu-shadow-main);
   }
 }

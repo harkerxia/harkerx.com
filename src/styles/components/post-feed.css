@@ -640,6 +640,38 @@
   gap: 0.5rem;
 }
 
+#sidebar #sidebar-menus .more-tags-btn {
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  min-height: 40px;
+  margin: 12px 16px 16px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--efu-radius-pill);
+  background: var(--efu-card-bg);
+  box-shadow: none;
+  line-height: 1.4;
+  font-weight: 500;
+  transition: background var(--efu-motion-fast), color var(--efu-motion-fast), border-color var(--efu-motion-fast);
+}
+
+#sidebar #sidebar-menus .more-tags-btn:is(:hover, :focus-visible) {
+  background: var(--efu-theme-op);
+  border-color: var(--efu-lighttext);
+  color: var(--efu-lighttext);
+}
+
+#sidebar #sidebar-menus .more-tags-btn:focus-visible {
+  outline: 2px solid var(--efu-lighttext);
+  outline-offset: 3px;
+}
+
+#sidebar #sidebar-menus .more-tags-btn > i {
+  font-size: 10px;
+}
+
 #sidebar #sidebar-menus .card-tag-cloud a {
   color: var(--efu-fontcolor);
   padding: 2px 8px 2px 12px;

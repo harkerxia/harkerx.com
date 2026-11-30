@@ -37,7 +37,7 @@ cover: /img/covers/vpn.png
 <a id="what"></a>
 
 ### 什么是VPN？
-VPN全称为"Virtual Private Network"，翻译过来也就是虚拟网络连接。那么，虚拟网络连接是什么呢？
+VPN全称为"Virtual Private Network"，中文通常称为“虚拟专用网络”。那么，虚拟专用网络是什么呢？
 
 想象一下，你在北京，你想去美国旅游。但是，两地之间的距离太遥远了，就算坐飞机也需要一两天。你坐上了飞机，坐着坐着，突然出现一道空气墙拦住你的去路。这时候，该怎么办呢？
 
@@ -140,12 +140,16 @@ VPN全称为"Virtual Private Network"，翻译过来也就是虚拟网络连接�
 
 ## 3. 其它VPN
 
+<a id="aoxvpn"></a>
+
 ### AoxVPN
 **推荐等级：⭐️⭐️⭐️⭐️⭐️**
 
 **官网：[https://aoxvpn.com/](https://aoxvpn.com/)**
 
 我以前经常使用这款VPN，免费，速度快，没广告。但是后来有广告而且非VIP节点数量减少了。不过这在免费VPN中依旧是相当不错的。
+
+<a id="freegate"></a>
 
 ### Freegate
 **推荐等级：⭐️⭐️⭐️⭐️**
@@ -154,12 +158,16 @@ VPN全称为"Virtual Private Network"，翻译过来也就是虚拟网络连接�
 
 自由门应该比较大众，很绿色，只有简简单单的exe文件加一些配置文件，但是有时可能会连接不上。
 
+<a id="greenhub"></a>
+
 ### Greenhub
 **推荐等级：⭐️⭐️⭐️**
 
 **官网：[https://greenhubtx.ga/](https://greenhubtx.ga/)**
 
 同学推荐的VPN，不开VIP节点数量有点少，不是很稳定。
+
+<a id="lantern"></a>
 
 ### Lantern
 **推荐等级：⭐️**

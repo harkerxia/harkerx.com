@@ -60,7 +60,7 @@ cover: /img/covers/blog.png
 
 <a id="need"></a>
 
-### 3. 搭建个人博客需要什么？
+### 2. 搭建个人博客需要什么？
 1. 电脑
 2. 手机
 3. 网络
@@ -100,7 +100,7 @@ npm install webpack -g ：
 
 <a id="git"></a>
 
-# 1. 安装Git
+# 2. 安装Git
 <a id="whatgit"></a>
 
 ### 1. 什么是Git

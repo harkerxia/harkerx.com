@@ -3,7 +3,7 @@ translationOf: vpn
 title: A Comprehensive Guide to VPNs and Bypassing Internet Censorship
 description: An introduction to VPNs, bypassing internet censorship, and several related tools.
 draft: false
-sourceRevision: 7a40485c57281a56ce232557e04e4cf6086cd3824dffdf14d83005fd2e0b53d5
+sourceRevision: 31e2f17216eca5d06470755cca3110dca6fec8648d8e18cf7396ebd9bdd2956d
 ---
 
 **This guide introduces VPNs, explains what it means to bypass internet censorship, and walks through several ways to do it.**
@@ -152,6 +152,8 @@ Select a server with low, stable latency and press **Enter** to activate it. Rig
 
 ## 3. Other VPN Tools
 
+<a id="aoxvpn"></a>
+
 ### AoxVPN
 
 **My rating: ⭐️⭐️⭐️⭐️⭐️**
@@ -159,6 +161,8 @@ Select a server with low, stable latency and press **Enter** to activate it. Rig
 **Website: [https://aoxvpn.com/](https://aoxvpn.com/)**
 
 I used this VPN frequently in the past. It was free, fast, and initially had no ads. Later, ads appeared and the number of non-VIP servers decreased. Even so, I still considered it a decent option among free VPNs.
+
+<a id="freegate"></a>
 
 ### Freegate
 
@@ -168,6 +172,8 @@ I used this VPN frequently in the past. It was free, fast, and initially had no 
 
 Freegate is fairly well known. It is portable and consists of a simple executable plus a few configuration files, although it sometimes fails to connect.
 
+<a id="greenhub"></a>
+
 ### Greenhub
 
 **My rating: ⭐️⭐️⭐️**
@@ -175,6 +181,8 @@ Freegate is fairly well known. It is portable and consists of a simple executabl
 **Website: [https://greenhubtx.ga/](https://greenhubtx.ga/)**
 
 A classmate recommended this VPN to me. Without a VIP subscription, the server selection was limited, and I found the connection somewhat unstable.
+
+<a id="lantern"></a>
 
 ### Lantern
 

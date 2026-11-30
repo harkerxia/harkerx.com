@@ -3,7 +3,7 @@ translationOf: bayes
 title: "An Intuitive Explanation of Bayes' Theorem"
 description: "An accessible introduction to Bayes' theorem, prior and posterior probabilities, with examples from facial recognition, workplace decisions, venture capital, and recommendation systems."
 draft: false
-sourceRevision: ef75c70abe9c9396d9ce09a9ae2d4a2918581a1ce85a484441a73fcb7574ec87
+sourceRevision: 99e4609cd1c5cd965fdff4a288193da0734529921173eac2b97d09c2726866f7
 ---
 
 Translated from the [original Chinese article on Zhihu](https://www.zhihu.com/question/585631721/answer/2029876683273142552).
@@ -68,11 +68,9 @@ The second possibility takes more effort. If Wang is a reliable employee, how li
 
 All the pieces are now on the table. Wang's prior probability of being unreliable was only 20%. Even though an unreliable person has a high probability of lateness, multiplying by that small base rate produces a limited contribution. The reliable category starts with an 80% base rate. Although reliable employees are less likely to be late, that larger starting population matters.
 
-Considering his record and the weather together, a manager may still conclude that Wang is probably reliable and that this incident was an exception. The original example describes the posterior as a shift from 20% to about 25% unreliability. One late arrival does not automatically justify dismissing him.
+Considering his record and the weather together, a manager may still conclude that Wang is probably reliable and that this incident was an exception. After the Bayesian update, the probability that he is unreliable rises from 20% to about 36.8%. One late arrival does not automatically justify dismissing him.
 
-> Translation note: With the stated assumptions, the calculation is actually 0.20 × 0.70 / (0.20 × 0.70 + 0.80 × 0.30), or about 36.8%. Wang is still more likely to be reliable. The 25% figure is retained above to identify the original example's arithmetic discrepancy.
-
-But suppose it keeps happening. Over the next week, in clear weather and normal traffic, Wang arrives late three more times. Each incident is new evidence. The previous posterior becomes the starting point for the next update. Repeated lateness without an external explanation becomes increasingly unlikely for a dependable employee. Eventually, confidence in his reliability falls sharply. A manager might conclude that his attitude has changed or that something else is taking his attention, and arrange a serious conversation or let him go.
+But suppose it keeps happening. Over the next week, in clear weather and normal traffic, Wang arrives late three more times. Each incident is new evidence. The updated estimate of about 36.8% becomes the starting point for the next update. Repeated lateness without an external explanation becomes increasingly unlikely for a dependable employee. Eventually, confidence in his reliability falls sharply. A manager might conclude that his attitude has changed or that something else is taking his attention, and arrange a serious conversation or let him go.
 
 At a mathematical level, observing behavior and building or losing trust can be understood as repeated Bayesian updating. We collect small pieces of evidence and continually revise our views of other people.
 
@@ -80,7 +78,7 @@ This perspective also makes some internet reactions look immature. People someti
 
 Now move from workplace relationships to the business world and consider how Bayesian thinking can inform investment decisions.
 
-Many people treat business and investing like a single gamble. They find a promising trend, go all in, and imagine either instant wealth or complete ruin. Sophisticated investors make repeated decisions as evidence arrives.
+Many people treat business and investing like a single gamble. They find a promising trend, go all in, and imagine either instant wealth or complete ruin. The most sophisticated investors subject each move to rigorous Bayesian reasoning.
 
 Consider venture capital. Leading investment firms see countless business plans. A recent graduate might pitch an app that will supposedly transform an industry and earn billions. What goes through an investor's mind?
 
@@ -108,9 +106,9 @@ Bayesian thinking can also help identify scams. Many schemes become easier to qu
 
 A particularly counterintuitive point is the need to consider the alternative case.
 
-Consider consultants who sell management systems to business owners. They point to several companies with revenues in the billions and claim that those companies succeeded because they used the consultant's management approach or preferred corporate culture. Owners see those prominent examples and pay enormous consulting fees.
+Consider consultants who sell management systems to business owners. They point to several companies with revenues exceeding RMB 10 billion and claim that those companies succeeded because they used the consultant's management approach or preferred corporate culture. Owners see those prominent examples and pay enormous consulting fees.
 
-A Bayesian-minded owner would challenge the argument.
+A business owner who understood Bayes' theorem might feel like walking up and giving that supposed guru a couple of slaps.
 
 What the consultant has shown is that the management system is common among companies that are already highly successful. That observation may be true.
 
@@ -120,9 +118,9 @@ A thorough survey might reveal that many struggling small and medium-sized busin
 
 A practice can be common among both successful and unsuccessful companies. All business owners drink water, but seeing Tencent's founder Ma Huateng drink water would hardly establish drinking water as the secret of founding Tencent. The consultant's examples suffer from survivorship bias. The much larger denominator has been hidden.
 
-The same pattern appears in videos promising overnight wealth, dramatic weight loss, or effortless solutions to family conflict. They showcase isolated successes. Ask how many people paid for the same course, followed the same instructions, and failed. Including that denominator may reveal that the supposedly miraculous method has a very low success rate.
+The same pattern appears in videos promising overnight wealth, losing dozens of jin in three months, or effortlessly resolving conflicts between mothers-in-law and daughters-in-law. They showcase isolated cases of people who followed a method and succeeded. Ask how many people paid for the same course, followed the same instructions, and failed completely. Include those failures in the denominator, and the supposedly miraculous method might have a success rate below 5%, perhaps even worse than experimenting on your own. A jin is half a kilogram.
 
-This raises another question. If Bayesian thinking is so useful, why do so many people still fall into unthinking enthusiasm and endless arguments? Bayesian updating also helps explain why arguing online so often achieves little.
+This raises another question. If Bayesian thinking is so useful, why do so many people still fall into unthinking enthusiasm and endless arguments? Bayes' theorem itself offers an explanation, even a mathematical argument for why debating people online can be such a foolish use of time.
 
 Two groups may be furiously debating children's nutrition or a celebrity scandal. Someone who considers themselves rational may think that gathering authoritative data and presenting objective evidence will surely persuade the other side.
 
@@ -136,7 +134,7 @@ In the mathematics, multiplying by zero still produces zero. Where a Bayesian up
 
 A committed argumentative person may therefore dismiss every unfavorable observation as fabricated news or paid propaganda. Their defenses shut off the route by which evidence could change their belief.
 
-A Bayesian thinker should avoid absolute certainty and leave room, however small, for an unexpected possibility. Even an extremely well-supported belief should remain open to revision if genuinely overturning evidence appears.
+A Bayesian thinker should avoid absolute certainty and leave even an apparently absurd possibility a small amount of room. In other words, avoid assigning a prior probability of exactly zero or one. Even if I am completely convinced that the Earth is round, I would leave a tiny question open in my mind. What if all the satellite photographs were fabricated by some extraordinarily advanced civilization? That possibility might be vanishingly small, but allowing for it means that genuinely overturning evidence could still restart my reasoning and let me accept a new reality.
 
 When someone speaks only in absolutes, arguing may consume time and emotional energy without changing anything. The comparison here is to entering more data into a computer that has stopped responding.
 
@@ -156,9 +154,9 @@ Facial recognition alarms, recommendation feeds, staged venture investments, wor
 
 Why, then, do many people still find this way of thinking difficult after centuries of development?
 
-Consider human evolutionary history.
+Consider humanity's harsh evolutionary history. Our brains are, by instinct, resistant to Bayesian thinking.
 
-Imagine an ancestor hunting on a dangerous grassland. Nearby bushes suddenly shake. A mathematically gifted hunter stops to estimate whether an animal, the wind, or a rabbit is responsible. They decide that danger is less likely and walk closer to investigate.
+Imagine our ancestors hunting naked on the African savannah hundreds of thousands of years ago. Nearby bushes suddenly shake. One hunter happens to be a mathematical genius and stops to calculate. Based on the distribution of predators in the area, they estimate a 5% probability of a tiger, 60% of wind, and 25% of a passing rabbit. They conclude that danger is relatively unlikely and decide to walk closer to investigate.
 
 If a predator really does emerge, that hunter may never pass on their genes.
 
@@ -172,4 +170,4 @@ I suggest pausing for thirty seconds when confronted with sensational news, a pe
 
 Before reacting, work through three steps. First, set aside the rhetoric and identify the base rate. Second, ask whether the offered evidence would also appear if the opposite explanation were true. Third, keep conclusions open to revision and adjust them when reliable data conflicts with expectations.
 
-This can feel unnatural. With deliberate practice, however, the habit can compound. Events become less strictly black and white and more a shifting range of probabilities. The aim is to judge uncertainty more carefully amid noise and emotional pressure. That is the value of Bayes' theorem.
+This can feel unnatural. With deliberate practice, however, the habit can compound. Events become less strictly black and white and more a shifting range of probabilities. Eventually, instead of being easily swept along by emotion, you may become an observer who can remain rational amid confusion and noise. That is the most precious gift Bayes' theorem has left humanity.

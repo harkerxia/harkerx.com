@@ -6,18 +6,32 @@ draft: false
 sourceRevision: abf2089cd7f4241f7613383bf308e10549d3fb8e270068cbfd41f305dd98b1b0
 ---
 
-Suppose I like an asset at today's price, but I can imagine it falling by half, or even to an eighth of that price, before it recovers. It could also go straight to five or ten times its price. Buying spot with all my spare cash gives me the exposure I want, but leaves me with nothing to buy a dip. Could leverage give me the same initial exposure while keeping some cash in reserve?
+Suppose an asset I am optimistic about over the long term currently costs x. I have y in spare cash and can take a position worth up to z × y, where z might be 100. How could I manage the balance between risk and return?
 
-Imagine dividing the cash into 100 equal parts. I put one part into a long position at 100× leverage and set the other 99 aside. If the price rises immediately, my position makes roughly the same amount as an all-in spot purchase, before costs. Most of my cash is still in reserve.
+The price could fall to x/2 or x/8, or it might rise straight to 5x or 10x. Given that I believe in it over the long term, could I use the same capital to earn more than an all-in spot purchase while managing drawdowns and potential gains?
 
-Now suppose a 1% decline wipes out that first part. In this model, I immediately open another long with the next part at the new, lower price. If the price rebounds, this position gives me exposure to more units of the asset, though its gains first have to cover what I lost on earlier attempts.
+I am afraid of missing out and want exposure equivalent to investing all my cash, or some other amount I choose. But what happens if the price falls? Buying spot with everything leaves nothing to buy the dip. Could leverage let me keep some cash in reserve and retain useful options during a decline?
 
-There is an interesting limit here. With `z` equal parts and `z` times leverage, each liquidation occurs at a fraction `1 − 1/z` of the previous entry price. After `z` consecutive liquidations, the price is `(1 − 1/z)^z` times its starting price. As the number of parts grows, that fraction approaches `1/e`, or about 36.8%. That means a fall of about 63.2% can exhaust the entire reserve. At that point, even a full recovery does me no good.
+For comparison, imagine investing all y at price x. The asset might then crash or take off. Is there a better way to manage that exposure with the money already available?
 
-Three things could go wrong:
+One interesting number is 1/e. If z is 100, divide the capital into 100 equal parts. Use 1% at a time to open a position at 100× leverage, obtaining the same initial exposure as investing all y in spot. If the price immediately rises, that exposure produces roughly the same gain, while most of the cash remains available.
 
-1. The asset could eventually recover, but only after a drawdown deep enough to wipe me out. Fewer entries at lower leverage would give each position more room to survive.
-2. My original judgment could be wrong. If the asset keeps losing value, changing how I enter the position cannot fix that.
-3. I assume I can reopen at the liquidation price every time. A fast rebound could make me miss that entry. Fees and financing costs also add up with each attempt, and the extreme leverage used to explore the limit may not even be available.
+If a 1% fall liquidates that first part, immediately use the next 1% to reopen the same direction at 100× leverage, or perhaps a lower leverage. Repeat if it is liquidated again. There are 100 portions to work with. If one survives the decline and the price returns to its starting level or begins a large rally, that position could produce a substantial gain.
 
-That is the trade I wanted to understand. Keeping cash in reserve could let me buy more exposure ahead of a V-shaped recovery. The price is the possibility of losing everything before the recovery arrives. That is why I framed the example around money I could afford to lose.
+As the number of portions grows toward infinity, the limit involves 1/e. In this simplified model, after z consecutive liquidations the price is x × (1 − 1/z)^z, approaching x/e, or about 36.8% of the original price. That corresponds to a decline of about 63.2%. If a recovery begins before the reserve is exhausted, the lower entry may offer an advantage over buying spot at x. If the decline goes far enough to exhaust every portion, the entire principal is lost.
+
+For now, I am setting aside oscillation and assuming sufficient liquidity and continuous execution. A liquidated position is immediately replaced at the liquidation price. That assumption avoids repeatedly reopening only after the price has already bounced. Real-world complications are being left out so that the model can be explored.
+
+The main risks are:
+
+1. The asset is so volatile that it falls far enough from x to exhaust all the capital, leaving no position to benefit from a later recovery.
+2. The original investment thesis is wrong, perhaps because the fundamentals deteriorate. The price keeps falling and never returns to its starting point.
+3. Real-world frictions matter. Leverage of 10,000× is generally unavailable, though such an extreme can still serve as a modeling assumption. At 100× leverage, each attempt uses 1% of the original capital, and high entry fees can cause severe cumulative losses. Financing costs also matter. This is mainly a thought experiment.
+
+The first two risks alone are substantial. That is why I frame the example around spare money whose complete loss would not affect everyday life.
+
+The first risk could be explored by reducing the number of portions, using spot or lower leverage, and allowing each position to withstand a larger drawdown.
+
+The second risk has no such remedy. If the direction is wrong, changing the position structure cannot rescue the thesis. Once the right elevator has been chosen, the remaining discussion is about how to optimize the ride, whether by doing push-ups inside it or simply leaning against the wall. I still think this line of inquiry could apply fairly broadly.
+
+The idea is to introduce outside financing through a sequence of leveraged positions, accept the extreme tail risk of losing the entire principal, and seek additional convexity in the payoff from a V-shaped recovery after a moderate or deep pullback.

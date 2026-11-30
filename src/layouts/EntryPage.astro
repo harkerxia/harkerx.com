@@ -343,12 +343,12 @@ const commentsEnabled = pageCommentsEnabled(type, p.comment);
                 <I18n k={route.titleKey} text={route.title} />
               </h1>
               <div class="category-lists">
-                <div class="tag-cloud-list is-center">
+                <div class:list={["tag-cloud-list is-center", { "tag-cloud-list--compact": route.taxonomy === "tags" }]}>
                   {taxonomy(posts, route.taxonomy!).map((group) => (
-                    <a href={url(group.path)} title={group.name}>
+                    <a href={url(group.path)} title={group.name} data-i18n-title-text={route.taxonomy === "categories" ? group.name : undefined}>
                       <span class="tags-punctuation tw:[span&]:flex tw:[span&]:items-center tw:[#post_.post-tools-right_.tag\_share_.post-meta\_\_tag-list_.post-meta\_\_tags_span&]:flex tw:[#post_.post-tools-right_.tag\_share_.post-meta\_\_tag-list_.post-meta\_\_tags_span&]:items-center">
                         <i class="solitude fas fa-hashtag" />
-                        {group.name}
+                        <span class="taxonomy-name">{route.taxonomy === "categories" ? <I18n text={group.name} /> : group.name}</span>
                         <span class="tagsPageCount tw:[span&]:text-center">
                           {group.posts.length}
                         </span>

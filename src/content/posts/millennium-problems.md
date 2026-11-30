@@ -3,7 +3,7 @@ title: "千禧年七大数学难题：小学生也能听懂的讲解"
 date: 2026-11-21
 description: 用苹果、甜甜圈、迷宫和水流等直观比喻，介绍千禧年七大数学难题的核心问题、解决状态，以及猜想、证明与实际应用之间的区别。
 categories: [Mathematics]
-tags: [Millennium-Problems, Number-Theory, Topology, Computational-Complexity, Mathematical-Physics]
+tags: [Millennium-Problems, Number-Theory, Topology]
 cover: /img/covers/millennium-problems.png
 draft: false
 ---

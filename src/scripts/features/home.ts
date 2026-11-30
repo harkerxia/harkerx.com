@@ -1,5 +1,6 @@
 import { Solitude } from '../core/api';
 import { lifecycle } from '../core/lifecycle';
+import { normalizeUiLocale, siteText } from '../../lib/ui-language';
 export const showTodayCard = () => {
   const el = document.getElementById('todayCard');
   const topGroup = document.querySelector<HTMLElement>('.topGroup');
@@ -244,7 +245,8 @@ export const initHomeCenter = () => {
     titleLink.textContent = selected.dataset.title || '';
     titleLink.lang = selected.dataset.articleLocale || document.documentElement.lang;
     titleLink.href = selected.dataset.link || '';
-    titleTag.textContent = selected.dataset.label || '';
+    titleTag.dataset.i18nText = selected.dataset.label || '';
+    titleTag.textContent = siteText(titleTag.dataset.i18nText, normalizeUiLocale(document.documentElement.dataset.uiLanguage));
     container.style.setProperty('--current-theme', color);
     container.style.setProperty('--current-theme-op', colorOp);
     container.style.setProperty('--current-theme-op-deep', colorDeep);

@@ -32,7 +32,7 @@ const { count, minutes } = readingStats(post.body ?? '');
             class="post-meta-categories tw:[.post_#post-info_#post-firstinfo_.meta-firstline_span.post-meta-categories_a&]:flex"
             href={url(termPath('categories', p.categories[0]))}
           >
-            {p.categories[0]}
+            <I18n text={p.categories[0]} />
           </a>
         </span>
       )}

@@ -146,7 +146,7 @@ Someone with no knowledge of physics is unlikely to suddenly propose a new physi
 
 Why, then, assume that AI cannot think or produce inspiration? If a model can command knowledge far beyond any individual's and search, reason, experiment, and verify across fields, it too can discover connections in an enormous space of possibilities.
 
-Even leading theoretical research cannot automatically guarantee permanent human safety.
+Even work at the forefront of theoretical research cannot automatically guarantee that human jobs will remain secure forever.
 
 We once admired physical strength, yet even the strongest person cannot compete with an excavator in earthmoving. Today we admire intelligence, talent, and creativity. We may be repeating the same faith once placed in muscle.
 

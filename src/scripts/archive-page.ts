@@ -1,7 +1,7 @@
 import { navigate } from 'astro:transitions/client';
 import { pageControls, pageRange } from '../lib/pagination';
 import { getArticlePresentation } from './core/article';
-import { normalizeUiLocale, uiText, type UiLocale } from '../lib/ui-language';
+import { normalizeUiLocale, siteText, uiText, type UiLocale } from '../lib/ui-language';
 /** Browser behavior preserved from Solitude Hugo; typed boundary: core/api.ts. */
 const SAFE_ARCHIVE_PROTOCOLS = new Set(['http:', 'https:']);
 const resolveArchivePostUrl = (value: unknown) => {
@@ -232,14 +232,14 @@ export const archivePageController = (() => {
       const meta = createElement('div', 'archive-page-item-meta');
       const date = createElement('time', 'archive-page-item-date', post.dates[locale]);
       date.dateTime = post.date;
-      meta.append(
-        createElement(
-          'span',
-          'archive-page-item-category',
-          post.primaryCategory || this.labels.uncategorized,
-        ),
-        date,
+      const category = createElement(
+        'span',
+        'archive-page-item-category',
+        post.primaryCategory ? siteText(post.primaryCategory, locale) : uiText('uncategorized', locale),
       );
+      if (post.primaryCategory) category.dataset.i18nText = post.primaryCategory;
+      else category.dataset.i18n = 'uncategorized';
+      meta.append(category, date);
       main.append(title, language, meta);
       const arrow = createElement('div', 'archive-page-item-arrow');
       const arrowIcon = createElement('i', 'solitude fas fa-chevron-right');

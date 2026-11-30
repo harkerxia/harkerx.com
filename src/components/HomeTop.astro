@@ -2,7 +2,7 @@
 import { cfg, config, t, url } from '../lib/site';
 import { defaultPostCover, postThumbnail } from '../lib/article-ui';
 import { contentPath, legacyPostPath, postIdentity, getArticleVersions, selectArticleVersions, type Post } from '../lib/content';
-import { normalizeUiLocale } from '../lib/ui-language';
+import { normalizeUiLocale, siteText } from '../lib/ui-language';
 interface Props {
   posts: Post[];
 }
@@ -98,7 +98,7 @@ const first = items[0];
           </a>
           <div class="home-center-title-tag tw:flex tw:items-center">
             <i class="solitude fas fa-star" />
-            <span>{first.label}</span>
+            <span data-i18n-text={first.label}>{siteText(first.label, normalizeUiLocale(config.locale))}</span>
           </div>
           <div class="home-center-indicators" aria-label={t('recommendations')} data-i18n-aria-label="recommendations">
             {items.slice(0, 5).map((_, i) => (
