@@ -126,7 +126,7 @@ span.tags-punctuation i {
 @media screen and (width < 768px) {
   .post .article-container {
     --post-prose-font-size: 0.8rem;
-    padding: 12px 24px 12px;
+    padding: 8px 18px 8px;
   }
 }
 

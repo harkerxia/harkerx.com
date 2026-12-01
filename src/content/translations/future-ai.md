@@ -3,7 +3,7 @@ translationOf: future-ai
 title: "Some Thoughts on a Future Shaped by AI"
 description: "From electrification to AI agents, a reflection on the industrialization of cognitive labor, the jobs it could displace, and who might capture the profits."
 draft: false
-sourceRevision: 99384cb47c701e128d7f50719c0b6318b9194994b7498f7cb633db5621d20bcf
+sourceRevision: 5c9aaf320b733c35bbc1358df742b02eb4e1018d57795b787c3b57de720c2e11
 ---
 
 If I had to choose a historical parallel for AI, I would choose **electricity**.
@@ -95,18 +95,6 @@ A traditional software company's production chain looks roughly like this.
 People pass information, carry out tasks, and check results at every stage. The company employs an entire assembly line made of people.
 
 Agents aim to automate the assembly line itself.
-
-```mermaid
-flowchart TD
-    H[A few people define goals and acceptance criteria] --> P[Planning agent]
-    P --> C[Coding agent]
-    C --> T[Testing agent]
-    T -- Fail --> C
-    T -- Pass --> D[Deployment agent]
-    D --> O[Operations and monitoring agent]
-    O -- Feedback and iteration --> P
-    O --> R[Human review of critical results]
-```
 
 One agent plans, another codes, and another runs tests. Failed work is automatically revised. Completed work is deployed, monitored, and improved. Humans define direction, authorize actions, and take responsibility at a few key points.
 

@@ -3,7 +3,7 @@ translationOf: millennium-problems
 title: "The Seven Millennium Prize Problems, Explained Simply"
 description: An accessible guide to the seven Millennium Prize Problems, using everyday analogies to explain their status and the difference between conjecture, proof, and application.
 draft: false
-sourceRevision: 6e02bc185848e8654e5ee146d1f004d1c48c25091fcb6c93449adc43888d675f
+sourceRevision: 3480467471be0d5eaee3fd1eba226e7c32ae5f844c1f135ec1265fad69d0909e
 ---
 
 # The Seven Millennium Prize Problems, Explained Simply
@@ -30,18 +30,7 @@ Strictly speaking, because the calendar has no year zero, the third millennium b
 
 On May 24, 2000, the [Clay Mathematics Institute](https://www.claymath.org/millennium-problems/) announced seven particularly important mathematical problems, offering US$1 million for each solution: US$7 million in total.
 
-## 2. How Many Have Been Solved?
-
-As of **November 21, 2026**, **one problem is officially listed as solved; the other six have not received final official recognition as solved**.
-
-<figure class="status-figure">
-  <img src="https://img.harkerx.com/millennium-problems/status-progress.svg" alt="Official status of the seven Millennium Prize Problems: one of seven officially solved; six not officially recognized as solved" loading="lazy">
-  <figcaption>Official status follows the Clay Mathematics Institute's classification. Progress toward a proof and official recognition are distinct.</figcaption>
-</figure>
-
-The seven problems can be approached in order from the more intuitive to the more abstract.
-
-## 3. Simple Explanations of the Seven Problems
+## 2. Simple Explanations of the Seven Problems
 
 ### 1. The Poincaré Conjecture: Is a Shape Really a Sphere?
 
@@ -211,7 +200,7 @@ That is the central idea of the BSD conjecture.
 
 It connects number theory, elliptic curves, and some of the mathematical tools used in modern cryptography. However, cryptography does not have to wait for a proof of the BSD conjecture to work.
 
-## 4. Which Unproved Statements Are Already Used as Assumptions?
+## 3. Which Unproved Statements Are Already Used as Assumptions?
 
 A simple example of reasoning is:
 
@@ -285,7 +274,7 @@ This illustrates an important distinction between science and mathematics:
 
 **A scientific model can work within its range of applicability. A mathematical proof seeks a rigorous guarantee covering every case included in the statement.**
 
-## 5. The Seven Problems in Seven Sentences
+## 4. The Seven Problems in Seven Sentences
 
 1. **Poincaré:** How can a space be identified as essentially a sphere?
 2. **P vs NP:** If an answer is easy to check, must it also be easy to find?

@@ -8,7 +8,6 @@ slug: bayes
 cover: /img/covers/bayes.png
 draft: false
 reprint: true
-source: https://www.zhihu.com/question/585631721/answer/2029876683273142552
 ---
 
 如果你去参加一场五万人的大型演唱会，过安检的时候，现场的人脸识别报警系统突然响了。几个保安立刻冲过来把你按在地上，警察严肃地告诉你，根据他们最先进的智能安防系统比对，你是一名在逃犯。警察还特意强调，这套人脸识别系统的准确率高达99%。
