@@ -4,28 +4,40 @@
       "class_name": "Friends",
       "link_list": [
         {
+          "name": "SFLS Geek · Dear Moments",
+          "link": "https://sflsgal.top/",
+          "avatar": "/img/resources/sflsgeek.png",
+          "descr": "Geek Computer Science Club · Our campus stories"
+        },
+        {
           "name": "Whindsers 灵长的博客园",
           "link": "https://www.cnblogs.com/masida-hall-LZ",
           "avatar": "/img/resources/whindsers.png",
-          "descr": "算法、竞赛与编程随笔"
+          "descr": "Algorithms, programming contests, and coding notes"
         },
         {
           "name": "Kris Hu 的博客",
           "link": "https://blog.krishu.moe/",
           "avatar": "/img/resources/krishukr.png",
-          "descr": "技术笔记、生活见闻与随想"
+          "descr": "Tech notes, life observations, and reflections"
         },
         {
-          "name": "SFLS Geek · Dear Moments",
-          "link": "https://sflsgal.top/",
-          "avatar": "/img/resources/sflsgeek.png",
-          "descr": "Geek 计算机科学社 · 我们的校园故事"
+          "name": "Edbert’s Website",
+          "link": "https://edbert.ca/",
+          "avatar": "/img/resources/edbert.png",
+          "descr": "Exploring finance, technology, and product management"
         }
       ]
     },
     {
       "class_name": "Resources",
       "link_list": [
+        {
+          "name": "generals.io",
+          "link": "https://generals.io/",
+          "avatar": "/img/resources/generals.png",
+          "descr": "A fast-paced online strategy game"
+        },
         {
           "name": "Z-Library",
           "link": "https://z-library.sk/",
@@ -43,12 +55,6 @@
           "link": "https://www.geogebra.org/calculator",
           "avatar": "/img/resources/calcsuite.png",
           "descr": "Graph functions and explore geometry interactively"
-        },
-        {
-          "name": "generals.io",
-          "link": "https://generals.io/",
-          "avatar": "/img/resources/generals.png",
-          "descr": "A fast-paced online strategy game"
         },
         {
           "name": "Astro",
