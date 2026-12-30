@@ -116,7 +116,7 @@
       "projects": [
         {
           "name": "VasiBot",
-          "description": "A generals.io bot that led the public 1v1 ladder by a wide margin in December 2026. I trained its 4.6M-parameter CNN–Transformer on a single laptop GPU using only behavior cloning in JAX.",
+          "description": "One of the top 3 bots in generals.io, ranked #1 on the public 1v1 ladder by a wide margin and dominant against the best human players. I trained its 4.6M-parameter CNN–Transformer on a single laptop GPU using only behavior cloning in JAX.",
           "tags": ["JAX", "CNN–Transformer", "Behavior Cloning", "Game AI"],
           "icon": "fas fa-chess-board",
           "color": "#9d6268"

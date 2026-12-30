@@ -76,7 +76,7 @@
   "A Java desktop application that monitors file integrity through SHA-256 snapshots and differential scanning, with MVC architecture, JSON persistence, and JUnit testing.": "一个 Java 桌面应用，通过 SHA-256 快照和差异扫描监测文件完整性，采用 MVC 架构、以 JSON 持久化数据，并使用 JUnit 进行测试。",
   "A peer-to-peer parking marketplace built at UBC BizTech KickStart. Developed slot-based availability and reservation logic to prevent booking conflicts, integrating FastAPI with Supabase.": "在 UBC BizTech KickStart 活动中开发的点对点车位共享平台。我结合 FastAPI 和 Supabase，实现了按时段查询可用车位和预约的逻辑，以避免预订冲突。",
   "A multithreaded C++ Windows utility integrating keyboard-driven controls, display customization, scheduled reminders, and system automation through low-level Win32 APIs.": "一个多线程 C++ Windows 工具，通过底层 Win32 API 实现键盘操控、显示设置自定义、定时提醒和系统自动化。",
-  "A generals.io bot that led the public 1v1 ladder by a wide margin in December 2026. I trained its 4.6M-parameter CNN–Transformer on a single laptop GPU using only behavior cloning in JAX.": "2026 年 12 月，VasiBot 以明显优势登顶 generals.io 公开 1v1 天梯。我在一台笔记本的 GPU 上用 JAX 训练了这个 460 万参数的模型，全程只用行为克隆。",
+  "One of the top 3 bots in generals.io, ranked #1 on the public 1v1 ladder by a wide margin and dominant against the best human players. I trained its 4.6M-parameter CNN–Transformer on a single laptop GPU using only behavior cloning in JAX.": "VasiBot 在 generals.io 的所有 Bot 中排名前三，公开 1v1 天梯断档第一，碾压顶尖人类玩家。我在一台笔记本的 GPU 上用 JAX 训练了这个 460 万参数的模型，全程只用行为克隆。",
   "About This Site": "关于本站",
   "Site technologies": "本站使用的技术",
   "Explore this site": "探索本站",

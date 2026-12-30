@@ -3,35 +3,115 @@ translationOf: leverage-idea
 title: Some Thoughts on Leverage
 description: A thought experiment comparing an all-in spot purchase with a series of smaller leveraged positions, and what happens when the price rebounds or the cash runs out.
 draft: false
-sourceRevision: abf2089cd7f4241f7613383bf308e10549d3fb8e270068cbfd41f305dd98b1b0
+sourceRevision: 87736e538c20324fab4ad5716855cd92cd1afecc8be756c328c05c738beab3e3
 ---
 
-Suppose an asset I am optimistic about over the long term currently costs x. I have y in spare cash and can take a position worth up to z × y, where z might be 100. How could I manage the balance between risk and return?
+Suppose you’ve got $100$ dollars to spare. There’s an asset you like for the long haul, and as luck would have it, it costs exactly $100$ dollars today.
 
-The price could fall to x/2 or x/8, or it might rise straight to 5x or 10x. Given that I believe in it over the long term, could I use the same capital to earn more than an all-in spot purchase while managing drawdowns and potential gains?
+Do you buy it?
 
-I am afraid of missing out and want exposure equivalent to investing all my cash, or some other amount I choose. But what happens if the price falls? Buying spot with everything leaves nothing to buy the dip. Could leverage let me keep some cash in reserve and retain useful options during a decline?
+Buy now and it might drop to $50$ tomorrow. You’d be staring at a half-price sale with no money left to spend. Wait, and it might go straight to $500$, leaving you kicking yourself for not buying when you had the chance.
 
-For comparison, imagine investing all y at price x. The asset might then crash or take off. Is there a better way to manage that exposure with the money already available?
+I’m a little greedy. I don’t want to miss the rally, but I’d also like to keep some cash handy so I can buy more if the price does fall.
 
-One interesting number is 1/e. If z is 100, divide the capital into 100 equal parts. Use 1% at a time to open a position at 100× leverage, obtaining the same initial exposure as investing all y in spot. If the price takes off straight away, that exposure produces roughly the same gain, and you still have most of your cash on hand. All in all, that’s a win.
+So I started wondering. Could I put up just half the money and still make as much on the way up as I would if I’d gone all in?
 
-If a 1% fall liquidates that first part, immediately use the next 1% to reopen the same direction at 100× leverage, or perhaps a lower leverage. Repeat if it is liquidated again. There are 100 portions to work with. If one survives the decline and the price returns to its starting level or begins a large rally, that position could produce a substantial gain.
+## The other half of my money
 
-As the number of portions z approaches infinity, the lowest price this setup can withstand approaches 1/e of the starting price. That’s a drop of about 63.2%. In this model, if the price turns around while one of the positions is still open, you earn more than you would have by investing all y in spot at x. If the decline goes far enough to exhaust every portion, the entire principal is lost.
+The simplest way is to put up $50$ dollars as margin and go long with $2\times$ leverage. I still have $50$ dollars in cash, but my position gives me $100$ dollars’ worth of exposure. That’s one unit of the asset, exactly what I’d have if I’d spent everything buying it outright.
 
-For now, I am setting aside oscillation and assuming sufficient liquidity and continuous execution. A liquidated position is immediately replaced at the liquidation price. That assumption avoids repeatedly reopening only after the price has already bounced. Real-world complications are being left out so that the model can be explored.
+Let’s keep things simple for now. Suppose each position can lose only the margin I put up for it. The rest of my cash stays untouched. I’ll ignore trading fees, funding payments, and slippage, and assume the position gets liquidated the moment its margin runs out.
 
-The main risks are:
+Say the price goes straight from $100$ to $150$ as soon as I buy. Which way makes me more money?
 
-1. The asset is so volatile that it falls far enough from x to exhaust all the capital, leaving no position to benefit from a later recovery.
-2. The original investment thesis is wrong, perhaps because the fundamentals deteriorate. The price keeps falling and never returns to its starting point.
-3. Real-world frictions matter. Leverage of 10,000× is generally unavailable, though such an extreme can still serve as a modeling assumption. At 100× leverage, each attempt uses 1% of the original capital, and high entry fees can cause severe cumulative losses. Financing costs also matter. This is mainly a thought experiment.
+Buying outright earns me $50$. The leveraged position also earns me $50$. Add back the original $50$ in margin and the $50$ in cash I never touched, and I end up with $150$ either way.
 
-The first two risks alone are substantial. That is why I frame the example around spare money whose complete loss would not affect everyday life.
+So what did I go to all that trouble for?
 
-The first risk could be explored by reducing the number of portions, using spot or lower leverage, and allowing each position to withstand a larger drawdown.
+## Down by half, then all the way back
 
-The second risk has no such remedy. If the direction is wrong, changing the position structure cannot rescue the thesis. Once the right elevator has been chosen, the remaining discussion is about how to optimize the ride, whether by doing push-ups inside it or simply leaning against the wall. I still think this line of inquiry could apply fairly broadly.
+Suppose the price falls straight from $100$ to $50$.
 
-The idea is to introduce outside financing through a sequence of leveraged positions, accept the extreme tail risk of losing the entire principal, and seek additional convexity in the payoff from a V-shaped recovery after a moderate or deep pullback.
+If I bought outright, I still own one unit worth $50$. If I used leverage, my first position has just been liquidated. All I have left is $50$ in cash.
+
+So far, I’ve lost exactly the same amount either way.
+
+Now I take the remaining $50$ and go long again with $2\times$ leverage. Once again, the position is worth $100$. Only this time, that same $100$ gives me exposure to **$2$ units** of the asset.
+
+For every $1$ the price goes up, I make $1$ if I bought outright and $2$ if I reopened the leveraged position. Of course, I also lose money twice as fast on the way down.
+
+If the price climbs from $50$ back to $100$, I break even on the outright purchase. What about the leveraged position? Here’s how much I earn on the second trade.
+
+$$
+2 \times (100 - 50) = 100
+$$
+
+Add the $50$ I put up as margin this time and I have $150$ in my account. Subtract the $100$ I started with and I’m up $50$.
+
+**The price started at $100$ and ended at $100$, and somehow I made money.**
+
+What did that cost me?
+
+Change the price path just a little. After hitting $50$, the price keeps falling to $25$ before climbing back to $100$.
+
+Here’s where it gets interesting. I still break even if I bought outright. With leverage, I lost the last of my margin at $25$. At that point, who cares if the price gets back to $100$? It could go to $1{,}000$ and I wouldn’t see a penny of it.
+
+## Would splitting the money into more pieces help?
+
+Splitting my money into $2$ equal parts left me broke at $25$. What if I split it into $100$ parts instead?
+
+Suppose I start with capital $y$ and the initial price is $x$. I divide the money into $n$ equal parts. Each time, I put up one part as margin and use $n\times$ leverage. The notional value of each position when I open it is
+
+$$
+\frac{y}{n} \times n = y
+$$
+
+After each liquidation I use the next part to open a new position at the going price. To keep the math simple, suppose the price falls steadily and I can always get back in immediately at the exact price where the last position was liquidated.
+
+For example, if $n=100$, I put up $1\%$ of my original capital each time and use $100\times$ leverage. Under the assumptions above, a drop of $1\%$ from the new entry price wipes out that part of my money.
+
+Hang on. If I can take a $1\%$ drop $100$ times, shouldn’t I be able to hold out all the way to zero?
+
+The catch is that **each $1\%$ drop is measured from the price at which I opened that particular position.**
+
+Start at $100$. The first drop takes the price to $99$, the second to $98.01$. Each time, I multiply the previous price by $0.99$.
+
+Now replace the number of parts, $100$, with $n$. Each liquidation now happens at $1-\frac{1}{n}$ times the entry price of the position I just lost. By the time I’ve used up all $n$ parts of my capital, the price is
+
+$$
+P_n = x\left(1-\frac{1}{n}\right)^n
+$$
+
+Plug in the numbers from earlier. With $2$ parts, the price has to fall to $25\%$ of its starting value before I lose everything. With $100$ parts, I’m already broke when the price is still at about $36.6\%$ of where it started.
+
+Keep dividing the money into smaller and smaller pieces and an interesting number turns up.
+
+$$
+\lim_{n\to\infty}\frac{P_n}{x} = \frac{1}{e} \approx 36.8\%
+$$
+
+In other words, as $n$ goes to infinity, the price decline that wipes out all my capital in this model approaches
+
+$$
+1-\frac{1}{e} \approx 63.2\%
+$$
+
+I’d figured that splitting the money into more pieces would make it last longer. With the rule I picked, I actually run out sooner. On second thought, that makes sense. Every time I increased the number of pieces, I cranked up the leverage too.
+
+## I still have to pick the right elevator
+
+Back to the first example. When the price hit $50$, I looked at the $50$ in cash I still had and thought I’d kept my options open.
+
+But if my rule says I have to put the next chunk of money to work the moment I’m liquidated, I’ve already decided what to do with that cash. Once the price actually hits $50$, do I still want to open another position? That’s the very decision I wanted to leave open.
+
+Real trades come with a few more complications. Even with isolated margin, there’s a maintenance margin requirement, so I could be liquidated before my margin runs out. Each new trade brings fees and slippage into the picture, and I may have to pay funding while I hold the position. The more pieces I split my money into, the less margin I put up each time. A fee charged on the full value of the position doesn’t get any smaller.
+
+Here’s the harder question. When the price hits $50$, how do I know whether I’m getting a temporary half-price deal or whether the reason I liked the asset in the first place no longer holds?
+
+In the first case, I can give myself more breathing room by splitting the money into fewer pieces and lowering the leverage, or simply by buying outright. In the second, if I was wrong about the asset all along, no amount of arithmetic will save me.
+
+That’s why I have a very simple definition of spare cash. I could lose every penny of it and still go about my life as usual.
+
+After going through all that, here’s what I’ve figured out. If the price drops and then makes a V-shaped recovery, I do have a chance to earn more than I would by going all in on the spot market. But I’ve also found a new way to lose money. **I can be right about where the price is headed and still go broke on the way there.**
+
+As for squeezing a little more out of the ride, I think I’d better make sure I’ve picked the right elevator first. Then we can talk about whether to do push-ups in it or just lean against the wall and wait.
