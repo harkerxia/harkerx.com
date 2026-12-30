@@ -3,7 +3,7 @@ translationOf: blog
 title: Building a Personal Blog from Scratch
 description: A detailed walkthrough of building a personal blog from scratch.
 draft: false
-sourceRevision: 0f53cb4e181fa0177a23484eb9c0aa06a4b7103815a632cd0a24e9b2b5aa1792
+sourceRevision: d7f37e9855f9ce751dfadb9734cb1e617005b60ac20382dd536d829b480ba9bf
 ---
 
 **This tutorial walks through how to build a personal blog from scratch.**
@@ -56,7 +56,7 @@ Fair question. On another platform, you do not get the same freedom to create yo
 
 Privacy on those platforms can be another concern. A personal blog gives you more control over that side of things, too.
 
-What do you gain from writing the posts yourself? As the article on learning points out, you’ll never get ahead of others just by reading what they write. Summarizing what you learn and writing down your own approach deepens your understanding. The next time you run into the same problem, you have your own reference instead of searching the web all over again. It might even help someone else. Why not give it a try?
+What do you gain from writing the posts yourself? For further reading, see this [Harvard Business School article on learning through reflection](https://www.library.hbs.edu/working-knowledge/reflecting-on-work-improves-job-performance). You’ll never get ahead of others just by reading what they write. Summarizing what you learn and writing down your own approach deepens your understanding. The next time you run into the same problem, you have your own reference instead of searching the web all over again. It might even help someone else. Why not give it a try?
 
 <a id="need"></a>
 
@@ -165,7 +165,7 @@ Run `hexo s`, then **Ctrl + click** the local address or enter `http://localhost
 
 Browse the themes and choose one you like. Click a theme's image to preview it, or click its name to open its GitHub page. NexT and Butterfly are two themes I recommended in the original guide.
 
-At the time, I was using argvchs's particlex theme. It was simple without feeling bare, and I liked its colors.
+At the time, I was using argvchs's [particlex theme](https://github.com/argvchs/hexo-theme-particlex). It was simple without feeling bare, and I liked its colors.
 
 Open the `themes` directory inside your `Blog` folder, right-click, choose **Git Bash Here**, and run:
 
@@ -231,6 +231,8 @@ If the address does not exist or returns a 404, check whether you missed a step 
 
 ### 1. What Is a Domain Name?
 
+A domain name is an easy-to-remember address for a website. In `https://harkerx.com/en/p/blog/`, for example, `harkerx.com` is the domain name and `/en/p/blog/` is the path to this post. Your browser uses DNS to look up the IP address for the domain and then connects to the site.
+
 <a id="buydomain"></a>
 
 ### 2. Buying a Domain Name
@@ -251,11 +253,11 @@ There is a short review period after payment. In my experience, it took roughly 
 
 ### 1. What Is Netlify?
 
-Netlify is a platform that can deploy a site from your GitHub repository. See Netlify’s website for details.
+[Netlify](https://www.netlify.com/) is a platform for deploying and hosting your blog. Connect your GitHub repository and set the build command and publish directory. Every time you push a post to your production branch, Netlify automatically builds and publishes the new version of your blog.
 
 One reason I considered moving was Baidu indexing. At the time, I understood GitHub's restrictions on Baidu crawlers to mean that a GitHub Pages site would not be indexed there. Hosting on Netlify offered another option.
 
-Netlify also provides a CDN. For readers in mainland China who struggled to load GitHub-hosted pages, that could make the site easier to reach. After all, it would be a shame to spend all that time building a blog only for visitors to give up because it was too slow to open.
+Netlify also provides a content delivery network (CDN). It caches static files such as images on servers in different regions so readers can load them from a nearby server. For readers in mainland China who struggled to load GitHub-hosted pages, that could make the site easier to reach. After all, it would be a shame to spend all that time building a blog only for visitors to give up because it was too slow to open.
 
 <a id="hownetlify"></a>
 

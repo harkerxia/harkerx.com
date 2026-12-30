@@ -3,7 +3,7 @@ translationOf: bayes
 title: "An Intuitive Explanation of Bayes' Theorem"
 description: "An accessible introduction to Bayes' theorem, prior and posterior probabilities, with examples from facial recognition, workplace decisions, venture capital, and recommendation systems."
 draft: false
-sourceRevision: 99e4609cd1c5cd965fdff4a288193da0734529921173eac2b97d09c2726866f7
+sourceRevision: 6e4126f4bb27d9f92fc11ae5ce8a5bfadb2c1661f2239eb9a843d786c580e06f
 ---
 
 Imagine attending a concert with 50,000 people. As you pass through security, the facial recognition alarm suddenly goes off. Several guards rush over and pin you to the ground. The police solemnly inform you that their advanced security system has identified you as a wanted fugitive. They emphasize that its accuracy is as high as 99%.

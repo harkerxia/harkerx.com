@@ -55,7 +55,7 @@ cover: /img/covers/blog.png
 
 而且在这些平台上的隐私安全会让你不放心，而个人博客便不会有这样的担心。
 
-而亲自写博客又有什么好处呢？可以看下关于学习（链接）的这篇文章，只看别人的文章来学永远不能超越别人。自己总结并且把方法写下来，不但可以加深理解，
+而亲自写博客又有什么好处呢？关于这个问题，可以读读哈佛商学院的[这篇关于学习与反思的文章](https://www.library.hbs.edu/working-knowledge/reflecting-on-work-improves-job-performance)。只看别人的文章来学永远不能超越别人。自己总结并且把方法写下来，不但可以加深理解，
 在以后遇到同样问题的时候不用再次上网一个个找，而且还可能可以帮助到他人，何乐而不为？
 
 <a id="need"></a>
@@ -91,8 +91,6 @@ Nodejs是前端开发工具，具体可以上网查。
 安装完后按下Windows+R，打开cmd输入node -v和npm -v，如果能出现版本号就说明安装成功了。
 
 随后，在 nodejs 文件夹中新建两个空文件夹 node_cache、node_global，如下图：
-
-npm install webpack -g ：
 
 然后打开cmd，输入npm install webpack -g ：
 
@@ -154,10 +152,10 @@ Hexo是来自台湾的大学生创建的一个博客框架，条理清晰，生�
 ### 3. 如何更换Hexo主题？
 **官网：[https://hexo.io/themes/](https://hexo.io/themes/)**
 进入官网查看，选择你喜欢的主题，点击主题图片进行网页预览，点击文字进入主题的github界面。推荐的主题有NexT，Butterfly等。
-我当前使用的是argvchs大佬做的particlex主题（官网），简约但不简陋，调色也恰到好处。
+我当前使用的是argvchs大佬做的[particlex 主题](https://github.com/argvchs/hexo-theme-particlex)，简约但不简陋，调色也恰到好处。
 进入你的Blog文件夹，点击进入themes，右键Git Bash here，然后输入git clone https://github.com/argvchs/hexo-theme-particlex.git particlex。等待片刻，themes里面就会出现particlex了。
-如果出现fatal等标志，可以看我上一篇的翻墙教程（链接）来加速下载速度。
-然后在Blog文件夹根目录下的config.yml，找到themes，把你原来的lanscape主题更换为particlex（你的主题名字）。
+如果出现fatal等标志，可以看我上一篇的[翻墙教程](/zh/p/vpn/)来加速下载速度。
+然后在Blog文件夹根目录下的config.yml，找到themes，把你原来的landscape主题更换为particlex（你的主题名字）。
 
 <a id="github"></a>
 
@@ -205,6 +203,9 @@ Github的SSH KEY里把所有内容都复制进去保存。
 <a id="whatdomain"></a>
 
 ### 1. 什么是域名？
+
+域名就是方便人记住的网站地址。比如你打开 `https://harkerx.com/zh/p/blog/`，其中的 `harkerx.com` 就是域名，后面的 `/zh/p/blog/` 是这篇文章的路径。浏览器通过 DNS 查到域名对应的 IP 地址，再去访问网站。
+
 <a id="buydomain"></a>
 
 ### 2. 如何购买域名？
@@ -221,9 +222,10 @@ Github的SSH KEY里把所有内容都复制进去保存。
 <a id="whatnetlify"></a>
 
 ### 1. 什么是Netlify？
-Netlify是一个托管你Github仓库的平台，具体可以上netlify官网（链接）上查看。（再详细）
+[Netlify](https://www.netlify.com/) 是一个可以用来部署和托管博客的平台。把 GitHub 仓库连接到 Netlify，设置好构建命令和发布目录，以后每次把文章推送到发布分支，Netlify 就会自动生成并发布新版博客。
+
 因为Github之前和百度闹矛盾，导致Github禁了百度所有的爬虫，所以哪怕你部署在Github上的网站做得再大，在百度上也永远都收录不到。
-而如果部署到Netlify上，就可以有所改观。而且，netlify具有cdn（解释）加速，可以让你改变之前在国内访问Github死卡打不开的情况（毕竟不会有人想要自己辛辛苦苦搭的站
+而如果部署到Netlify上，就可以有所改观。而且，Netlify 还提供 CDN（内容分发网络）加速。简单来说，CDN 会把图片等静态文件缓存在不同地区的服务器上，让读者就近加载，缓解之前在国内访问 GitHub 时加载慢、甚至打不开的问题（毕竟不会有人想要自己辛辛苦苦搭的站
 因为很难打开没人看吧？）
 
 <a id="hownetlify"></a>
