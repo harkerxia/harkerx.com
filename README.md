@@ -39,6 +39,15 @@
 <table align="center">
   <tr>
     <td align="center" valign="top" width="50%">
+      <a href="https://harkerx.com/en/p/dynastic-cycle/">
+        <img src="https://harkerx.com/img/covers/dynastic-cycle.png" alt="What Drives the Cycle of Rising and Falling Dynasties?" width="360" height="200" />
+      </a>
+      <br />
+      <a href="https://harkerx.com/en/p/dynastic-cycle/"><strong>What Drives the Cycle of Rising and Falling Dynasties?</strong></a>
+      <br />
+      <sub><a href="https://harkerx.com/categories/thought/">Thought</a> · 2026-12-29</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
       <a href="https://harkerx.com/en/p/millennium-problems/">
         <img src="https://harkerx.com/img/covers/millennium-problems.png" alt="The Seven Millennium Prize Problems, Explained Simply" width="360" height="200" />
       </a>
@@ -46,15 +55,6 @@
       <a href="https://harkerx.com/en/p/millennium-problems/"><strong>The Seven Millennium Prize Problems, Explained Simply</strong></a>
       <br />
       <sub><a href="https://harkerx.com/categories/mathematics/">Mathematics</a> · 2026-11-21</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
-      <a href="https://harkerx.com/en/p/leverage-idea/">
-        <img src="https://harkerx.com/img/covers/leverage-idea.png" alt="Some Thoughts on Leverage" width="360" height="200" />
-      </a>
-      <br />
-      <a href="https://harkerx.com/en/p/leverage-idea/"><strong>Some Thoughts on Leverage</strong></a>
-      <br />
-      <sub><a href="https://harkerx.com/categories/thought/">Thought</a> · 2026-11-15</sub>
     </td>
   </tr>
 </table>

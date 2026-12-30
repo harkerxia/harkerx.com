@@ -39,6 +39,15 @@
 <table align="center">
   <tr>
     <td align="center" valign="top" width="50%">
+      <a href="https://harkerx.com/zh/p/dynastic-cycle/">
+        <img src="https://harkerx.com/img/covers/dynastic-cycle.png" alt="王朝兴衰更替周期的底层逻辑是什么？" width="360" height="200" />
+      </a>
+      <br />
+      <a href="https://harkerx.com/zh/p/dynastic-cycle/"><strong>王朝兴衰更替周期的底层逻辑是什么？</strong></a>
+      <br />
+      <sub><a href="https://harkerx.com/categories/thought/">Thought</a> · 2026-12-29</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
       <a href="https://harkerx.com/zh/p/millennium-problems/">
         <img src="https://harkerx.com/img/covers/millennium-problems.png" alt="千禧年七大数学难题：小学生也能听懂的讲解" width="360" height="200" />
       </a>
@@ -46,15 +55,6 @@
       <a href="https://harkerx.com/zh/p/millennium-problems/"><strong>千禧年七大数学难题：小学生也能听懂的讲解</strong></a>
       <br />
       <sub><a href="https://harkerx.com/categories/mathematics/">Mathematics</a> · 2026-11-21</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
-      <a href="https://harkerx.com/zh/p/leverage-idea/">
-        <img src="https://harkerx.com/img/covers/leverage-idea.png" alt="对杠杆的一些想法" width="360" height="200" />
-      </a>
-      <br />
-      <a href="https://harkerx.com/zh/p/leverage-idea/"><strong>对杠杆的一些想法</strong></a>
-      <br />
-      <sub><a href="https://harkerx.com/categories/thought/">Thought</a> · 2026-11-15</sub>
     </td>
   </tr>
 </table>
