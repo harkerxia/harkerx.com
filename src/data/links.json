@@ -11,12 +11,14 @@
         },
         {
           "name": "Whindsers 灵长的博客园",
+          "name_en": "Whindsers’ Blog on CNBlogs",
           "link": "https://www.cnblogs.com/masida-hall-LZ",
           "avatar": "/img/resources/whindsers.png",
           "descr": "Algorithms, programming contests, and coding notes"
         },
         {
           "name": "Kris Hu 的博客",
+          "name_en": "Kris Hu’s Blog",
           "link": "https://blog.krishu.moe/",
           "avatar": "/img/resources/krishukr.png",
           "descr": "Tech notes, life observations, and reflections"

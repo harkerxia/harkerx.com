@@ -56,7 +56,7 @@ Fair question. On another platform, you do not get the same freedom to create yo
 
 Privacy on those platforms can be another concern. A personal blog gives you more control over that side of things, too.
 
-What do you gain from writing the posts yourself? I mentioned an article about learning here in the original draft, though I had not added its link. Reading other people's explanations alone will only take you so far. Summarizing what you learn and writing down your own approach deepens your understanding. The next time you run into the same problem, you have your own reference instead of searching the web all over again. It might even help someone else. Why not give it a try?
+What do you gain from writing the posts yourself? As the article on learning points out, you’ll never get ahead of others just by reading what they write. Summarizing what you learn and writing down your own approach deepens your understanding. The next time you run into the same problem, you have your own reference instead of searching the web all over again. It might even help someone else. Why not give it a try?
 
 <a id="need"></a>
 
@@ -171,7 +171,7 @@ Open the `themes` directory inside your `Blog` folder, right-click, choose **Git
 
 `git clone https://github.com/argvchs/hexo-theme-particlex.git particlex`
 
-After a short wait, a `particlex` folder should appear. If you get a `fatal` error or the download is slow, the earlier article about bypassing internet censorship may help; the original draft did not include a link here.
+After a short wait, a `particlex` folder should appear. If you get a `fatal` error or the download is slow, see my [earlier guide to bypassing internet censorship](/en/p/vpn/) for ways to speed up the download.
 
 In the configuration file at the root of your `Blog` directory, find the theme setting and replace the original `landscape` theme with `particlex`, or the name of whichever theme you installed.
 
@@ -199,9 +199,9 @@ Hosting it on GitHub also meant fewer worries about a blogging platform taking d
 
 We will use SSH to connect to GitHub and submit files. First, a brief introduction to SSH.
 
-SSH stands for **Secure Shell**. It is a protocol used to secure remote login sessions and other network services. It encrypts communication to help prevent information from being intercepted during remote administration.
+SSH stands for **Secure Shell**. It’s an application-layer protocol that secures remote logins and other network services. It encrypts communication to help prevent information from being intercepted during remote administration.
 
-In simpler terms, SSH protects the connection used to access your account. The original draft also mentioned a CSDN article about SSH's principles and uses, but did not include its URL.
+In plain English, SSH encrypts the data you send and can also compress it to speed up transfers. For a closer look, see the CSDN article “How SSH Works and What It’s Used For.” Here’s how to connect to GitHub and submit files.
 
 Open `cmd` and enter `ssh`. If it prints usage information, SSH is installed. Then run `ssh-keygen -t rsa` to create an RSA public/private key pair, pressing **Enter** through the prompts.
 
@@ -237,7 +237,7 @@ If the address does not exist or returns a 404, check whether you missed a step 
 
 **Official website: [https://wanwang.aliyun.com/](https://wanwang.aliyun.com/)**
 
-I bought my domain through Alibaba Cloud's HiChina service. Before buying, I needed a verified Alipay account with enough money in it. Search for the domain name you want.
+I bought my domain through Alibaba Cloud's HiChina service. Before buying, I needed a verified Alipay account with at least a few dozen yuan in it. Search for the domain name you want.
 
 For a student on a tight budget, a `.top` domain cost less than RMB 10 for the first year when I wrote this. Still, I liked the look of `.com`, so I reluctantly spent the equivalent of a couple of takeout meals on one. You need an account with the registrar and identity verification before paying by scanning the payment code.
 
@@ -251,7 +251,7 @@ There is a short review period after payment. In my experience, it took roughly 
 
 ### 1. What Is Netlify?
 
-Netlify is a platform that can deploy a site from your GitHub repository. The original draft left a placeholder for a fuller explanation and a link to its website.
+Netlify is a platform that can deploy a site from your GitHub repository. See Netlify’s website for details.
 
 One reason I considered moving was Baidu indexing. At the time, I understood GitHub's restrictions on Baidu crawlers to mean that a GitHub Pages site would not be indexed there. Hosting on Netlify offered another option.
 

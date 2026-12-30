@@ -11,7 +11,7 @@
       "links": [
         { "text": "GitHub", "url": "https://github.com/harkerxia", "icon": "fab fa-github", "external": true },
         { "text": "LinkedIn", "url": "https://www.linkedin.com/in/harkerxia/", "icon": "fab fa-linkedin", "external": true },
-        { "text": "Instagram", "url": "https://www.instagram.com/harker_xia/", "icon": "fab fa-instagram", "external": true },
+        { "text": "Instagram", "url": "https://www.instagram.com/harkerxia/", "icon": "fab fa-instagram", "external": true },
         { "text": "Email", "url": "mailto:harkerxia@gmail.com", "icon": "fas fa-envelope" }
       ],
       "pursuit": {

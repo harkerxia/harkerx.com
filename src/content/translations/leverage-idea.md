@@ -14,11 +14,11 @@ I am afraid of missing out and want exposure equivalent to investing all my cash
 
 For comparison, imagine investing all y at price x. The asset might then crash or take off. Is there a better way to manage that exposure with the money already available?
 
-One interesting number is 1/e. If z is 100, divide the capital into 100 equal parts. Use 1% at a time to open a position at 100× leverage, obtaining the same initial exposure as investing all y in spot. If the price immediately rises, that exposure produces roughly the same gain, while most of the cash remains available.
+One interesting number is 1/e. If z is 100, divide the capital into 100 equal parts. Use 1% at a time to open a position at 100× leverage, obtaining the same initial exposure as investing all y in spot. If the price takes off straight away, that exposure produces roughly the same gain, and you still have most of your cash on hand. All in all, that’s a win.
 
 If a 1% fall liquidates that first part, immediately use the next 1% to reopen the same direction at 100× leverage, or perhaps a lower leverage. Repeat if it is liquidated again. There are 100 portions to work with. If one survives the decline and the price returns to its starting level or begins a large rally, that position could produce a substantial gain.
 
-As the number of portions grows toward infinity, the limit involves 1/e. In this simplified model, after z consecutive liquidations the price is x × (1 − 1/z)^z, approaching x/e, or about 36.8% of the original price. That corresponds to a decline of about 63.2%. If a recovery begins before the reserve is exhausted, the lower entry may offer an advantage over buying spot at x. If the decline goes far enough to exhaust every portion, the entire principal is lost.
+As the number of portions z approaches infinity, the lowest price this setup can withstand approaches 1/e of the starting price. That’s a drop of about 63.2%. In this model, if the price turns around while one of the positions is still open, you earn more than you would have by investing all y in spot at x. If the decline goes far enough to exhaust every portion, the entire principal is lost.
 
 For now, I am setting aside oscillation and assuming sufficient liquidity and continuous execution. A liquidated position is immediately replaced at the liquidation price. That assumption avoids repeatedly reopening only after the price has already bounced. Real-world complications are being left out so that the model can be explored.
 

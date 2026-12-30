@@ -78,6 +78,7 @@ export interface ShortcodeProps {
 
 export interface FriendLink {
   name: string;
+  name_en?: string;
   link: string;
   avatar: string;
   topimg?: string;

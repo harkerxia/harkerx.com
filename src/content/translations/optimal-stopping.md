@@ -1,7 +1,7 @@
 ---
 translationOf: optimal-stopping
 title: "Choosing the Best Opportunity: The 37% Rule"
-description: "An intuitive guide to optimal stopping and the 37% rule, with a derivation of the secretary problem, examples from house hunting and parking, and a discussion of its limits in real life."
+description: "Starting with the secretary problem, this post derives the 37% rule and explores when to stop looking and commit. House hunting, parking, and Kepler’s search for a wife illustrate where the rule works and where it falls short."
 draft: false
 sourceRevision: 61221b3844b106ec1e439a19aa969d049ca7edb6a84d9982c4080033fabcf7c1
 ---

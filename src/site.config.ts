@@ -14,7 +14,7 @@ const socialLinks: ThemeLink[] = [
   },
   {
     name: "Instagram",
-    url: "https://www.instagram.com/harker_xia/",
+    url: "https://www.instagram.com/harkerxia/",
     icon: "fab fa-instagram",
   },
   { name: "Email", url: "mailto:harkerxia@gmail.com", icon: "fas fa-envelope" },

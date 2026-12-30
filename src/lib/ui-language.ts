@@ -114,6 +114,7 @@ export function applyUiLanguage(
           translate(
             source ? null : attribute.value,
             source ? attribute.value : null,
+            node.getAttribute(`data-i18n-${target}-zh`),
           ),
           node,
         ),

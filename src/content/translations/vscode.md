@@ -83,7 +83,7 @@ After building with **F5**, an `.exe` file will appear alongside the `.cpp` file
 
 Without a default configuration, VS Code may ask you to choose a compiler every time you press **F5**. Setting one lets you build and run directly.
 
-Open `launch.json` in the `.vscode` folder and paste in the following configuration. The task names and paths below are kept as they appeared in my original setup; `preLaunchTask` must match the corresponding task's label in `tasks.json`.
+Open `launch.json` in the `.vscode` folder and paste in the following configuration. I’ve kept the paths and the Chinese `preLaunchTask` value from my setup. That value means “C/C++: g++.exe build active file” and must exactly match the task’s `label` in your `tasks.json`.
 
 ```json
 {
@@ -93,7 +93,7 @@ Open `launch.json` in the `.vscode` folder and paste in the following configurat
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "g++.exe - 生成和调试活动文件",
+            "name": "g++.exe - Build and debug active file",
             "type": "cppdbg",
             "request": "launch",
             "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
@@ -106,7 +106,7 @@ Open `launch.json` in the `.vscode` folder and paste in the following configurat
             "miDebuggerPath": "E:\\VSCode\\mingw64\\bin\\gdb.exe",
             "setupCommands": [
                 {
-                    "description": "为 gdb 启用整齐打印",
+                    "description": "Enable pretty-printing for GDB",
                     "text": "-enable-pretty-printing",
                     "ignoreFailures": true
                 }

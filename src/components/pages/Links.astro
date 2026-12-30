@@ -2,7 +2,7 @@
 import linksData from "../../data/links.json";
 import I18n from "../I18n.astro";
 import { t, url } from "../../lib/site";
-import type { LinksData } from "../../lib/page-types";
+import type { FriendLink, LinksData } from "../../lib/page-types";
 import { friendBannerPairs } from "../../lib/friend-banner";
 const links: LinksData = linksData;
 interface Props {
@@ -20,6 +20,14 @@ const {
 const groups: NonNullable<Props["data"]>["links"] = data.links;
 const all = groups.flatMap((g) => g.link_list);
 const pairs = friendBannerPairs(all);
+const nameAttrs = (item: FriendLink, attr = "title") =>
+  item.name_en
+    ? {
+        [attr]: item.name_en,
+        [`data-i18n-${attr}-text`]: item.name_en,
+        [`data-i18n-${attr}-zh`]: item.name,
+      }
+    : { [attr]: item.name };
 ---
 
 {all.length > 0 && (
@@ -44,8 +52,8 @@ const pairs = friendBannerPairs(all);
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={item.name}
-                    aria-label={item.name}
+                    {...nameAttrs(item)}
+                    {...nameAttrs(item, "aria-label")}
                     tabindex={copy === 1 ? -1 : undefined}
                   >
                     <img
@@ -87,12 +95,12 @@ const pairs = friendBannerPairs(all);
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={item.name}
+                {...nameAttrs(item)}
               >
                 <img
                   class="flink-avatar no-lightbox"
                   src={url(item.topimg ?? item.avatar)}
-                  alt={item.name}
+                  {...nameAttrs(item, "alt")}
                 />
               </a>
               <a
@@ -100,7 +108,7 @@ const pairs = friendBannerPairs(all);
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={item.name}
+                {...nameAttrs(item)}
               >
                 <div class="site-card-avatar">
                   <img
@@ -108,10 +116,10 @@ const pairs = friendBannerPairs(all);
                     src={url(item.avatar ?? "/img/icons/favicon.png")}
                     alt=""
                   />
-                  <div class="img-alt is-center">{item.name}</div>
+                  <div class="img-alt is-center"><I18n text={item.name_en ?? item.name} zh={item.name} /></div>
                 </div>
                 <div class="site-card-text">
-                  <span class="title cf-friends-name">{item.name}</span>
+                  <span class="title cf-friends-name"><I18n text={item.name_en ?? item.name} zh={item.name} /></span>
                   <span class="desc"><I18n text={item.descr} /></span>
                 </div>
               </a>
@@ -127,7 +135,7 @@ const pairs = friendBannerPairs(all);
                 href={item.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                title={item.name}
+                {...nameAttrs(item)}
               >
                 <img
                   class="flink-avatar cf-friends-avatar no-lightbox"
@@ -136,7 +144,7 @@ const pairs = friendBannerPairs(all);
                 />
                 <div class="flink-item-info">
                   <span class="flink-item-name cf-friends-name">
-                    {item.name}
+                    <I18n text={item.name_en ?? item.name} zh={item.name} />
                   </span>
                   <span class="flink-item-desc" title={item.descr} data-i18n-title-text={item.descr}>
                     <I18n text={item.descr} />

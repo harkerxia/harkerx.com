@@ -1,7 +1,7 @@
 ---
 translationOf: millennium-problems
 title: "The Seven Millennium Prize Problems, Explained Simply"
-description: An accessible guide to the seven Millennium Prize Problems, using everyday analogies to explain their status and the difference between conjecture, proof, and application.
+description: "Apples, doughnuts, mazes, and flowing water help explain the seven Millennium Prize Problems, where each stands, and how a conjecture differs from a proof or a practical application."
 draft: false
 sourceRevision: 3480467471be0d5eaee3fd1eba226e7c32ae5f844c1f135ec1265fad69d0909e
 ---
